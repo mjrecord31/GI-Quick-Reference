@@ -534,14 +534,12 @@ html.vz-lock,html.vz-lock body{overflow:hidden!important}
 .pagetabs .lab-global{margin-left:auto}
 .pagetabs .lab-global+.ux-theme{margin-left:0}
 .vz-bar .lab-btn[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:var(--paper)}
-svg.lab-off text:not(.lab-rev){visibility:hidden}
+svg text.lab-hid{visibility:hidden}
+.vz-t svg text{cursor:pointer}
 svg .lab-ph{fill:var(--paper);stroke:var(--muted);stroke-width:1;stroke-dasharray:3 2;cursor:pointer}
 svg .lab-ph:hover{stroke:var(--blue);stroke-width:1.6}
-svg .lab-ph.rev{fill:transparent;stroke:var(--blue);stroke-opacity:.45}
-.lab-tbl tbody td:not(:first-child){cursor:pointer;color:transparent;background-image:repeating-linear-gradient(135deg,transparent 0 6px,var(--soft) 6px 12px)}
-.lab-tbl tbody td:not(:first-child) *{visibility:hidden}
-.lab-tbl tbody td.lab-rev{color:inherit;background-image:none}
-.lab-tbl tbody td.lab-rev *{visibility:visible}
+main tbody td.lab-h{cursor:pointer;color:transparent!important;background-image:repeating-linear-gradient(135deg,transparent 0 6px,var(--soft) 6px 12px)}
+main tbody td.lab-h *{visibility:hidden}
 .lab-note{font-size:12px;color:var(--muted);margin:4px 0}
 .pagetabs{display:flex;gap:6px;margin:0 0 8px;flex-wrap:wrap}
 .pagetabs a{font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--btnline);background:var(--btn);color:var(--btnfg);text-decoration:none}
@@ -5263,62 +5261,72 @@ if(location.hash)reveal(decodeURIComponent(location.hash.slice(1)),true);
 (function(){
   const NS='http://www.w3.org/2000/svg';
   const TAG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.4" fill="currentColor"/></svg>';
-  const figs=[];let globalOff=false;
+  const figs=[];
+  const sync=()=>document.querySelectorAll('.lab-global').forEach(x=>x.__draw&&x.__draw());
   // ---------- diagrams ----------
+  // all=false: labels show except those in ex; all=true: labels hidden except those in ex
   function setupFig(t){
     const svg=t.querySelector(':scope>svg');if(!svg)return;
     const bar=t.previousElementSibling&&t.previousElementSibling.classList.contains('vz-bar')?t.previousElementSibling:null;
-    let off=false,busy=false,timer=null;const rev=new Set();
+    let all=false,busy=false,timer=null;const ex=new Set();
+    const hidden=k=>all?!ex.has(k):ex.has(k);
+    const anyHidden=()=>all||ex.size>0;
     const btn=document.createElement('button');btn.type='button';btn.className='lab-btn';
-    function label(){btn.innerHTML=TAG+'<span>'+(off?'Show labels':'Hide labels')+'</span>';btn.setAttribute('aria-pressed',String(off));btn.title=off?'Show all labels':'Hide labels to quiz yourself (tap a box to reveal one)';}
-    btn.addEventListener('click',()=>set(!off));
+    function label(){const h=anyHidden();btn.innerHTML=TAG+'<span>'+(h?'Show labels':'Hide labels')+'</span>';btn.setAttribute('aria-pressed',String(h));btn.title=h?'Show every label':'Hide all labels (or click any single label to hide it)';}
+    btn.addEventListener('click',()=>{anyHidden()?setAll(false):setAll(true);});
     if(bar){const full=bar.querySelector('[aria-label="Full screen"],[aria-label="Exit full screen"]');bar.insertBefore(btn,full||null);}else t.parentNode.insertBefore(btn,t);
     function texts(){return [...svg.querySelectorAll('text')].filter(x=>!x.closest('.lab-layer')&&x.textContent.trim()&&x.getClientRects().length&&getComputedStyle(x).display!=='none');}
+    function geom(x,M){let bb;try{bb=x.getBBox();}catch(e){return null;}if(!bb.width)return null;
+      const m=x.getCTM();if(!m||!M)return null;const r=M.multiply(m);
+      const P=(a,b)=>{const q=svg.createSVGPoint();q.x=a;q.y=b;return q.matrixTransform(r);};
+      const a=P(bb.x,bb.y),c=P(bb.x+bb.width,bb.y+bb.height);
+      return {x:Math.min(a.x,c.x),y:Math.min(a.y,c.y),w:Math.abs(c.x-a.x),h:Math.abs(c.y-a.y),key:x.textContent.trim()+'@'+Math.round(a.x)+','+Math.round(a.y)};}
     function build(){busy=true;
       const old=svg.querySelector(':scope>.lab-layer');if(old)old.remove();
-      svg.querySelectorAll('text.lab-rev').forEach(x=>x.classList.remove('lab-rev'));
-      if(off){const g=document.createElementNS(NS,'g');g.setAttribute('class','lab-layer');
-        const inv=svg.getCTM();const M=inv?inv.inverse():null;
-        texts().forEach((x,i)=>{let bb;try{bb=x.getBBox();}catch(e){return;}if(!bb.width)return;
-          const m=x.getCTM();if(!m||!M)return;const r=M.multiply(m);
-          const P=(a,b)=>{const q=svg.createSVGPoint();q.x=a;q.y=b;return q.matrixTransform(r);};
-          const a=P(bb.x,bb.y),c=P(bb.x+bb.width,bb.y+bb.height);
-          const key=(x.textContent.trim()+'@'+Math.round(a.x)+','+Math.round(a.y));
+      svg.querySelectorAll('text.lab-hid').forEach(x=>x.classList.remove('lab-hid'));
+      if(anyHidden()){const g=document.createElementNS(NS,'g');g.setAttribute('class','lab-layer');
+        const C=svg.getCTM();const M=C?C.inverse():null;
+        texts().forEach(x=>{const q=geom(x,M);if(!q)return;x.__labKey=q.key;
+          if(!hidden(q.key))return;
+          x.classList.add('lab-hid');
           const rc=document.createElementNS(NS,'rect');
-          rc.setAttribute('x',Math.min(a.x,c.x)-2);rc.setAttribute('y',Math.min(a.y,c.y)-1.5);rc.setAttribute('width',Math.max(Math.abs(c.x-a.x)+4,14));rc.setAttribute('height',Math.abs(c.y-a.y)+3);rc.setAttribute('rx',3);
-          rc.setAttribute('class','lab-ph');rc.setAttribute('role','button');rc.setAttribute('tabindex','-1');rc.setAttribute('aria-label','Reveal label');
-          const show=on=>{x.classList.toggle('lab-rev',on);rc.classList.toggle('rev',on);on?rev.add(key):rev.delete(key);};
-          if(rev.has(key))show(true);
-          rc.addEventListener('click',e=>{e.stopPropagation();show(!x.classList.contains('lab-rev'));});
+          rc.setAttribute('x',q.x-2);rc.setAttribute('y',q.y-1.5);rc.setAttribute('width',Math.max(q.w+4,14));rc.setAttribute('height',q.h+3);rc.setAttribute('rx',3);
+          rc.setAttribute('class','lab-ph');rc.setAttribute('aria-label','Hidden label: click to show');
+          rc.addEventListener('click',e=>{e.stopPropagation();toggle(q.key);});
           g.appendChild(rc);});
         svg.appendChild(g);}
-      svg.classList.toggle('lab-off',off);
-      mo.takeRecords();busy=false;}
-    function set(v){off=v;if(!off)rev.clear();label();build();}
-    // rebuild when the figure changes (steps, overlays, anatomy views)
-    const strip=v=>(v||'').replace(/\blab-rev\b/g,'').trim();
-    const mo=new MutationObserver(recs=>{if(busy||!off)return;
+      label();sync();mo.takeRecords();busy=false;}
+    function toggle(k){ex.has(k)?ex.delete(k):ex.add(k);build();}
+    function setAll(v){all=v;ex.clear();build();}
+    // click a visible label to hide it
+    svg.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('text');if(!x||x.closest('.lab-layer')||x.classList.contains('lab-hid'))return;
+      const C=svg.getCTM();const q=geom(x,C?C.inverse():null);if(!q)return;toggle(q.key);});
+    const strip=v=>(v||'').replace(/\blab-hid\b/g,'').trim();
+    const mo=new MutationObserver(recs=>{if(busy||!anyHidden())return;
       const real=recs.some(r=>{const el=r.target;if(el.closest&&el.closest('.lab-layer'))return false;
         if(r.type==='childList')return ![...r.addedNodes,...r.removedNodes].every(n=>n.nodeType===1&&n.classList&&n.classList.contains('lab-layer'));
-        if(r.attributeName==='class'){if(el===svg)return false;return strip(r.oldValue)!==strip(el.getAttribute('class'));}
+        if(r.attributeName==='class')return strip(r.oldValue)!==strip(el.getAttribute('class'));
         return true;});
       if(!real)return;clearTimeout(timer);timer=setTimeout(build,60);});
     mo.observe(svg,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style','hidden','transform'],attributeOldValue:true});
-    // labels move when the figure is resized (zoom changes coordinates only through CSS, so nothing to do there)
-    label();figs.push({set:v=>set(v),btn});
+    label();figs.push({setAll,any:anyHidden});
   }
   // ---------- tables ----------
-  function tables(){return [...document.querySelectorAll('main table')].filter(t=>t.tBodies.length&&t.querySelector('tbody td+td'));}
-  function setTables(off){tables().forEach(t=>{t.classList.toggle('lab-tbl',off);if(!off)t.querySelectorAll('td.lab-rev').forEach(c=>c.classList.remove('lab-rev'));});}
-  document.addEventListener('click',e=>{const td=e.target.closest&&e.target.closest('table.lab-tbl tbody td');if(!td||td===td.parentElement.firstElementChild)return;
-    if(!td.classList.contains('lab-rev')){e.preventDefault();e.stopPropagation();td.classList.add('lab-rev');}
-    else if(!e.target.closest('a,button,input,select,label'))td.classList.remove('lab-rev');},true);
+  const cellOK=td=>td&&td.tagName==='TD'&&td.parentElement.parentElement.tagName==='TBODY'&&td!==td.parentElement.firstElementChild&&td.closest('main')&&!td.closest('.scorecard');
+  const cells=()=>[...document.querySelectorAll('main table tbody td')].filter(cellOK);
+  document.addEventListener('click',e=>{const td=e.target.closest&&e.target.closest('td');if(!cellOK(td))return;
+    if(td.classList.contains('lab-h')){e.preventDefault();e.stopPropagation();td.classList.remove('lab-h');sync();return;}
+    if(e.target.closest('a,button,input,select,textarea,label,summary'))return;
+    const sel=window.getSelection&&String(window.getSelection());if(sel&&sel.trim())return;
+    td.classList.add('lab-h');sync();},true);
   // ---------- global switch ----------
+  const pageHidden=()=>figs.some(f=>f.any())||!!document.querySelector('td.lab-h');
   function addGlobal(){document.querySelectorAll('.pagetabs').forEach(nav=>{
     if(!document.querySelector('main table, .vz-t'))return;
     const b=document.createElement('button');b.type='button';b.className='lab-global';
-    const draw=()=>{b.innerHTML=TAG+'<span class="lab-txt">'+(globalOff?'Show all labels':'Hide labels')+'</span>';b.setAttribute('aria-pressed',String(globalOff));b.title=globalOff?'Show every label and table cell again':'Hide diagram labels and table answers on this page. Tap a hidden label or cell to reveal it.';b.setAttribute('aria-label',b.title);};
-    b.addEventListener('click',()=>{globalOff=!globalOff;figs.forEach(f=>f.set(globalOff));setTables(globalOff);document.querySelectorAll('.lab-global').forEach(x=>x.__draw&&x.__draw());});
+    const draw=()=>{const h=pageHidden();b.innerHTML=TAG+'<span class="lab-txt">'+(h?'Show all labels':'Hide labels')+'</span>';b.setAttribute('aria-pressed',String(h));
+      b.title=h?'Show every label and table cell again':'Hide all diagram labels and table answers on this page. Click any label or cell to hide or show just that one.';b.setAttribute('aria-label',b.title);};
+    b.addEventListener('click',()=>{const h=!pageHidden();figs.forEach(f=>f.setAll(h));cells().forEach(c=>c.classList.toggle('lab-h',h));sync();});
     b.__draw=draw;draw();const th=nav.querySelector('.ux-theme');nav.insertBefore(b,th||null);});}
   setTimeout(()=>{document.querySelectorAll('.vz-t').forEach(setupFig);addGlobal();},20);
 })();
