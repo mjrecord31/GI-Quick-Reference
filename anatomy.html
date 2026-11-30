@@ -503,6 +503,26 @@ main [id]{scroll-margin-top:78px}
 .vid-nav{display:block;color:var(--sidefg);padding:7px 10px;border-radius:8px;font-weight:600;font-size:14px;text-decoration:none}
 .vid-nav:hover{background:rgba(255,255,255,.1)}
 .vid-field[hidden],.vid-empty[hidden],#vid-add[hidden]{display:none}
+.ux-theme{display:inline-flex;margin-left:auto;border:1px solid var(--btnline);border-radius:999px;overflow:hidden;background:var(--btn)}
+.ux-theme button{font:inherit;font-size:13px;font-weight:700;border:0;background:transparent;color:var(--btnfg);padding:6px 11px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.ux-theme button[aria-pressed="true"]{background:var(--blue);color:var(--paper)}
+.ux-theme svg{width:15px;height:15px;flex:none}
+@media(max-width:520px){.ux-theme button span{display:none}.ux-theme button{padding:6px 10px}}
+.vz-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end;margin:4px 0 6px}
+.vz-bar button{font:inherit;font-size:13px;font-weight:700;min-width:34px;height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--btnline);background:var(--btn);color:var(--btnfg);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.vz-bar button:disabled{opacity:.45;cursor:default}
+.vz-bar .vz-pct{font-size:12px;color:var(--muted);min-width:42px;text-align:center;font-variant-numeric:tabular-nums}
+.vz-bar svg{width:15px!important;height:15px!important;min-width:0!important;max-width:none!important;display:inline-block!important;flex:none}
+.vz-t.vz-zoomed{overflow:auto!important;max-height:80vh;cursor:grab}
+.vz-t.vz-zoomed.vz-drag{cursor:grabbing;user-select:none}
+.vz-t.vz-zoomed>svg{width:calc(var(--vz,1)*100%)!important;min-width:calc(var(--vz,1)*520px)!important;max-width:none!important}
+.vz-full{position:fixed!important;inset:0!important;z-index:2147483000!important;margin:0!important;border-radius:0!important;max-width:none!important;width:auto!important;overflow:auto!important;background:var(--paper)!important;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))!important;box-shadow:none!important;display:flex!important;flex-direction:column}
+.vz-full .vz-t{flex:1 1 auto;min-height:0;max-height:none!important;overflow:auto!important;display:flex;align-items:flex-start;justify-content:center}
+.vz-full .vz-t:not(.vz-zoomed)>svg{width:100%!important;min-width:0!important;height:100%!important;max-height:calc(100dvh - 150px)}
+.vz-full .vz-t.vz-zoomed>svg{height:auto!important;flex:none}
+.vz-full .vz-bar{position:sticky;top:0;z-index:2;background:var(--paper);padding:4px 0;margin:0 0 6px}
+.vz-full .anat-scrollhint{display:none!important}
+html.vz-lock,html.vz-lock body{overflow:hidden!important}
 .pagetabs{display:flex;gap:6px;margin:0 0 8px;flex-wrap:wrap}
 .pagetabs a{font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--btnline);background:var(--btn);color:var(--btnfg);text-decoration:none}
 .pagetabs a[aria-current="page"]{background:var(--blue);border-color:var(--blue);color:var(--paper)}
@@ -512,7 +532,8 @@ main [id]{scroll-margin-top:78px}
 .navgroup{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;opacity:.6;margin:14px 10px 4px;font-weight:800}
 .topic[data-pin="open"]>.topic-head{display:none}
 </style>
-</head><body><div class="shell"><aside>
+</head><body><script>try{var _t=localStorage.getItem("gi-theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script>
+<div class="shell"><aside>
 <div class="brand">GI Quick Reference<small>Composite clinical prototype</small></div><nav class="sidetabs" aria-label="Site pages"><a href="index.html">Clinical topics</a><a href="physiology.html">GI physiology</a><a href="anatomy.html" aria-current="page">Surgical anatomy</a><a href="https://claude.ai/artifact/7FQ9hkm2vigmvJEdRLE1rM" target="_blank" rel="noopener">Teaching videos ↗</a></nav><div class="search"><input aria-label="Filter this page" id="q" placeholder="Filter anatomy page" type="search"></div><div class="navlabel">On this page</div><nav id="nav" aria-label="Topics"><div class="navtopic" data-topic="topic-anat"><div class="navrow"><button class="navchev" type="button" aria-expanded="true" aria-label="Show sections"><span class="chev" aria-hidden="true"></span></button><a class="topic-main" href="#topic-anat">GI surgical anatomy</a></div><div class="subnav"><a href="#anat-explorer">Anatomy explorer</a><a href="#anat-compare">Papilla access &amp; ERCP</a><a href="#anat-sources">Primary / authoritative links</a></div></div></nav><div class="navlabel">Status</div><div style="font-size:12px;opacity:.78;padding:0 10px">Clinical prototype. Verify institutional policy and source versions before clinical deployment.</div>
 </aside><main>
 <!-- GS:START --><div class="gs-wrap"><nav class="pagetabs" aria-label="Site pages"><a href="index.html">Clinical topics</a><a href="physiology.html">GI physiology</a><a href="anatomy.html" aria-current="page">Surgical anatomy</a><a href="https://claude.ai/artifact/7FQ9hkm2vigmvJEdRLE1rM" target="_blank" rel="noopener">Teaching videos ↗</a></nav><div class="gs" role="search">
@@ -985,6 +1006,14 @@ function ibsr(){
   else x=tier('low','Criteria not met')+' Consider functional diarrhea/constipation, or other diagnoses.';
   $('ibsr-total').textContent=al?'Investigate':(met?sub:'Not met');$('ibsr-interp').innerHTML=x;
 }
+function stc(){
+  const a=document.querySelectorAll('.stc-a:checked').length,b=document.querySelectorAll('.stc-b:checked').length,ct=$('stc-b1').checked;
+  if(a){$('stc-total').textContent='Complicated';$('stc-interp').innerHTML=tier('high','Emergency')+' Resuscitate, broad-spectrum antibiotics, <b>emergency surgical consult</b>. Expect resection of the affected segment with end colostomy. No enemas or endoscopy.';return;}
+  if(ct&&b>=2){$('stc-total').textContent='Stercoral colitis, higher risk';$('stc-interp').innerHTML=tier('mid','Admit')+' IV fluids, antibiotics if systemic signs, early surgical consult, serial exams and lactate. Gentle disimpaction; endoscopic fragmentation for proximal fecaloma.';return;}
+  if(ct){$('stc-total').textContent='Uncomplicated stercoral colitis';$('stc-interp').innerHTML=tier('mid','Usually admit')+' Disimpaction and enemas, stop constipating drugs, observe for worsening pain, fever or lactate.';return;}
+  if(b){$('stc-total').textContent='Fecal impaction, watch closely';$('stc-interp').innerHTML=tier('low','Treat now')+' Disimpaction and enemas; get CT with IV contrast if pain, fever, leukocytosis or raised lactate.';return;}
+  $('stc-total').textContent='-';$('stc-interp').innerHTML='Check the findings that apply.';
+}
 function tgcho(){
   const a=document.querySelectorAll('.tgcho-a:checked').length,b=document.querySelectorAll('.tgcho-b:checked').length,c=$('tgcho-c1').checked;
   const g3=$('tgcho-g3').checked,g2=document.querySelectorAll('.tgcho-g2:checked').length;
@@ -1011,7 +1040,7 @@ function antith(){
   else{const dd=c==='ok'?2:c==='mod'?4:5;t='Hold '+dd+' days';x=tier('mid','Dabigatran')+' Hold '+dd+' days (renally cleared). No bridging. Resume 2–3 days after high-risk procedures.';}
   $('antith-total').textContent=t;$('antith-interp').innerHTML=x;
 }
-const calcs={gbs,oak,aims,cp,mayo,hbi,tw,meld,fib,bisap,crcint,barscreen,barsurv,hprx,rfac,cdirx,ascfluid,asclvp,tg18,cbdrisk,sbo,acpo,pouch,ahsev,lille,ltref,milan,kcc,glim,needs,refeed,sog,psc,pvt,hbvser,masp,aihs,ibsr,tgcho,cystf,antith};
+const calcs={gbs,oak,aims,cp,mayo,hbi,tw,meld,fib,bisap,crcint,barscreen,barsurv,hprx,rfac,cdirx,ascfluid,asclvp,tg18,cbdrisk,sbo,acpo,pouch,ahsev,lille,ltref,milan,kcc,glim,needs,refeed,sog,psc,pvt,hbvser,masp,aihs,ibsr,stc,tgcho,cystf,antith};
 Object.entries(calcs).forEach(([k,fn])=>{
   if(!$(k))return;
   document.querySelectorAll('#'+k+' select,#'+k+' input').forEach(el=>{el.addEventListener('change',fn);el.addEventListener('input',fn);});
@@ -1218,6 +1247,64 @@ if(location.hash)reveal(decodeURIComponent(location.hash.slice(1)),true);
   });
 })();
 // GS JS END
+
+// UX JS START
+(function(){
+  // ---------- theme ----------
+  const root=document.documentElement;const KEY='gi-theme';
+  const ICON={auto:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>',light:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',dark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>'};
+  let mode='auto';try{const s=localStorage.getItem(KEY);if(s==='light'||s==='dark')mode=s;}catch(e){}
+  function apply(){if(mode==='auto')root.removeAttribute('data-theme');else root.setAttribute('data-theme',mode);
+    document.querySelectorAll('.ux-theme button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));}
+  document.querySelectorAll('.pagetabs').forEach(nav=>{
+    const g=document.createElement('div');g.className='ux-theme';g.setAttribute('role','group');g.setAttribute('aria-label','Color theme');
+    [['auto','Auto'],['light','Light'],['dark','Dark']].forEach(([m,l])=>{const b=document.createElement('button');b.type='button';b.dataset.mode=m;b.title=l+' theme';b.setAttribute('aria-label',l+' theme');b.innerHTML=ICON[m]+'<span>'+l+'</span>';
+      b.addEventListener('click',()=>{mode=m;try{if(m==='auto')localStorage.removeItem(KEY);else localStorage.setItem(KEY,m);}catch(e){}apply();});g.appendChild(b);});
+    nav.appendChild(g);});
+  apply();
+  // ---------- figure zoom / full screen ----------
+  const STEPS=[1,1.25,1.5,2,2.5,3,4];
+  const IC={out:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg>',in:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg>',
+    full:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
+    exit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>'};
+  let openFig=null;
+  setTimeout(()=>document.querySelectorAll('.pfig-svgwrap, .anat-scroll').forEach(t=>{
+    if(!t.querySelector(':scope>svg'))return;
+    const fig=t.closest('.pfig, .anat-figure')||t.parentElement;
+    t.classList.add('vz-t');let z=0;
+    const bar=document.createElement('div');bar.className='vz-bar';bar.setAttribute('role','toolbar');bar.setAttribute('aria-label','Diagram size');
+    const mk=(html,label,fn)=>{const b=document.createElement('button');b.type='button';b.innerHTML=html;b.setAttribute('aria-label',label);b.title=label;b.addEventListener('click',fn);bar.appendChild(b);return b;};
+    const bo=mk(IC.out,'Zoom out',()=>set(z-1));
+    const pct=document.createElement('span');pct.className='vz-pct';pct.setAttribute('aria-live','polite');bar.appendChild(pct);
+    const bi=mk(IC.in,'Zoom in',()=>set(z+1));
+    const bf=mk('Fit','Fit to width',()=>set(0));
+    const bx=mk(IC.full+'<span>Full screen</span>','Full screen',()=>openFig===fig?close():open());
+    t.parentNode.insertBefore(bar,t);
+    function set(n){z=Math.max(0,Math.min(STEPS.length-1,n));t.style.setProperty('--vz',STEPS[z]);t.classList.toggle('vz-zoomed',z>0);
+      pct.textContent=Math.round(STEPS[z]*100)+'%';bo.disabled=z===0;bi.disabled=z===STEPS.length-1;bf.disabled=z===0;}
+    function open(){if(openFig)openFig.__vzClose();openFig=fig;fig.classList.add('vz-full');root.classList.add('vz-lock');
+      bx.innerHTML=IC.exit+'<span>Exit full screen</span>';bx.setAttribute('aria-label','Exit full screen');bx.title='Exit full screen (Esc)';
+      try{if(fig.requestFullscreen&&document.fullscreenEnabled)fig.requestFullscreen().catch(()=>{});}catch(e){}
+      bx.focus();}
+    function close(){fig.classList.remove('vz-full');root.classList.remove('vz-lock');openFig=null;
+      bx.innerHTML=IC.full+'<span>Full screen</span>';bx.setAttribute('aria-label','Full screen');bx.title='Full screen';
+      try{if(document.fullscreenElement===fig)document.exitFullscreen().catch(()=>{});}catch(e){}
+      set(z);fig.scrollIntoView({block:'nearest'});}
+    fig.__vzClose=close;
+    // drag to pan (mouse/pen) when zoomed
+    let d=null,moved=false;
+    t.addEventListener('pointerdown',e=>{if(!t.classList.contains('vz-zoomed')||e.pointerType==='touch'||e.button!==0)return;d={x:e.clientX,y:e.clientY,l:t.scrollLeft,tp:t.scrollTop};moved=false;});
+    window.addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(!moved&&Math.hypot(dx,dy)<5)return;moved=true;t.classList.add('vz-drag');t.scrollLeft=d.l-dx;t.scrollTop=d.tp-dy;});
+    window.addEventListener('pointerup',()=>{if(d){d=null;t.classList.remove('vz-drag');}});
+    t.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false;}},true);
+    // ctrl/cmd + wheel zoom
+    t.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();set(z+(e.deltaY<0?1:-1));},{passive:false});
+    set(0);
+  }),0);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openFig){openFig.__vzClose();}});
+  document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&openFig)openFig.__vzClose();});
+})();
+// UX JS END
 
 
 // filter
@@ -1450,7 +1537,7 @@ navLinks.forEach(a=>{const el=document.getElementById(a.getAttribute('href').sli
   const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   // ---- figures: steps, overlays, hotspots ----
   root.querySelectorAll('.pfig').forEach(fig=>{
-    const svg=fig.querySelector('svg');const cap=fig.querySelector('.pcap');
+    const svg=fig.querySelector('.pfig-svgwrap>svg');const cap=fig.querySelector('.pcap');
     let steps=[];const sj=fig.querySelector('script.psteps');if(sj){try{steps=JSON.parse(sj.textContent)}catch(e){}}
     const base=cap?cap.innerHTML:'';let cur=0,ov='',timer=null,info='';
     const dots=fig.querySelector('.pdots');
