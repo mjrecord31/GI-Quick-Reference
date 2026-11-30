@@ -528,6 +528,21 @@ main [id]{scroll-margin-top:78px}
 .vz-full .vz-bar{position:sticky;top:0;z-index:2;background:var(--paper);padding:4px 0;margin:0 0 6px}
 .vz-full .anat-scrollhint{display:none!important}
 html.vz-lock,html.vz-lock body{overflow:hidden!important}
+.lab-global{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:700;border:1px solid var(--btnline);background:var(--btn);color:var(--btnfg);border-radius:999px;padding:6px 12px;cursor:pointer}
+.lab-global[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:var(--paper)}
+.lab-global svg,.vz-bar .lab-btn svg{width:15px!important;height:15px!important;min-width:0!important;display:inline-block!important;flex:none}
+.pagetabs .lab-global{margin-left:auto}
+.pagetabs .lab-global+.ux-theme{margin-left:0}
+.vz-bar .lab-btn[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:var(--paper)}
+svg.lab-off text:not(.lab-rev){visibility:hidden}
+svg .lab-ph{fill:var(--paper);stroke:var(--muted);stroke-width:1;stroke-dasharray:3 2;cursor:pointer}
+svg .lab-ph:hover{stroke:var(--blue);stroke-width:1.6}
+svg .lab-ph.rev{fill:transparent;stroke:var(--blue);stroke-opacity:.45}
+.lab-tbl tbody td:not(:first-child){cursor:pointer;color:transparent;background-image:repeating-linear-gradient(135deg,transparent 0 6px,var(--soft) 6px 12px)}
+.lab-tbl tbody td:not(:first-child) *{visibility:hidden}
+.lab-tbl tbody td.lab-rev{color:inherit;background-image:none}
+.lab-tbl tbody td.lab-rev *{visibility:visible}
+.lab-note{font-size:12px;color:var(--muted);margin:4px 0}
 .pagetabs{display:flex;gap:6px;margin:0 0 8px;flex-wrap:wrap}
 .pagetabs a{font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--btnline);background:var(--btn);color:var(--btnfg);text-decoration:none}
 .pagetabs a[aria-current="page"]{background:var(--blue);border-color:var(--blue);color:var(--paper)}
@@ -1333,6 +1348,71 @@ if(location.hash)reveal(decodeURIComponent(location.hash.slice(1)),true);
   document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&openFig)openFig.__vzClose();});
 })();
 // UX JS END
+
+// LAB JS START
+(function(){
+  const NS='http://www.w3.org/2000/svg';
+  const TAG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.4" fill="currentColor"/></svg>';
+  const figs=[];let globalOff=false;
+  // ---------- diagrams ----------
+  function setupFig(t){
+    const svg=t.querySelector(':scope>svg');if(!svg)return;
+    const bar=t.previousElementSibling&&t.previousElementSibling.classList.contains('vz-bar')?t.previousElementSibling:null;
+    let off=false,busy=false,timer=null;const rev=new Set();
+    const btn=document.createElement('button');btn.type='button';btn.className='lab-btn';
+    function label(){btn.innerHTML=TAG+'<span>'+(off?'Show labels':'Hide labels')+'</span>';btn.setAttribute('aria-pressed',String(off));btn.title=off?'Show all labels':'Hide labels to quiz yourself (tap a box to reveal one)';}
+    btn.addEventListener('click',()=>set(!off));
+    if(bar){const full=bar.querySelector('[aria-label="Full screen"],[aria-label="Exit full screen"]');bar.insertBefore(btn,full||null);}else t.parentNode.insertBefore(btn,t);
+    function texts(){return [...svg.querySelectorAll('text')].filter(x=>!x.closest('.lab-layer')&&x.textContent.trim()&&x.getClientRects().length&&getComputedStyle(x).display!=='none');}
+    function build(){busy=true;
+      const old=svg.querySelector(':scope>.lab-layer');if(old)old.remove();
+      svg.querySelectorAll('text.lab-rev').forEach(x=>x.classList.remove('lab-rev'));
+      if(off){const g=document.createElementNS(NS,'g');g.setAttribute('class','lab-layer');
+        const inv=svg.getCTM();const M=inv?inv.inverse():null;
+        texts().forEach((x,i)=>{let bb;try{bb=x.getBBox();}catch(e){return;}if(!bb.width)return;
+          const m=x.getCTM();if(!m||!M)return;const r=M.multiply(m);
+          const P=(a,b)=>{const q=svg.createSVGPoint();q.x=a;q.y=b;return q.matrixTransform(r);};
+          const a=P(bb.x,bb.y),c=P(bb.x+bb.width,bb.y+bb.height);
+          const key=(x.textContent.trim()+'@'+Math.round(a.x)+','+Math.round(a.y));
+          const rc=document.createElementNS(NS,'rect');
+          rc.setAttribute('x',Math.min(a.x,c.x)-2);rc.setAttribute('y',Math.min(a.y,c.y)-1.5);rc.setAttribute('width',Math.max(Math.abs(c.x-a.x)+4,14));rc.setAttribute('height',Math.abs(c.y-a.y)+3);rc.setAttribute('rx',3);
+          rc.setAttribute('class','lab-ph');rc.setAttribute('role','button');rc.setAttribute('tabindex','-1');rc.setAttribute('aria-label','Reveal label');
+          const show=on=>{x.classList.toggle('lab-rev',on);rc.classList.toggle('rev',on);on?rev.add(key):rev.delete(key);};
+          if(rev.has(key))show(true);
+          rc.addEventListener('click',e=>{e.stopPropagation();show(!x.classList.contains('lab-rev'));});
+          g.appendChild(rc);});
+        svg.appendChild(g);}
+      svg.classList.toggle('lab-off',off);
+      mo.takeRecords();busy=false;}
+    function set(v){off=v;if(!off)rev.clear();label();build();}
+    // rebuild when the figure changes (steps, overlays, anatomy views)
+    const strip=v=>(v||'').replace(/\blab-rev\b/g,'').trim();
+    const mo=new MutationObserver(recs=>{if(busy||!off)return;
+      const real=recs.some(r=>{const el=r.target;if(el.closest&&el.closest('.lab-layer'))return false;
+        if(r.type==='childList')return ![...r.addedNodes,...r.removedNodes].every(n=>n.nodeType===1&&n.classList&&n.classList.contains('lab-layer'));
+        if(r.attributeName==='class'){if(el===svg)return false;return strip(r.oldValue)!==strip(el.getAttribute('class'));}
+        return true;});
+      if(!real)return;clearTimeout(timer);timer=setTimeout(build,60);});
+    mo.observe(svg,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style','hidden','transform'],attributeOldValue:true});
+    // labels move when the figure is resized (zoom changes coordinates only through CSS, so nothing to do there)
+    label();figs.push({set:v=>set(v),btn});
+  }
+  // ---------- tables ----------
+  function tables(){return [...document.querySelectorAll('main table')].filter(t=>t.tBodies.length&&t.querySelector('tbody td+td'));}
+  function setTables(off){tables().forEach(t=>{t.classList.toggle('lab-tbl',off);if(!off)t.querySelectorAll('td.lab-rev').forEach(c=>c.classList.remove('lab-rev'));});}
+  document.addEventListener('click',e=>{const td=e.target.closest&&e.target.closest('table.lab-tbl tbody td');if(!td||td===td.parentElement.firstElementChild)return;
+    if(!td.classList.contains('lab-rev')){e.preventDefault();e.stopPropagation();td.classList.add('lab-rev');}
+    else if(!e.target.closest('a,button,input,select,label'))td.classList.remove('lab-rev');},true);
+  // ---------- global switch ----------
+  function addGlobal(){document.querySelectorAll('.pagetabs').forEach(nav=>{
+    if(!document.querySelector('main table, .vz-t'))return;
+    const b=document.createElement('button');b.type='button';b.className='lab-global';
+    const draw=()=>{b.innerHTML=TAG+'<span class="lab-txt">'+(globalOff?'Show all labels':'Hide labels')+'</span>';b.setAttribute('aria-pressed',String(globalOff));b.title=globalOff?'Show every label and table cell again':'Hide diagram labels and table answers on this page. Tap a hidden label or cell to reveal it.';b.setAttribute('aria-label',b.title);};
+    b.addEventListener('click',()=>{globalOff=!globalOff;figs.forEach(f=>f.set(globalOff));setTables(globalOff);document.querySelectorAll('.lab-global').forEach(x=>x.__draw&&x.__draw());});
+    b.__draw=draw;draw();const th=nav.querySelector('.ux-theme');nav.insertBefore(b,th||null);});}
+  setTimeout(()=>{document.querySelectorAll('.vz-t').forEach(setupFig);addGlobal();},20);
+})();
+// LAB JS END
 
 
 // filter
