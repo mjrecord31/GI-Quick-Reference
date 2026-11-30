@@ -513,7 +513,12 @@ main [id]{scroll-margin-top:78px}
 .vz-bar button:disabled{opacity:.45;cursor:default}
 .vz-bar .vz-pct{font-size:12px;color:var(--muted);min-width:42px;text-align:center;font-variant-numeric:tabular-nums}
 .vz-bar svg{width:15px!important;height:15px!important;min-width:0!important;max-width:none!important;display:inline-block!important;flex:none}
+.vz-t{touch-action:pan-x pan-y}
+.vz-t:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.vz-hint{font-size:12px;color:var(--muted);margin-right:auto}
+@media(max-width:520px){.vz-hint{flex-basis:100%;order:9}}
 .vz-t.vz-zoomed{overflow:auto!important;max-height:80vh;cursor:grab}
+.vz-t.vz-small>svg{width:calc(var(--vz,1)*100%)!important;min-width:calc(var(--vz,1)*520px)!important;margin:0 auto}
 .vz-t.vz-zoomed.vz-drag{cursor:grabbing;user-select:none}
 .vz-t.vz-zoomed>svg{width:calc(var(--vz,1)*100%)!important;min-width:calc(var(--vz,1)*520px)!important;max-width:none!important}
 .vz-full{position:fixed!important;inset:0!important;z-index:2147483000!important;margin:0!important;border-radius:0!important;max-width:none!important;width:auto!important;overflow:auto!important;background:var(--paper)!important;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))!important;box-shadow:none!important;display:flex!important;flex-direction:column}
@@ -1263,25 +1268,32 @@ if(location.hash)reveal(decodeURIComponent(location.hash.slice(1)),true);
     nav.appendChild(g);});
   apply();
   // ---------- figure zoom / full screen ----------
-  const STEPS=[1,1.25,1.5,2,2.5,3,4];
+  const MIN=0.5,MAX=5;
   const IC={out:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg>',in:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg>',
     full:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
     exit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>'};
+  const coarse=window.matchMedia&&matchMedia('(pointer: coarse)').matches;
   let openFig=null;
   setTimeout(()=>document.querySelectorAll('.pfig-svgwrap, .anat-scroll').forEach(t=>{
     if(!t.querySelector(':scope>svg'))return;
     const fig=t.closest('.pfig, .anat-figure')||t.parentElement;
-    t.classList.add('vz-t');let z=0;
-    const bar=document.createElement('div');bar.className='vz-bar';bar.setAttribute('role','toolbar');bar.setAttribute('aria-label','Diagram size');
+    t.classList.add('vz-t');let sc=1;
+    const bar=document.createElement('div');bar.className='vz-bar';bar.setAttribute('role','toolbar');bar.setAttribute('aria-label','Diagram zoom');
+    const hint=document.createElement('span');hint.className='vz-hint';hint.textContent=coarse?'Pinch or tap ± to zoom':'Ctrl/⌘ + scroll, pinch or double-click to zoom';bar.appendChild(hint);
     const mk=(html,label,fn)=>{const b=document.createElement('button');b.type='button';b.innerHTML=html;b.setAttribute('aria-label',label);b.title=label;b.addEventListener('click',fn);bar.appendChild(b);return b;};
-    const bo=mk(IC.out,'Zoom out',()=>set(z-1));
+    const bo=mk(IC.out,'Zoom out',()=>zoomAt(sc/1.25));
     const pct=document.createElement('span');pct.className='vz-pct';pct.setAttribute('aria-live','polite');bar.appendChild(pct);
-    const bi=mk(IC.in,'Zoom in',()=>set(z+1));
-    const bf=mk('Fit','Fit to width',()=>set(0));
+    const bi=mk(IC.in,'Zoom in',()=>zoomAt(sc*1.25));
+    const bf=mk('Reset','Reset zoom to fit',()=>zoomAt(1));
     const bx=mk(IC.full+'<span>Full screen</span>','Full screen',()=>openFig===fig?close():open());
     t.parentNode.insertBefore(bar,t);
-    function set(n){z=Math.max(0,Math.min(STEPS.length-1,n));t.style.setProperty('--vz',STEPS[z]);t.classList.toggle('vz-zoomed',z>0);
-      pct.textContent=Math.round(STEPS[z]*100)+'%';bo.disabled=z===0;bi.disabled=z===STEPS.length-1;bf.disabled=z===0;}
+    function render(){t.style.setProperty('--vz',sc);t.classList.toggle('vz-zoomed',sc>1.001);t.classList.toggle('vz-small',sc<0.999);
+      pct.textContent=Math.round(sc*100)+'%';bo.disabled=sc<=MIN+1e-3;bi.disabled=sc>=MAX-1e-3;bf.disabled=Math.abs(sc-1)<1e-3;}
+    // zoom keeping the point under (cx,cy) fixed; default = centre of the visible area
+    function zoomAt(ns,cx,cy){ns=Math.max(MIN,Math.min(MAX,ns));if(Math.abs(ns-1)<0.04)ns=1;
+      const r=t.getBoundingClientRect();if(cx==null){cx=r.left+t.clientWidth/2;cy=r.top+t.clientHeight/2;}
+      const ox=cx-r.left,oy=cy-r.top,px=t.scrollLeft+ox,py=t.scrollTop+oy,k=ns/sc;
+      sc=ns;render();t.scrollLeft=px*k-ox;t.scrollTop=py*k-oy;}
     function open(){if(openFig)openFig.__vzClose();openFig=fig;fig.classList.add('vz-full');root.classList.add('vz-lock');
       bx.innerHTML=IC.exit+'<span>Exit full screen</span>';bx.setAttribute('aria-label','Exit full screen');bx.title='Exit full screen (Esc)';
       try{if(fig.requestFullscreen&&document.fullscreenEnabled)fig.requestFullscreen().catch(()=>{});}catch(e){}
@@ -1289,17 +1301,33 @@ if(location.hash)reveal(decodeURIComponent(location.hash.slice(1)),true);
     function close(){fig.classList.remove('vz-full');root.classList.remove('vz-lock');openFig=null;
       bx.innerHTML=IC.full+'<span>Full screen</span>';bx.setAttribute('aria-label','Full screen');bx.title='Full screen';
       try{if(document.fullscreenElement===fig)document.exitFullscreen().catch(()=>{});}catch(e){}
-      set(z);fig.scrollIntoView({block:'nearest'});}
+      render();fig.scrollIntoView({block:'nearest'});}
     fig.__vzClose=close;
-    // drag to pan (mouse/pen) when zoomed
-    let d=null,moved=false;
-    t.addEventListener('pointerdown',e=>{if(!t.classList.contains('vz-zoomed')||e.pointerType==='touch'||e.button!==0)return;d={x:e.clientX,y:e.clientY,l:t.scrollLeft,tp:t.scrollTop};moved=false;});
-    window.addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(!moved&&Math.hypot(dx,dy)<5)return;moved=true;t.classList.add('vz-drag');t.scrollLeft=d.l-dx;t.scrollTop=d.tp-dy;});
-    window.addEventListener('pointerup',()=>{if(d){d=null;t.classList.remove('vz-drag');}});
+    // pointers: mouse drag to pan when zoomed; two-finger pinch to zoom
+    const pts=new Map();let d=null,moved=false,pinch=null;
+    t.addEventListener('pointerdown',e=>{
+      if(e.pointerType==='touch'){pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+        if(pts.size===2){const [a,b]=[...pts.values()];pinch={dist:Math.hypot(a.x-b.x,a.y-b.y)||1,s:sc};}
+        return;}
+      if(!t.classList.contains('vz-zoomed')||e.button!==0)return;d={x:e.clientX,y:e.clientY,l:t.scrollLeft,tp:t.scrollTop};moved=false;});
+    t.addEventListener('pointermove',e=>{
+      if(pts.has(e.pointerId)){pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+        if(pinch&&pts.size===2){const [a,b]=[...pts.values()];const dist=Math.hypot(a.x-b.x,a.y-b.y)||1;moved=true;zoomAt(pinch.s*dist/pinch.dist,(a.x+b.x)/2,(a.y+b.y)/2);e.preventDefault();}
+        return;}
+      if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(!moved&&Math.hypot(dx,dy)<5)return;moved=true;t.classList.add('vz-drag');t.scrollLeft=d.l-dx;t.scrollTop=d.tp-dy;});
+    const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(d){d=null;t.classList.remove('vz-drag');}};
+    t.addEventListener('pointerup',up);t.addEventListener('pointercancel',up);t.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')up(e);});
     t.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false;}},true);
-    // ctrl/cmd + wheel zoom
-    t.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();set(z+(e.deltaY<0?1:-1));},{passive:false});
-    set(0);
+    // Ctrl/Cmd + wheel, and trackpad pinch (sent as ctrl+wheel)
+    t.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();zoomAt(sc*Math.exp(-e.deltaY*(e.deltaMode===1?0.05:0.0025)),e.clientX,e.clientY);},{passive:false});
+    // Safari trackpad pinch
+    let gs0=1;t.addEventListener('gesturestart',e=>{e.preventDefault();gs0=sc;});t.addEventListener('gesturechange',e=>{e.preventDefault();zoomAt(gs0*e.scale,e.clientX,e.clientY);});
+    // double-click: zoom in at the point, or reset when already zoomed
+    t.addEventListener('dblclick',e=>{e.preventDefault();zoomAt(sc>1.4?1:2,e.clientX,e.clientY);});
+    // keyboard when the diagram has focus
+    t.tabIndex=0;t.setAttribute('aria-label','Diagram. Use plus and minus keys to zoom, 0 to reset.');
+    t.addEventListener('keydown',e=>{if(e.target!==t)return;if(e.key==='+'||e.key==='='){zoomAt(sc*1.25);e.preventDefault();}else if(e.key==='-'||e.key==='_'){zoomAt(sc/1.25);e.preventDefault();}else if(e.key==='0'){zoomAt(1);e.preventDefault();}});
+    render();
   }),0);
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openFig){openFig.__vzClose();}});
   document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&openFig)openFig.__vzClose();});
