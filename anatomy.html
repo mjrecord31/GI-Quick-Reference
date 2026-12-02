@@ -528,6 +528,13 @@ main [id]{scroll-margin-top:78px}
 .vz-full .vz-bar{position:sticky;top:0;z-index:2;background:var(--paper);padding:4px 0;margin:0 0 6px}
 .vz-full .anat-scrollhint{display:none!important}
 html.vz-lock,html.vz-lock body{overflow:hidden!important}
+/* flow diagrams: any number of boxes, stack when too narrow */
+div.flow{display:flex!important;flex-direction:row;align-items:stretch;gap:8px;grid-template-columns:none!important}
+div.flow>.step{flex:1 1 0;min-width:0;overflow-wrap:break-word;hyphens:auto}
+div.flow>.arrow{flex:0 0 22px;transform:none!important}
+div.flow.flow-stack{flex-direction:column}
+div.flow.flow-stack>.step{flex:none}
+div.flow.flow-stack>.arrow{flex:none;height:18px;transform:rotate(90deg)!important}
 .lab-global{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:700;border:1px solid var(--btnline);background:var(--btn);color:var(--btnfg);border-radius:999px;padding:6px 12px;cursor:pointer}
 .lab-global[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:var(--paper)}
 .lab-global svg,.vz-bar .lab-btn svg{width:15px!important;height:15px!important;min-width:0!important;display:inline-block!important;flex:none}
@@ -1058,7 +1065,15 @@ function antith(){
   else{const dd=c==='ok'?2:c==='mod'?4:5;t='Hold '+dd+' days';x=tier('mid','Dabigatran')+' Hold '+dd+' days (renally cleared). No bridging. Resume 2–3 days after high-risk procedures.';}
   $('antith-total').textContent=t;$('antith-interp').innerHTML=x;
 }
-const calcs={gbs,oak,aims,cp,mayo,hbi,tw,meld,fib,bisap,crcint,barscreen,barsurv,hprx,rfac,cdirx,ascfluid,asclvp,tg18,cbdrisk,sbo,acpo,pouch,ahsev,lille,ltref,milan,kcc,glim,needs,refeed,sog,psc,pvt,hbvser,masp,aihs,ibsr,stc,tgcho,cystf,antith};
+function ngc(){
+  const a=document.querySelectorAll('.ngc-a:checked').length,b=$('ngc-5').checked,c=document.querySelectorAll('.ngc-c:checked').length,x=$('ngc-x').checked;
+  if(x){$('ngc-total').textContent='Do not remove';$('ngc-interp').innerHTML=tier('high','Escalate')+' Keep decompressing and get an urgent surgical review. Clamp trials are only for patients who are improving.';return;}
+  if(c===2&&(a>=3||b)){$('ngc-total').textContent='Passed clamp trial';$('ngc-interp').innerHTML=tier('low','Remove')+' Remove the NG tube, start clear liquids and advance as tolerated. Reinsert if vomiting or distension recur.';return;}
+  if(a>=3||b){$('ngc-total').textContent='Ready for a clamp trial';$('ngc-interp').innerHTML=tier('mid','Clamp')+' Clamp the main lumen for ~4–6 h, then reassess symptoms and check the residual.'+(b?' Contrast in the colon also supports removing the tube and feeding.':'');return;}
+  if(a){$('ngc-total').textContent='Not yet';$('ngc-interp').innerHTML=tier('mid','Continue')+' Keep the tube on suction; reassess daily. In adhesive SBO consider water-soluble contrast if not improving.';return;}
+  $('ngc-total').textContent='-';$('ngc-interp').innerHTML='Check the findings that apply.';
+}
+const calcs={gbs,oak,aims,cp,mayo,hbi,tw,meld,fib,bisap,crcint,barscreen,barsurv,hprx,rfac,cdirx,ascfluid,asclvp,tg18,cbdrisk,sbo,acpo,pouch,ahsev,lille,ltref,milan,kcc,glim,needs,refeed,sog,psc,pvt,hbvser,masp,aihs,ibsr,stc,tgcho,cystf,antith,ngc};
 Object.entries(calcs).forEach(([k,fn])=>{
   if(!$(k))return;
   document.querySelectorAll('#'+k+' select,#'+k+' input').forEach(el=>{el.addEventListener('change',fn);el.addEventListener('input',fn);});
@@ -1280,6 +1295,14 @@ if(location.hash)reveal(decodeURIComponent(location.hash.slice(1)),true);
       b.addEventListener('click',()=>{mode=m;try{if(m==='auto')localStorage.removeItem(KEY);else localStorage.setItem(KEY,m);}catch(e){}apply();});g.appendChild(b);});
     nav.appendChild(g);});
   apply();
+
+  // ---------- flow diagrams: stack vertically when boxes would be too narrow ----------
+  function fitFlow(f){const n=f.querySelectorAll(':scope>.step').length;if(!n)return;const w=f.clientWidth;if(!w)return;
+    const per=(w-(n-1)*30)/n;f.classList.toggle('flow-stack',per<150);}
+  const flows=[...document.querySelectorAll('div.flow')];
+  if(window.ResizeObserver){const ro=new ResizeObserver(es=>es.forEach(e=>fitFlow(e.target)));flows.forEach(f=>ro.observe(f));}
+  else{const all=()=>flows.forEach(fitFlow);window.addEventListener('resize',all);all();}
+  flows.forEach(fitFlow);
   // ---------- figure zoom / full screen ----------
   const MIN=0.5,MAX=5;
   const IC={out:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg>',in:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg>',
