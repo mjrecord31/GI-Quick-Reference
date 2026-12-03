@@ -541,10 +541,9 @@ div.flow.flow-stack>.arrow{flex:none;height:18px;transform:rotate(90deg)!importa
 .pagetabs .lab-global{margin-left:auto}
 .pagetabs .lab-global+.ux-theme{margin-left:0}
 .vz-bar .lab-btn[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:var(--paper)}
-svg text.lab-hid{visibility:hidden}
+svg text.lab-hid,svg .lab-hid-ln{visibility:hidden}
 .vz-t svg text{cursor:pointer}
-svg .lab-ph{fill:var(--paper);stroke:var(--muted);stroke-width:1;stroke-dasharray:3 2;cursor:pointer}
-svg .lab-ph:hover{stroke:var(--blue);stroke-width:1.6}
+svg .lab-ph{fill:transparent;stroke:none;opacity:0;cursor:default}
 main tbody td.lab-h{cursor:pointer;color:transparent!important;background-image:repeating-linear-gradient(135deg,transparent 0 6px,var(--soft) 6px 12px)}
 main tbody td.lab-h *{visibility:hidden}
 .lab-note{font-size:12px;color:var(--muted);margin:4px 0}
@@ -1397,17 +1396,23 @@ if(location.hash)reveal(decodeURIComponent(location.hash.slice(1)),true);
     function build(){busy=true;
       const old=svg.querySelector(':scope>.lab-layer');if(old)old.remove();
       svg.querySelectorAll('text.lab-hid').forEach(x=>x.classList.remove('lab-hid'));
+      svg.querySelectorAll('.lab-hid-ln').forEach(x=>x.classList.remove('lab-hid-ln'));const boxes=[];
       if(anyHidden()){const g=document.createElementNS(NS,'g');g.setAttribute('class','lab-layer');
         const C=svg.getCTM();const M=C?C.inverse():null;
         texts().forEach(x=>{const q=geom(x,M);if(!q)return;x.__labKey=q.key;
           if(!hidden(q.key))return;
-          x.classList.add('lab-hid');
+          x.classList.add('lab-hid');boxes.push(q);
           const rc=document.createElementNS(NS,'rect');
           rc.setAttribute('x',q.x-2);rc.setAttribute('y',q.y-1.5);rc.setAttribute('width',Math.max(q.w+4,14));rc.setAttribute('height',q.h+3);rc.setAttribute('rx',3);
           rc.setAttribute('class','lab-ph');rc.setAttribute('aria-label','Hidden label: click to show');
           rc.addEventListener('click',e=>{e.stopPropagation();toggle(q.key);});
           g.appendChild(rc);});
-        svg.appendChild(g);}
+        svg.appendChild(g);
+        // leader lines that touch a hidden label disappear with it
+        if(boxes.length&&M)svg.querySelectorAll('line').forEach(ln=>{if(ln.closest('.lab-layer'))return;const sw=parseFloat(ln.getAttribute('stroke-width')||getComputedStyle(ln).strokeWidth)||1;if(sw>2&&!ln.getAttribute('stroke-dasharray'))return;
+          const m=ln.getCTM();if(!m)return;const r=M.multiply(m);const pt=(a,b)=>{const q=svg.createSVGPoint();q.x=a;q.y=b;return q.matrixTransform(r);};
+          const ends=[pt(ln.x1.baseVal.value,ln.y1.baseVal.value),pt(ln.x2.baseVal.value,ln.y2.baseVal.value)];
+          if(ends.some(e=>boxes.some(b=>e.x>b.x-12&&e.x<b.x+b.w+12&&e.y>b.y-12&&e.y<b.y+b.h+12)))ln.classList.add('lab-hid-ln');});}
       label();sync();mo.takeRecords();busy=false;}
     function toggle(k){ex.has(k)?ex.delete(k):ex.add(k);build();}
     function setAll(v){all=v;ex.clear();build();}
