@@ -1236,6 +1236,19 @@ function ibsr(){
   else x=tier('low','Criteria not met')+' Consider functional diarrhea/constipation, or other diagnoses.';
   $('ibsr-total').textContent=al?'Investigate':(met?sub:'Not met');$('ibsr-interp').innerHTML=x;
 }
+function pfdr(){
+  const s=$('pfdr-s').checked,t=document.querySelectorAll('.pfdr-t:checked').length,sub=$('pfdr-sub').value;
+  if(!s&&!t){$('pfdr-total').textContent='-';$('pfdr-interp').innerHTML='Check the symptom criterion and the abnormal tests.';return;}
+  if(!s){$('pfdr-total').textContent='Criteria not met';$('pfdr-interp').innerHTML=tier('low','Symptoms required')+' Abnormal tests alone do not make the diagnosis: dyssynergia on manometry is common in healthy people.';return;}
+  if(t<2){$('pfdr-total').textContent='Not yet diagnostic';$('pfdr-interp').innerHTML=tier('mid',t+' of 3 tests')+' Need at least 2 abnormal tests. If only manometry or only the balloon test is abnormal, add defecography (barium or MR).';return;}
+  const name=sub==='dys'?'Dyssynergic defecation':sub==='prop'?'Inadequate defecatory propulsion':'Functional defecation disorder';
+  $('pfdr-total').textContent=name;$('pfdr-interp').innerHTML=tier('mid','Rome IV met')+' Refer for <b>biofeedback therapy</b>'+(sub==='prop'?' including abdominal push training':'')+' and treat stool consistency.';
+}
+function wex(){
+  const n=['sol','liq','gas','pad','life'].reduce((a,k)=>a+(+$('wex-'+k).value||0),0);
+  $('wex-total').textContent=n+' / 20';
+  $('wex-interp').innerHTML=n===0?'Perfect continence.':n<=7?tier('low','Mild')+' Start with stool-firming measures and pelvic floor exercises.':n<=14?tier('mid','Moderate')+' Conservative measures plus biofeedback; consider manometry and endoanal ultrasound.':tier('high','Severe')+' Specialist referral: anorectal testing, sacral nerve stimulation or surgical options.';
+}
 function stc(){
   const a=document.querySelectorAll('.stc-a:checked').length,b=document.querySelectorAll('.stc-b:checked').length,ct=$('stc-b1').checked;
   if(a){$('stc-total').textContent='Complicated';$('stc-interp').innerHTML=tier('high','Emergency')+' Resuscitate, broad-spectrum antibiotics, <b>emergency surgical consult</b>. Expect resection of the affected segment with end colostomy. No enemas or endoscopy.';return;}
@@ -1278,7 +1291,7 @@ function ngc(){
   if(a){$('ngc-total').textContent='Not yet';$('ngc-interp').innerHTML=tier('mid','Continue')+' Keep the tube on suction; reassess daily. In adhesive SBO consider water-soluble contrast if not improving.';return;}
   $('ngc-total').textContent='-';$('ngc-interp').innerHTML='Check the findings that apply.';
 }
-const calcs={gbs,oak,aims,cp,mayo,hbi,tw,meld,fib,bisap,crcint,barscreen,barsurv,hprx,rfac,cdirx,ascfluid,asclvp,tg18,cbdrisk,sbo,acpo,pouch,ahsev,lille,ltref,milan,kcc,glim,needs,refeed,sog,psc,pvt,hbvser,masp,aihs,ibsr,stc,tgcho,cystf,antith,ngc};
+const calcs={gbs,oak,aims,cp,mayo,hbi,tw,meld,fib,bisap,crcint,barscreen,barsurv,hprx,rfac,cdirx,ascfluid,asclvp,tg18,cbdrisk,sbo,acpo,pouch,ahsev,lille,ltref,milan,kcc,glim,needs,refeed,sog,psc,pvt,hbvser,masp,aihs,ibsr,pfdr,wex,stc,tgcho,cystf,antith,ngc};
 Object.entries(calcs).forEach(([k,fn])=>{
   if(!$(k))return;
   document.querySelectorAll('#'+k+' select,#'+k+' input').forEach(el=>{el.addEventListener('change',fn);el.addEventListener('input',fn);});
