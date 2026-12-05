@@ -15,8 +15,27 @@ const { chromium } = require('playwright');
     const cropped = await page.evaluate(() => {
       const svg = document.querySelector('.fig svg');
       const bg = svg.querySelector(':scope > rect');
+      function contentBox(svg, skip) {
+        // Union of every visible shape's box in the SVG's own units, INCLUDING half the
+        // stroke width (getBBox() alone ignores strokes, which clipped thick tubes).
+        const inv = svg.getScreenCTM().inverse();
+        let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+        svg.querySelectorAll('path,line,circle,ellipse,rect,polygon,polyline,text').forEach(el => {
+          if (el === skip || !el.getClientRects().length) return;          // hidden (display:none) or the page background
+          const b = el.getBBox();
+          if (!b.width && !b.height) return;
+          const cs = getComputedStyle(el);
+          const h = cs.stroke && cs.stroke !== 'none' ? (parseFloat(cs.strokeWidth) || 0) / 2 : 0;
+          const m = inv.multiply(el.getScreenCTM());
+          [[b.x - h, b.y - h], [b.x + b.width + h, b.y - h], [b.x - h, b.y + b.height + h], [b.x + b.width + h, b.y + b.height + h]].forEach(([x, y]) => {
+            const X = m.a * x + m.c * y + m.e, Y = m.b * x + m.d * y + m.f;
+            x0 = Math.min(x0, X); y0 = Math.min(y0, Y); x1 = Math.max(x1, X); y1 = Math.max(y1, Y);
+          });
+        });
+        return { x: x0, y: y0, width: x1 - x0, height: y1 - y0 };
+      }
+      const b = contentBox(svg, bg), pad = 10;
       bg.remove();
-      const b = svg.getBBox(), pad = 12;
       const vb = [b.x - pad, b.y - pad, b.width + 2 * pad, b.height + 2 * pad].map(v => Math.round(v * 10) / 10);
       bg.setAttribute('x', vb[0]); bg.setAttribute('y', vb[1]); bg.setAttribute('width', vb[2]); bg.setAttribute('height', vb[3]);
       svg.insertBefore(bg, svg.querySelector('title').nextSibling);   // white page behind the drawing
