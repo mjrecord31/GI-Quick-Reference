@@ -1,0 +1,109 @@
+/*
+ * PatientLibrary styles (assets/js/patient-library.js)
+ * Uses the site's theme tokens (--paper, --line, --ink, --muted, --btn, --btnline,
+ * --btnfg, --blue, --hover, --pillact...), so light/dark mode follow the site toggle.
+ * All classes are prefixed pl- so the module can drop into any page.
+ */
+.pl{--pl-radius:14px;--pl-gap:18px;margin-top:6px}
+.pl-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---- controls: search + category filters  */
+.pl-controls{padding:10px 0 8px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--line)}
+.pl-search{position:relative;max-width:640px}
+.pl-search svg{position:absolute;left:14px;top:50%;width:19px;height:19px;transform:translateY(-50%);fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;pointer-events:none}
+.pl-search input{width:100%;min-height:46px;padding:10px 14px 10px 42px;border:1.5px solid var(--inputline);border-radius:999px;background:var(--input);color:var(--ink);font:inherit;font-size:16px}
+.pl-search input::placeholder{color:var(--muted)}
+.pl-search input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 28%,transparent)}
+.pl-filters{display:flex;flex-wrap:wrap;gap:8px}
+.pl-chip{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--btnline);background:var(--btn);color:var(--btnfg);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.pl-chip:hover{background:var(--hover)}
+.pl-chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:var(--paper)}
+.pl-chip-n{font-size:12px;font-weight:700;min-width:22px;padding:1px 7px;border-radius:999px;background:var(--chip);color:var(--chipfg);text-align:center}
+.pl-chip[aria-pressed="true"] .pl-chip-n{background:color-mix(in srgb,var(--paper) 22%,transparent);color:var(--paper)}
+.pl-chip svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.pl-chip-fav[aria-pressed="true"] svg{fill:currentColor}
+.pl-count{margin:10px 2px 0;font-size:13px;color:var(--muted)}
+
+/* ---- focus: one consistent, high-contrast ring for every control */
+.pl :is(button,a,input):focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+/* ---- recently used strip */
+.pl-recent{margin:14px 0 4px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--pl-radius);background:var(--paper)}
+.pl-recent-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.pl-recent h2{margin:0;font-size:15px;color:var(--h3)}
+.pl-link{background:none;border:0;color:var(--btnfg);font:inherit;font-size:13px;font-weight:700;text-decoration:underline;cursor:pointer;min-height:36px;padding:0 6px}
+.pl-recent-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.pl-recent-item{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;background:var(--soft)}
+.pl-recent-item:hover{border-color:var(--blue)}
+.pl-recent-item img,.pl-recent-ph{width:52px;height:39px;flex:none;border-radius:6px;background:#fff;object-fit:contain;border:1px solid var(--line)}
+.pl-recent-ph svg{width:100%;height:100%;fill:none;stroke:#888;stroke-width:2}
+.pl-recent-t{font-size:13px;font-weight:700;line-height:1.25;min-width:0}
+.pl-recent-t small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+
+/* ---- gallery */
+.pl-group{margin-top:22px;scroll-margin-top:150px}
+.pl-group-h{display:flex;align-items:center;gap:8px;font-size:19px;margin:0 0 12px;color:var(--h3)}
+.pl-group-h svg{width:18px;height:18px;fill:#d9a400;stroke:#a77d00;stroke-width:1.5}
+.pl-group-n{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--chipfg)}
+.pl-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--pl-gap)}
+.pl-card{position:relative;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:var(--pl-radius);box-shadow:var(--shadow);overflow:hidden;scroll-margin-top:160px;transition:border-color .15s, box-shadow .15s}
+.pl-card:hover{border-color:var(--btnline)}
+.pl-card:focus-within{border-color:var(--blue)}
+.pl-flash{box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 45%,transparent)}
+/* thumbnails are black-on-white line art, so they stay on white in dark mode too */
+.pl-thumb{aspect-ratio:4/3;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.pl-thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.pl-ph{display:flex;flex-direction:column;align-items:center;gap:6px;color:#777;font-size:13px}
+.pl-ph svg{width:72px;height:54px;fill:none;stroke:#999;stroke-width:2}
+.pl-fav{position:absolute;top:8px;right:8px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:999px;border:1px solid #cfd6d0;background:rgba(255,255,255,.94);cursor:pointer;color:#6b746e}
+.pl-fav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.pl-fav:hover{color:#a77d00;border-color:#d9a400}
+.pl-fav[aria-pressed="true"]{color:#a77d00;border-color:#d9a400;background:#fff8dc}
+.pl-fav[aria-pressed="true"] svg{fill:#e6b000}
+.pl-body{padding:12px 14px 4px;flex:1}
+.pl-cat{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--sub)}
+.pl-title{margin:3px 0 4px;font-size:17px;line-height:1.25;color:var(--ink)}
+.pl-desc{margin:0;font-size:14px;line-height:1.45;color:var(--body2)}
+.pl-actions{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px 14px}
+.pl-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:1 1 auto;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--btnline);background:var(--btn);color:var(--btnfg);font:inherit;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap}
+.pl-btn:hover{background:var(--hover)}
+.pl-btn-primary{background:var(--blue);border-color:var(--blue);color:var(--paper)}
+.pl-btn-primary:hover{background:var(--blue2);border-color:var(--blue2)}
+.pl-btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pl-btn:disabled{opacity:.5;cursor:not-allowed}
+.pl-empty{margin-top:22px;padding:28px 18px;text-align:center;border:1.5px dashed var(--btnline);border-radius:var(--pl-radius);color:var(--muted);background:var(--paper)}
+.pl-empty b{color:var(--ink)}
+.pl-print-frame{position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none}
+
+/* ---- responsive: 3 columns desktop, 2 tablet, 1 phone */
+@media (max-width:1100px){.pl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pl-recent-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){
+  .pl-grid{grid-template-columns:1fr}
+  .pl-recent-list{grid-template-columns:1fr}
+  .pl-filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+  .pl-chip{flex:none}
+}
+
+/* ---- forced-colors / Windows high contrast */
+@media (forced-colors:active){
+  .pl-chip[aria-pressed="true"],.pl-btn-primary{forced-color-adjust:none;background:Highlight;color:HighlightText;border-color:Highlight}
+  .pl-fav[aria-pressed="true"] svg{fill:Highlight}
+  .pl-card{border:1px solid CanvasText}
+}
+@media (prefers-reduced-motion:reduce){.pl-card{transition:none}}
+
+/* ---- print: the page itself prints as a simple list */
+@media print{.pl-controls,.pl-actions,.pl-fav,.pl-recent{display:none!important}.pl-grid{grid-template-columns:repeat(3,1fr)}.pl-card{break-inside:avoid;box-shadow:none}}
+
+/* ---- page-level pieces (patient-diagrams.html) */
+.pd-disclaimer{display:flex;gap:10px;align-items:flex-start}
+.pd-roadmap{margin-top:30px}
+.pd-roadmap-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+.pd-roadmap-item{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.pd-roadmap-item h3{margin:0 0 4px;font-size:15px}
+.pd-roadmap-item p{margin:0;font-size:13.5px;color:var(--body2);line-height:1.45}
+.pd-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--chipwarn);color:var(--warnfg);margin-bottom:6px}
+.pd-howto{margin-top:12px;font-size:13.5px}
+.pd-howto code{font-size:12.5px;background:var(--formula);padding:1px 5px;border-radius:5px}
+@media (max-width:1100px){.pd-roadmap-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.pd-roadmap-grid{grid-template-columns:1fr}}

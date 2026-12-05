@@ -1,0 +1,194 @@
+{
+  "generatedBy": "tools/patient-diagrams/build.py",
+  "diagrams": [
+    {
+      "id": "esophagus-anatomy",
+      "title": "Esophagus Anatomy",
+      "category": "Upper GI",
+      "description": "Throat to stomach: upper and lower sphincters and where the esophagus passes through the diaphragm.",
+      "svg": "assets/patient-diagrams/svg/esophagus-anatomy.svg",
+      "pdf": "assets/patient-diagrams/pdf/esophagus-anatomy.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/esophagus-anatomy.png"
+    },
+    {
+      "id": "stomach-anatomy",
+      "title": "Stomach Anatomy",
+      "category": "Upper GI",
+      "description": "Fundus, body, antrum and pylorus, with the lesser and greater curvatures and the start of the duodenum.",
+      "svg": "assets/patient-diagrams/svg/stomach-anatomy.svg",
+      "pdf": "assets/patient-diagrams/pdf/stomach-anatomy.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/stomach-anatomy.png"
+    },
+    {
+      "id": "gerd-anatomy",
+      "title": "GERD Anatomy",
+      "category": "Upper GI",
+      "description": "How a weak lower esophageal sphincter lets stomach acid flow back up into the esophagus.",
+      "svg": "assets/patient-diagrams/svg/gerd-anatomy.svg",
+      "pdf": "assets/patient-diagrams/pdf/gerd-anatomy.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/gerd-anatomy.png"
+    },
+    {
+      "id": "hiatal-hernia",
+      "title": "Hiatal Hernia",
+      "category": "Upper GI",
+      "description": "Part of the stomach pushed up through a widened opening in the diaphragm into the chest.",
+      "svg": "assets/patient-diagrams/svg/hiatal-hernia.svg",
+      "pdf": "assets/patient-diagrams/pdf/hiatal-hernia.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/hiatal-hernia.png"
+    },
+    {
+      "id": "upper-endoscopy",
+      "title": "Upper Endoscopy Anatomy",
+      "category": "Upper GI",
+      "description": "Path of the scope during an EGD: mouth, esophagus, stomach and duodenum.",
+      "svg": "assets/patient-diagrams/svg/upper-endoscopy.svg",
+      "pdf": "assets/patient-diagrams/pdf/upper-endoscopy.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/upper-endoscopy.png"
+    },
+    {
+      "id": "liver-anatomy",
+      "title": "Liver Anatomy",
+      "category": "Hepatobiliary",
+      "description": "Right and left lobes, falciform ligament, gallbladder, portal vein, hepatic veins and IVC.",
+      "svg": "assets/patient-diagrams/svg/liver-anatomy.svg",
+      "pdf": "assets/patient-diagrams/pdf/liver-anatomy.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/liver-anatomy.png"
+    },
+    {
+      "id": "biliary-tree",
+      "title": "Biliary Tree",
+      "category": "Hepatobiliary",
+      "description": "Hepatic ducts, cystic duct, gallbladder and common bile duct draining at the ampulla.",
+      "svg": "assets/patient-diagrams/svg/biliary-tree.svg",
+      "pdf": "assets/patient-diagrams/pdf/biliary-tree.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/biliary-tree.png"
+    },
+    {
+      "id": "gallbladder",
+      "title": "Gallbladder",
+      "category": "Hepatobiliary",
+      "description": "Fundus, body and neck of the gallbladder with the cystic, common hepatic and common bile ducts.",
+      "svg": "assets/patient-diagrams/svg/gallbladder.svg",
+      "pdf": "assets/patient-diagrams/pdf/gallbladder.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/gallbladder.png"
+    },
+    {
+      "id": "ercp-anatomy",
+      "title": "ERCP Anatomy",
+      "category": "Hepatobiliary",
+      "description": "Duodenoscope at the papilla with a catheter passed into the bile duct; shows the pancreatic duct.",
+      "svg": "assets/patient-diagrams/svg/ercp-anatomy.svg",
+      "pdf": "assets/patient-diagrams/pdf/ercp-anatomy.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/ercp-anatomy.png"
+    },
+    {
+      "id": "pancreatic-anatomy",
+      "title": "Pancreatic Anatomy",
+      "category": "Pancreas",
+      "description": "Head, neck, body, tail and uncinate process, cradled by the duodenum, with the spleen and SMA/SMV.",
+      "svg": "assets/patient-diagrams/svg/pancreatic-anatomy.svg",
+      "pdf": "assets/patient-diagrams/pdf/pancreatic-anatomy.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/pancreatic-anatomy.png"
+    },
+    {
+      "id": "pancreatic-duct",
+      "title": "Pancreatic Duct Anatomy",
+      "category": "Pancreas",
+      "description": "Main and accessory pancreatic ducts, common bile duct, and the major and minor papillae.",
+      "svg": "assets/patient-diagrams/svg/pancreatic-duct.svg",
+      "pdf": "assets/patient-diagrams/pdf/pancreatic-duct.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/pancreatic-duct.png"
+    },
+    {
+      "id": "small-intestine",
+      "title": "Small Intestine Anatomy",
+      "category": "Small Bowel",
+      "description": "Duodenum, jejunum and ileum from the stomach to the ileocecal valve, framed by the colon.",
+      "svg": "assets/patient-diagrams/svg/small-intestine.svg",
+      "pdf": "assets/patient-diagrams/pdf/small-intestine.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/small-intestine.png"
+    },
+    {
+      "id": "celiac-disease",
+      "title": "Celiac Disease Template",
+      "category": "Small Bowel",
+      "description": "Healthy villi beside the flattened villi, deeper crypts and inflammation of celiac disease.",
+      "svg": "assets/patient-diagrams/svg/celiac-disease.svg",
+      "pdf": "assets/patient-diagrams/pdf/celiac-disease.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/celiac-disease.png"
+    },
+    {
+      "id": "crohn-small-bowel",
+      "title": "Crohn Disease Small Bowel Template",
+      "category": "Small Bowel",
+      "description": "Inflamed segments with skip areas, a stricture and a fistula between loops.",
+      "svg": "assets/patient-diagrams/svg/crohn-small-bowel.svg",
+      "pdf": "assets/patient-diagrams/pdf/crohn-small-bowel.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/crohn-small-bowel.png"
+    },
+    {
+      "id": "colon-anatomy",
+      "title": "Colon Anatomy",
+      "category": "Colon",
+      "description": "Cecum and appendix through the ascending, transverse, descending and sigmoid colon to the rectum.",
+      "svg": "assets/patient-diagrams/svg/colon-anatomy.svg",
+      "pdf": "assets/patient-diagrams/pdf/colon-anatomy.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/colon-anatomy.png"
+    },
+    {
+      "id": "diverticulosis",
+      "title": "Diverticulosis Template",
+      "category": "Colon",
+      "description": "Small pouches in the colon wall, most often in the sigmoid colon.",
+      "svg": "assets/patient-diagrams/svg/diverticulosis.svg",
+      "pdf": "assets/patient-diagrams/pdf/diverticulosis.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/diverticulosis.png"
+    },
+    {
+      "id": "colon-polyp-map",
+      "title": "Colon Polyp Location Map",
+      "category": "Colon",
+      "description": "Numbered colon segments with approximate distances and a table to record polyp size and location.",
+      "svg": "assets/patient-diagrams/svg/colon-polyp-map.svg",
+      "pdf": "assets/patient-diagrams/pdf/colon-polyp-map.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/colon-polyp-map.png"
+    },
+    {
+      "id": "colonoscopy-anatomy",
+      "title": "Colonoscopy Anatomy",
+      "category": "Colon",
+      "description": "Path of the colonoscope from the anus around to the cecum and terminal ileum.",
+      "svg": "assets/patient-diagrams/svg/colonoscopy-anatomy.svg",
+      "pdf": "assets/patient-diagrams/pdf/colonoscopy-anatomy.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/colonoscopy-anatomy.png"
+    },
+    {
+      "id": "rectum-anus",
+      "title": "Rectum and Anus",
+      "category": "Rectum and Pelvic Floor",
+      "description": "Rectum, anal canal, dentate line, internal and external sphincters and pelvic floor muscle.",
+      "svg": "assets/patient-diagrams/svg/rectum-anus.svg",
+      "pdf": "assets/patient-diagrams/pdf/rectum-anus.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/rectum-anus.png"
+    },
+    {
+      "id": "hemorrhoids",
+      "title": "Hemorrhoid Template",
+      "category": "Rectum and Pelvic Floor",
+      "description": "Internal and external hemorrhoids on a side view, plus a clock-face map to mark locations.",
+      "svg": "assets/patient-diagrams/svg/hemorrhoids.svg",
+      "pdf": "assets/patient-diagrams/pdf/hemorrhoids.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/hemorrhoids.png"
+    },
+    {
+      "id": "pelvic-floor",
+      "title": "Pelvic Floor Anatomy",
+      "category": "Rectum and Pelvic Floor",
+      "description": "Side view of the bladder, rectum, puborectalis sling, anorectal angle and pelvic floor muscles.",
+      "svg": "assets/patient-diagrams/svg/pelvic-floor.svg",
+      "pdf": "assets/patient-diagrams/pdf/pelvic-floor.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/pelvic-floor.png"
+    }
+  ]
+}
