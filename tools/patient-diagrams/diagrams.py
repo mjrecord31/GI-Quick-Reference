@@ -166,7 +166,7 @@ ST_RUGAE = ["M300,190 C340,250 380,300 400,400", "M340,170 C390,230 420,300 420,
             "M270,250 C300,320 330,380 320,450", "M220,470 C260,460 300,440 330,420"]
 
 
-def stomach(ox=0, oy=0, s=1.0, esophagus=True, duodenum=True, rugae=True, eso_top=20):
+def stomach(ox=0, oy=0, s=1.0, esophagus=True, duodenum=True, rugae=False, eso_top=20):
     out = []
     if duodenum:
         out.append(tubes([(tp("M138,444 C110,444 90,452 82,475 L78,580", ox, oy, s), 40 * s)]))
