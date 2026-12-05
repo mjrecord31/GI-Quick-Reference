@@ -1,0 +1,51 @@
+/* DiagramViewer (assets/js/diagram-viewer.js): in-page viewer with label checkboxes and print. */
+.pl-thumb-btn{width:100%;padding:0;border:0;border-bottom:1px solid var(--line);cursor:zoom-in;font:inherit}
+.pl-thumb-btn:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+
+.pdv{width:min(1200px,96vw);height:min(860px,94vh);max-width:none;max-height:none;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.pdv[open]{display:flex;flex-direction:column}
+.pdv::backdrop{background:rgba(15,22,18,.55)}
+.pdv-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 18px;border-bottom:1px solid var(--line)}
+.pdv-head h2{margin:0;font-size:19px}
+.pdv-close{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:999px;border:1px solid var(--btnline);background:var(--btn);color:var(--btnfg);cursor:pointer}
+.pdv-close svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.pdv-main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 290px}
+/* line art stays on white in dark mode */
+.pdv-fig{min-height:0;background:#fff;display:flex;align-items:center;justify-content:center;padding:10px}
+.pdv-fig svg{width:100%;height:100%;display:block}
+.pdv-loading{color:#555}
+.pdv-side{display:flex;flex-direction:column;gap:12px;padding:14px;border-left:1px solid var(--line);min-height:0}
+.pdv-labels{flex:1;min-height:0;display:flex;flex-direction:column;margin:0;padding:0;border:0}
+.pdv-labels legend{font-weight:700;font-size:15px;margin-bottom:8px;padding:0}
+.pdv-count{font-weight:400;color:var(--muted);font-size:13px}
+.pdv-quick{display:flex;gap:8px;margin-bottom:8px}
+.pdv-list{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:2px;padding-right:4px}
+.pdv-item{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 8px;border-radius:8px;cursor:pointer;font-size:14px;line-height:1.3}
+.pdv-item:hover{background:var(--hover)}
+.pdv-item input{width:20px;height:20px;flex:none;accent-color:var(--blue)}
+.pdv-item input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.pdv-print{flex:none;width:100%}
+.pdv-tip{margin:0;font-size:12.5px;color:var(--muted);line-height:1.4}
+.pd-sub{font-size:14.5px;color:var(--body2)}
+
+@media (max-width:760px){
+  .pdv{width:100vw;height:100dvh;border-radius:0}
+  .pdv-main{grid-template-columns:1fr;grid-template-rows:minmax(220px,45%) 1fr}
+  .pdv-side{border-left:0;border-top:1px solid var(--line)}
+}
+
+/* Print: only the chosen drawing, full landscape page */
+#pdv-printbox{display:none}
+@media print{
+  html.pdv-printing body > *:not(#pdv-printbox){display:none!important}
+  html.pdv-printing #pdv-printbox{display:flex;flex-direction:column;height:7.75in;font-family:Helvetica,Arial,sans-serif;color:#111}
+  html.pdv-printing, html.pdv-printing body{background:#fff!important}
+  .pdv-p-top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #111;padding-bottom:3px}
+  .pdv-p-top b{font-size:14pt}
+  .pdv-p-top span{font-size:9pt;color:#555}
+  .pdv-p-fig{flex:1;min-height:0;padding-top:4px}
+  .pdv-p-fig svg{width:100%;height:100%;display:block}
+}
+/* named page: only the viewer printout is landscape, printing the gallery itself is unaffected */
+#pdv-printbox{page:pdv}
+@page pdv{size:letter landscape;margin:0.35in}

@@ -24,6 +24,20 @@
 .pl-chip-fav[aria-pressed="true"] svg{fill:currentColor}
 .pl-count{margin:10px 2px 0;font-size:13px;color:var(--muted)}
 
+/* ---- labels on/off switches (page-wide in the controls, and one per card) */
+.pl-labels-all{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.pl-hint{font-size:12.5px;color:var(--muted)}
+.pl-switch{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:6px 14px 6px 8px;border-radius:999px;border:1px solid var(--btnline);background:var(--btn);color:var(--btnfg);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.pl-switch:hover{background:var(--hover)}
+.pl-switch-track{position:relative;width:40px;height:22px;border-radius:999px;background:#9aa49e;transition:background .15s;flex:none}
+.pl-switch-dot{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:left .15s}
+.pl-switch[aria-checked="true"] .pl-switch-track{background:var(--blue)}
+.pl-switch[aria-checked="true"] .pl-switch-dot{left:21px}
+.pl-card-switch{position:absolute;top:8px;left:8px;min-height:44px;background:rgba(255,255,255,.94);border-color:#cfd6d0;color:#2f4a40;font-size:13px}
+.pl-card-switch:hover{background:#fff}
+.pl-card-switch[aria-checked="true"] .pl-switch-track{background:#4a6b5d}
+@media (forced-colors:active){.pl-switch[aria-checked="true"] .pl-switch-track{background:Highlight}}
+
 /* ---- focus: one consistent, high-contrast ring for every control */
 .pl :is(button,a,input):focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 

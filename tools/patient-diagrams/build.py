@@ -24,55 +24,33 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 OUT = os.path.join(ROOT, "assets", "patient-diagrams")
 sys.path.insert(0, HERE)
-from diagrams import DIAGRAMS, render_diagram  # noqa: E402
+from diagrams import DIAGRAMS, render_diagram, BLANK_VIEWBOX  # noqa: E402
 
 FONT = "Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif"
 
 
-def svg_doc(body, title):
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" '
+def svg_doc(body, title, viewbox=(0, 0, 800, 600)):
+    x, y, w, h = viewbox
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x} {y} {w} {h}" width="{w}" height="{h}" '
             f'font-family="{FONT}" role="img" aria-label="{html.escape(title)}">'
-            f'<title>{html.escape(title)}</title><rect width="800" height="600" fill="#fff"/>{body}</svg>')
+            f'<title>{html.escape(title)}</title><rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#fff"/>{body}</svg>')
 
 
-EXTRA = {
-    "findings": ('<h2>Findings</h2><div class="rule"></div><div class="rule"></div><div class="rule"></div>', 7.2),
-    "polyps": ('<h2>Polyps</h2><table><thead><tr><th style="width:6%">#</th><th style="width:30%">Location</th>'
-               '<th style="width:14%">Size</th><th style="width:16%">Removed?</th><th>Notes</th></tr></thead><tbody>'
-               + "".join(f"<tr><td>{i}</td><td></td><td></td><td></td><td></td></tr>" for i in range(1, 6))
-               + "</tbody></table>", 6.8),
-}
-
-
-def pdf_html(svg, title, category, extra):
-    block, size = EXTRA.get(extra, ("", 7.4))
+def pdf_html(svg, title, category):
+    """One landscape Letter page: a slim title line, then the drawing as large as the page allows."""
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>
-@page{{size:Letter;margin:0.45in 0.55in}}
+@page{{size:Letter landscape;margin:0.35in}}
 *{{box-sizing:border-box}}
-body{{margin:0;font-family:{FONT};color:#111}}
-.top{{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px solid #111;padding-bottom:4px}}
-.brand{{font-size:10pt;letter-spacing:.04em;text-transform:uppercase;color:#444}}
-.cat{{font-size:10pt;color:#444}}
-h1{{font-size:20pt;margin:10px 0 2px}}
-.fig{{display:flex;justify-content:center;margin:4px 0}}
-.fig svg{{width:{size}in;height:{size*0.75:.2f}in}}
-h2{{font-size:11pt;margin:8px 0 2px;text-transform:uppercase;letter-spacing:.04em;color:#333}}
-.rule{{border-bottom:1px solid #999;height:24px}}
-table{{width:100%;border-collapse:collapse;font-size:10pt}}
-th,td{{border:1px solid #777;padding:3px 6px;height:22px;text-align:left}}
-th{{background:#f0f0f0}}
-.who{{display:flex;gap:24px;margin-top:12px;font-size:10.5pt}}
-.who span{{flex:1;border-bottom:1px solid #111;padding-bottom:2px}}
-.disc{{margin-top:8px;font-size:8.2pt;color:#555;line-height:1.35}}
+html,body{{margin:0;height:100%}}
+body{{font-family:{FONT};color:#111;display:flex;flex-direction:column;height:7.8in}}
+.top{{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #111;padding-bottom:3px}}
+.top b{{font-size:14pt}}
+.top span{{font-size:9pt;color:#555}}
+.fig{{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding-top:4px}}
+.fig svg{{width:100%;height:100%;display:block}}
 </style></head><body>
-<div class="top"><span class="brand">GI Quick Reference · Patient Education</span><span class="cat">{html.escape(category)}</span></div>
-<h1>{html.escape(title)}</h1>
+<div class="top"><b>{html.escape(title)}</b><span>{html.escape(category)} · GI Quick Reference · simplified illustration, not to scale</span></div>
 <div class="fig">{svg}</div>
-{block}
-<h2>Notes</h2><div class="rule"></div><div class="rule"></div><div class="rule"></div>
-<div class="who"><span>Patient</span><span>Clinician</span><span style="flex:.6">Date</span></div>
-<div class="disc">Simplified anatomical illustration for education and patient communication. Not to scale. It does not replace formal
-medical imaging, procedure reports or advice from your care team.</div>
 </body></html>"""
 
 
@@ -88,18 +66,23 @@ def main(argv):
         manifest.append({"id": did, "title": title, "category": cat, "description": desc,
                          "svg": f"assets/patient-diagrams/svg/{did}.svg",
                          "pdf": f"assets/patient-diagrams/pdf/{did}.pdf",
-                         "thumbnail": f"assets/patient-diagrams/thumbnails/{did}.png"})
+                         "thumbnail": f"assets/patient-diagrams/thumbnails/{did}.png",
+                         "pdfBlank": f"assets/patient-diagrams/pdf/{did}-blank.pdf",
+                         "thumbnailBlank": f"assets/patient-diagrams/thumbnails/{did}-blank.png"})
         if only and did not in only:
             continue
-        svg = svg_doc(render_diagram(fn), title)
-        with open(os.path.join(OUT, "svg", did + ".svg"), "w") as f:
-            f.write(svg)
-        page = os.path.join(tmp, did + ".html")
-        with open(page, "w") as f:
-            f.write(pdf_html(svg, title, cat, extra))
-        jobs.append({"id": did, "page": page, "svg": os.path.join(OUT, "svg", did + ".svg"),
-                     "pdf": os.path.join(OUT, "pdf", did + ".pdf"),
-                     "png": os.path.join(OUT, "thumbnails", did + ".png")})
+        # two versions of every diagram: labeled, and a blank template (labels off, cropped to the drawing)
+        for suffix, labels, vb in (("", True, (0, 0, 800, 600)), ("-blank", False, BLANK_VIEWBOX)):
+            name = did + suffix
+            svg = svg_doc(render_diagram(fn, labels=labels), title + ("" if labels else " (blank)"), vb)
+            with open(os.path.join(OUT, "svg", name + ".svg"), "w") as f:
+                f.write(svg)
+            page = os.path.join(tmp, name + ".html")
+            with open(page, "w") as f:
+                f.write(pdf_html(svg, title, cat))
+            jobs.append({"id": name, "page": page, "svg": os.path.join(OUT, "svg", name + ".svg"),
+                         "pdf": os.path.join(OUT, "pdf", name + ".pdf"),
+                         "png": os.path.join(OUT, "thumbnails", name + ".png")})
     jf = os.path.join(tmp, "jobs.json")
     with open(jf, "w") as f:
         json.dump(jobs, f)
@@ -119,7 +102,7 @@ def write_data_file(manifest):
     rows = []
     for m in manifest:
         rows.append("  {\n" + ",\n".join(
-            f"    {k}: {json.dumps(m[k])}" for k in ("id", "title", "category", "description", "thumbnail", "pdf", "svg"))
+            f"    {k}: {json.dumps(m[k])}" for k in ("id", "title", "category", "description", "thumbnail", "pdf", "thumbnailBlank", "pdfBlank", "svg"))
             + ",\n    tags: [],\n    status: \"ready\"\n  }")
     with open(os.path.join(OUT, "metadata", "patient-diagrams-data.js"), "w") as f:
         f.write(DATA_HEADER + "const patientDiagrams = [\n" + ",\n".join(rows) + "\n];\n\nwindow.patientDiagrams = patientDiagrams;\n")
@@ -144,6 +127,9 @@ DATA_HEADER = """/*
  *   description  one or two sentences shown on the card and searched
  *   thumbnail    path to the preview image; leave "" to show a placeholder
  *   pdf          path to the printable PDF; leave "" while the PDF is not ready (buttons are disabled)
+ *   pdfBlank     optional: the same diagram with labels off (blank template). When present the card
+ *                shows a "Labels" switch and Open / Download / Print use whichever version is chosen
+ *   thumbnailBlank optional: preview of the blank version
  *   svg          optional: line drawing used as the base layer by the planned "Draw Online" canvas
  *   tags         optional: extra search words (e.g. ["GERD", "heartburn"])
  *   status       "ready" or "placeholder"

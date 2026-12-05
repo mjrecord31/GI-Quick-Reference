@@ -14,11 +14,14 @@
  *     items: procedureHandouts,                        // same shape as patientDiagrams
  *     categories: ['Endoscopy', 'Colonoscopy', ...],   // filter buttons, in order
  *     namespace: 'handouts',                           // keeps favorites/recents separate
- *     labels: { item: 'handout', items: 'handouts' }
+ *     labels: { item: 'handout', items: 'handouts' },
+ *     thumbAction: 'labels'                            // optional: thumbnail click runs this action
  *   });
  *
  * ITEM SHAPE (see assets/patient-diagrams/metadata/patient-diagrams-data.js)
- *   { id, title, category, description, thumbnail, pdf, svg?, tags?, status? }
+ *   { id, title, category, description, thumbnail, pdf, pdfBlank?, thumbnailBlank?, svg?, tags?, status? }
+ *   With pdfBlank, the card gets a "Labels" on/off switch (and the page a switch for all
+ *   cards); Open / Download / Print then act on whichever version is showing.
  *
  * EXTENDING: card actions are a registry. Every card gets the built-in
  * actions (open, download, print) plus any registered with
@@ -84,7 +87,7 @@
     },
     {
       id: 'download', label: 'Download PDF', icon: ICON.download, kind: 'link',
-      attrs: item => ({ href: item.pdf, download: item.id + '.pdf' })
+      attrs: item => ({ href: item.pdf, download: item.fileName })
     },
     {
       id: 'print', label: 'Print', icon: ICON.print, kind: 'button',
@@ -139,11 +142,35 @@
     const KEY_FAV = 'gi-pl:' + ns + ':favorites';
     const KEY_REC = 'gi-pl:' + ns + ':recent';
     const MAX_RECENT = opts.maxRecent || 5;
+    // optional: clicking a thumbnail runs this registered action (e.g. the label viewer)
+    const thumbAct = opts.thumbAction ? ACTIONS.find(a => a.id === opts.thumbAction) : null;
     const L = Object.assign({ item: 'diagram', items: 'diagrams' }, opts.labels || {});
     const items = (opts.items || []).filter(it => it && it.id && it.title);
     const byId = new Map(items.map(it => [it.id, it]));
     const categories = (opts.categories && opts.categories.length ? opts.categories
       : Array.from(new Set(items.map(it => it.category))));
+
+    // Labels on/off: a page-wide default plus per-card overrides (both remembered).
+    // Items with a pdfBlank version get a "Labels" switch; actions then use the chosen PDF.
+    const KEY_LAB = 'gi-pl:' + ns + ':labels';
+    const labStore = store.get(KEY_LAB, { all: true, cards: {} });
+    let labelsAll = labStore.all !== false;
+    const labelCards = Object.assign({}, labStore.cards || {});
+    const hasBlank = it => !!it.pdfBlank;
+    const showLabels = it => !hasBlank(it) || (it.id in labelCards ? labelCards[it.id] : labelsAll);
+    /** The version of an item the actions should use (labeled or blank). */
+    function view(it) {
+      const lab = showLabels(it);
+      return Object.assign({}, it, {
+        labels: lab,
+        baseTitle: it.title,
+        pdf: lab ? it.pdf : it.pdfBlank,
+        thumbnail: lab ? it.thumbnail : (it.thumbnailBlank || it.thumbnail),
+        fileName: it.id + (lab ? '' : '-blank') + '.pdf',
+        title: it.title + (lab ? '' : ' (blank, no labels)')
+      });
+    }
+    function saveLabels() { store.set(KEY_LAB, { all: labelsAll, cards: labelCards }); }
 
     let favorites = new Set(store.get(KEY_FAV, []).filter(id => byId.has(id)));
     let recent = store.get(KEY_REC, []).filter(r => r && byId.has(r.id));
@@ -158,6 +185,8 @@
       setFilter(f) { filter = f; render(); },
       setQuery(q) { query = q; input.value = q; render(); },
       isFavorite: id => favorites.has(id),
+      /** Turn labels on/off for one item (id) or, with no id, for every item. */
+      setLabels(on, id) { if (id) labelCards[id] = !!on; else { labelsAll = !!on; Object.keys(labelCards).forEach(k => delete labelCards[k]); } saveLabels(); render(); },
       toggleFavorite,
       markUsed,
       render,
@@ -174,6 +203,9 @@
             'placeholder="Search ' + esc(L.items) + ' (e.g., colon, ERCP, hernia)" aria-describedby="pl-count-' + ns + '">' +
         '</div>' +
         '<div class="pl-filters" role="group" aria-label="Filter by category"></div>' +
+        (items.some(hasBlank) ? '<div class="pl-labels-all"><button type="button" class="pl-switch" role="switch" data-pl="labels-all" aria-checked="true">' +
+          '<span class="pl-switch-track" aria-hidden="true"><span class="pl-switch-dot"></span></span><span>Labels on all diagrams</span></button>' +
+          '<span class="pl-hint">Off = blank templates. Open, Download and Print use the version shown on each card.</span></div>' : '') +
       '</div>' +
       '<p class="pl-count" id="pl-count-' + ns + '" aria-live="polite"></p>' +
       '<section class="pl-recent" aria-labelledby="pl-recent-h-' + ns + '" hidden>' +
@@ -219,6 +251,8 @@
     // ---- one card
     function cardHTML(it) {
       const fav = favorites.has(it.id);
+      const base = it;
+      it = view(it);                                   // labeled or blank version
       const ready = !!it.pdf;
       const thumb = it.thumbnail
         ? '<img src="' + esc(it.thumbnail) + '" alt="" loading="lazy" decoding="async" width="640" height="480">'
@@ -235,10 +269,15 @@
         return '<button type="button" class="pl-btn" data-action="' + esc(a.id) + '" aria-label="' + esc(label) + '">' + (a.icon || '') + '<span>' + esc(a.label) + '</span></button>';
       }).join('');
       return '<li class="pl-card" id="pd-' + esc(it.id) + '" data-id="' + esc(it.id) + '">' +
-        '<div class="pl-thumb">' + thumb + '</div>' +
+        (thumbAct && (!thumbAct.isAvailable || thumbAct.isAvailable(it))
+          ? '<button type="button" class="pl-thumb pl-thumb-btn" data-action="' + esc(thumbAct.id) + '" aria-label="' + esc(thumbAct.label + ': ' + base.title) + '">' + thumb + '</button>'
+          : '<div class="pl-thumb">' + thumb + '</div>') +
+        (hasBlank(base) ? '<button type="button" class="pl-switch pl-card-switch" role="switch" data-pl="labels" aria-checked="' + it.labels + '" ' +
+          'aria-label="Labels on ' + esc(base.title) + '"><span class="pl-switch-track" aria-hidden="true"><span class="pl-switch-dot"></span></span>' +
+          '<span>Labels ' + (it.labels ? 'on' : 'off') + '</span></button>' : '') +
         '<button type="button" class="pl-fav" data-pl="fav" aria-pressed="' + fav + '" aria-label="' + (fav ? 'Remove ' : 'Add ') + esc(it.title) + (fav ? ' from' : ' to') + ' favorites" title="' + (fav ? 'Remove from favorites' : 'Add to favorites') + '">' + ICON.star + '</button>' +
         '<div class="pl-body"><span class="pl-cat">' + esc(it.category) + (it.status === 'placeholder' ? ' · <em>placeholder</em>' : '') + '</span>' +
-          '<h3 class="pl-title">' + esc(it.title) + '</h3><p class="pl-desc">' + esc(it.description) + '</p></div>' +
+          '<h3 class="pl-title">' + esc(base.title) + '</h3><p class="pl-desc">' + esc(it.description) + '</p></div>' +
         '<div class="pl-actions">' + actions + '</div>' +
       '</li>';
     }
@@ -246,6 +285,8 @@
     // ---- gallery: favorites first (when viewing All), then each category in order
     function render() {
       renderFilters();
+      const sw = root.querySelector('[data-pl="labels-all"]');
+      if (sw) sw.setAttribute('aria-checked', String(labelsAll));
       const shown = items.filter(matches);
       const groups = [];
       if (filter === 'all' && favorites.size) {
@@ -281,11 +322,11 @@
       recent = recent.filter(r => byId.has(r.id)).slice(0, MAX_RECENT);
       recentEl.hidden = !recent.length;
       recentEl.querySelector('ul').innerHTML = recent.map(r => {
-        const it = byId.get(r.id);
+        const it = view(byId.get(r.id));
         return '<li><a class="pl-recent-item" href="' + esc(it.pdf || '#pd-' + it.id) + '"' + (it.pdf ? ' target="_blank" rel="noopener"' : '') +
           ' data-id="' + esc(it.id) + '" data-action="open">' +
           (it.thumbnail ? '<img src="' + esc(it.thumbnail) + '" alt="" loading="lazy">' : '<span class="pl-recent-ph">' + ICON.doc + '</span>') +
-          '<span class="pl-recent-t">' + esc(it.title) + '<small>' + esc(it.category) + '</small></span></a></li>';
+          '<span class="pl-recent-t">' + esc(byId.get(r.id).title) + (it.labels ? '' : ' <em>(blank)</em>') + '<small>' + esc(it.category) + '</small></span></a></li>';
       }).join('');
     }
 
@@ -330,6 +371,27 @@
         if (again) again.focus();
         return;
       }
+      const lsw = e.target.closest('[data-pl="labels"]');
+      if (lsw) {
+        const id = lsw.closest('.pl-card').dataset.id;
+        const it = byId.get(id);
+        labelCards[id] = !showLabels(it);
+        saveLabels();
+        render();
+        const again = root.querySelector('#pd-' + CSS.escape(id) + ' [data-pl="labels"]');
+        if (again) again.focus();
+        announce(it.title + ': labels ' + (labelCards[id] ? 'on' : 'off') + '.');
+        return;
+      }
+      if (e.target.closest('[data-pl="labels-all"]')) {
+        labelsAll = !labelsAll;
+        Object.keys(labelCards).forEach(k => delete labelCards[k]);   // page-wide choice resets per-card choices
+        saveLabels();
+        render();
+        root.querySelector('[data-pl="labels-all"]').focus();
+        announce('Labels ' + (labelsAll ? 'on' : 'off') + ' for all diagrams.');
+        return;
+      }
       if (e.target.closest('[data-pl="clear-recent"]')) {
         recent = []; store.set(KEY_REC, recent); renderRecent(); announce('Recently used list cleared.');
         input.focus();
@@ -344,7 +406,7 @@
       const a = ACTIONS.find(x => x.id === act.dataset.action);
       markUsed(id);                                   // opening, downloading and printing all count as "used"
       instance.emit('action', { action: act.dataset.action, item: it });
-      if (a && a.run) { e.preventDefault(); a.run(it, { instance, button: act, card }); }
+      if (a && a.run) { e.preventDefault(); a.run(view(it), { instance, button: act, card }); }
     });
 
     render();

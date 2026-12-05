@@ -62,14 +62,22 @@ def line(d, stroke=INK, sw=W, dash=None, extra=""):
     return f'<path d="{d}" fill="none" stroke="{stroke}" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round"{da} {extra}/>'
 
 
-def text(x, y, s, anchor="start", size=15, weight=400, fill="#222", italic=False):
+SHOW = {"labels": True}   # render_diagram(fn, labels=False) turns label text off
+
+
+def text(x, y, s, anchor="start", size=15, weight=400, fill="#222", italic=False, keep=False):
+    if not SHOW["labels"] and not keep:
+        return ""
     st = ' font-style="italic"' if italic else ""
     lines = s.split("\n")
     out = []
     for k, ln in enumerate(lines):
         out.append(f'<text x="{x}" y="{y + k*(size+3)}" text-anchor="{anchor}" font-size="{size}" font-weight="{weight}" fill="{fill}"{st} '
                    f'paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">{ln}</text>')
-    return "".join(out)
+    if keep:
+        return "".join(out)
+    # free-standing label text: tagged so the web viewer can hide it
+    return f'<g class="pd-label" data-label="{s.replace(chr(10), " ")}">' + "".join(out) + "</g>"
 
 
 # Labels are laid out as callouts in two columns beside the drawing, so they
@@ -90,6 +98,7 @@ def lab(px, py, tx, ty, s, anchor=None, size=None):
 # 800 x 600 canvas, leaving label columns on both sides
 G_S, G_X, G_Y = 0.86, 100 + 42, 42
 COL_L, COL_R, LH = 150, 650, 17
+BLANK_VIEWBOX = (132, 32, 536, 536)   # the drawing area only (square)
 
 
 def _layout(col, items):
@@ -110,11 +119,19 @@ def _layout(col, items):
     return ys
 
 
-def render_diagram(fn):
-    """Call a diagram function and return the full 800 x 600 SVG body."""
+def render_diagram(fn, labels=True):
+    """Call a diagram function and return the SVG body (800 x 600 canvas).
+    labels=False gives the blank template: no callouts and no label text;
+    pair it with BLANK_VIEWBOX, which crops to the drawing."""
     LABELS.clear()
-    body = fn()
+    SHOW["labels"] = labels
+    try:
+        body = fn()
+    finally:
+        SHOW["labels"] = True
     out = [f'<g transform="translate({G_X},{G_Y}) scale({G_S})">{body}</g>']
+    if not labels:
+        return "".join(out)
     for side, colx, anchor in (("L", COL_L - 8, "end"), ("R", COL_R + 8, "start")):
         items = []
         for (px, py, sd, s) in LABELS:
@@ -127,9 +144,11 @@ def render_diagram(fn):
         for it, ty in zip(items, ys):
             _, n, X, Y, s = it
             lx = colx + (4 if side == "L" else -4)
-            out.append(f'<line x1="{X:.1f}" y1="{Y:.1f}" x2="{lx:.1f}" y2="{ty + 6:.1f}" stroke="#555" stroke-width="1.1"/>'
-                       f'<circle cx="{X:.1f}" cy="{Y:.1f}" r="3" fill="#555"/>')
-            out.append(text(colx, round(ty + 11, 1), s, anchor, 14))
+            # each callout (leader, dot, text) is one group, so the web viewer can toggle it
+            out.append(f'<g class="pd-label" data-label="{s.replace(chr(10), " ")}">'
+                       f'<line x1="{X:.1f}" y1="{Y:.1f}" x2="{lx:.1f}" y2="{ty + 6:.1f}" stroke="#555" stroke-width="1.1"/>'
+                       f'<circle cx="{X:.1f}" cy="{Y:.1f}" r="3" fill="#555"/>'
+                       + text(colx, round(ty + 11, 1), s, anchor, 14, keep=True) + '</g>')
     return "".join(out)
 
 
@@ -421,8 +440,8 @@ def d_celiac():
     rnd = random.Random(4)
     for _ in range(26):
         o.append(f'<circle cx="{rnd.randint(340,560)}" cy="{rnd.randint(392,430)}" r="3.4" fill="none" stroke="#333" stroke-width="1.4"/>')
-    o += [text(150, 60, "Healthy small intestine", "middle", 17, 700),
-          text(450, 60, "Celiac disease", "middle", 17, 700),
+    o += [text(150, 60, "Healthy small intestine", "middle", 17, 700, keep=True),
+          text(450, 60, "Celiac disease", "middle", 17, 700, keep=True),
           lab(110,240,90,130,"Villi (finger-like\nfolds that absorb food)","middle"),
           lab(65,405,60,500,"Intestinal wall","start"),
           lab(392,372,420,300,"Flattened villi","middle"),
@@ -491,7 +510,7 @@ def d_polypmap():
     o = [colon()]
     for k, (x, y) in enumerate(((150,450),(150,300),(150,190),(300,140),(455,200),(455,340),(395,457),(300,520))):
         o.append(f'<circle cx="{x}" cy="{y}" r="11" fill="#fff" stroke="#333" stroke-width="1.6"/>'
-                 + text(x, y + 5, str(k + 1), "middle", 12, 700))
+                 + text(x, y + 5, str(k + 1), "middle", 12, 700, keep=True))
     o += [lab(140,492,60,520,"Cecum (~150 cm)"), lab(128,340,40,300,"Ascending colon"),
           lab(360,148,300,60,"Transverse colon\n(~60–110 cm)","middle"), lab(477,270,520,200,"Descending colon\n(~40–60 cm)"),
           lab(430,445,520,330,"Sigmoid colon\n(~15–40 cm)"), lab(322,495,380,530,"Rectum (0–15 cm)"),
@@ -544,10 +563,10 @@ def d_hemorrhoid():
     for h in range(12):
         a = math.radians(h * 30 - 90)
         o.append(line(f"M{cx+math.cos(a)*(r-12):.1f},{cy+math.sin(a)*(r-12):.1f} L{cx+math.cos(a)*r:.1f},{cy+math.sin(a)*r:.1f}", sw=1.6))
-        o.append(text(round(cx + math.cos(a) * (r + 18), 1), round(cy + math.sin(a) * (r + 18) + 5, 1), str(12 if h == 0 else h), "middle", 13, 600))
-    o += [text(175, 40, "Side view", "middle", 16, 700), text(470, 160, "Map (lying on back)", "middle", 16, 700),
-          text(470, 440, "12 = front (genital side)", "middle", 13, 400, "#444"),
-          text(470, 458, "6 = back (tailbone side)", "middle", 13, 400, "#444"),
+        o.append(text(round(cx + math.cos(a) * (r + 18), 1), round(cy + math.sin(a) * (r + 18) + 5, 1), str(12 if h == 0 else h), "middle", 13, 600, keep=True))
+    o += [text(175, 40, "Side view", "middle", 16, 700, keep=True), text(470, 160, "Map (lying on back)", "middle", 16, 700, keep=True),
+          text(470, 440, "12 = front (genital side)", "middle", 13, 400, "#444", keep=True),
+          text(470, 458, "6 = back (tailbone side)", "middle", 13, 400, "#444", keep=True),
           lab(160,335,50,270,"Internal hemorrhoid\n(above dentate line)","start"),
           lab(130,395,30,470,"External hemorrhoid\n(below, under skin)","start"),
           lab(185,356,50,330,"Dentate line")]
@@ -564,7 +583,7 @@ def d_pelvicfloor():
     o.append(line("M180,390 C250,440 330,470 400,450 C430,440 440,425 435,400", sw=6))
     o.append(line("M180,415 C260,470 380,500 470,445", sw=4) + line("M470,445 L480,440", sw=4))
     o.append(line("M400,385 L380,430 L420,470", stroke="#555", sw=1.6, dash="4 4"))
-    o += [text(40, 300, "Front", "start", 14, 700, "#555"), text(570, 300, "Back", "end", 14, 700, "#555"),
+    o += [text(40, 300, "Front", "start", 14, 700, "#555", keep=True), text(570, 300, "Back", "end", 14, 700, "#555", keep=True),
           lab(230,240,120,150,"Bladder"), lab(430,200,330,120,"Rectum","end"),
           lab(140,380,60,470,"Pubic bone","start"), lab(510,330,560,250,"Tailbone\n(sacrum/coccyx)","end"),
           lab(300,455,240,540,"Puborectalis muscle\n(sling)","end"), lab(400,480,470,560,"Pelvic floor muscles","start"),

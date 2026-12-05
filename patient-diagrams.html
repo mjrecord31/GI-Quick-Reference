@@ -569,6 +569,7 @@ main tbody td.lab-h *{visibility:hidden}
 .topic[data-pin="open"]>.topic-head{display:none}
 </style><!-- SHELL:CSS:END -->
 <link rel="stylesheet" href="assets/css/patient-library.css">
+<link rel="stylesheet" href="assets/css/diagram-viewer.css">
 </head><body><script>try{var _t=localStorage.getItem("gi-theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script>
 <div class="shell"><aside>
 <div class="brand">GI Quick Reference<small>Composite clinical prototype</small></div><!-- SHELL:SIDETABS:START --><nav class="sidetabs" aria-label="Site pages"><a href="index.html">Clinical topics</a><a href="physiology.html">GI physiology</a><a href="anatomy.html">Surgical anatomy</a><a href="visual.html">Visual pathophysiology</a><a href="patient-diagrams.html" aria-current="page">Patient Education Diagrams</a><a href="https://claude.ai/artifact/7FQ9hkm2vigmvJEdRLE1rM" target="_blank" rel="noopener">Teaching videos ↗</a></nav><!-- SHELL:SIDETABS:END -->
@@ -591,6 +592,7 @@ main tbody td.lab-h *{visibility:hidden}
 <div class="kicker">Patient education library</div>
 <h1>Patient Education Diagrams</h1>
 <p>Printable blank GI anatomy templates for patient counseling and bedside teaching.</p>
+<p class="pd-sub">Click any diagram to open it here, choose which labels to keep, and print that version. The Labels switch on each card gives the fully labeled or fully blank PDF.</p>
 <div class="callout warn pd-disclaimer" role="note"><div>These diagrams are intended for educational use and patient communication. They are simplified anatomical illustrations and are not intended to replace formal medical imaging or procedural documentation.</div></div>
 </section>
 
@@ -872,6 +874,7 @@ function reveal(id) {
 </script>
 <script src="assets/patient-diagrams/metadata/patient-diagrams-data.js"></script>
 <script src="assets/js/patient-library.js"></script>
+<script src="assets/js/diagram-viewer.js"></script>   <!-- adds "Choose labels" viewer via PatientLibrary.registerAction -->
 <script>
 /* Page wiring: one PatientLibrary instance for the GI diagram collection. */
 (function () {
@@ -885,7 +888,8 @@ function reveal(id) {
     items: patientDiagrams,
     namespace: 'gi-diagrams',
     categories: ['Upper GI', 'Hepatobiliary', 'Pancreas', 'Small Bowel', 'Colon', 'Rectum and Pelvic Floor'],
-    labels: { item: 'diagram', items: 'diagrams' }
+    labels: { item: 'diagram', items: 'diagrams' },
+    thumbAction: 'labels'          // click a thumbnail to open it in the label viewer
   });
   // Sidebar category links act as filters, so the section is always shown
   document.getElementById('pd-sidenav').addEventListener('click', function (e) {
