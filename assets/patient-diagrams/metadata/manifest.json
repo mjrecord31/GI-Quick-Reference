@@ -181,7 +181,7 @@
       "id": "colon-polyp-map",
       "title": "Colon Polyp Location Map",
       "category": "Colon",
-      "description": "Numbered colon segments with approximate distances and a table to record polyp size and location.",
+      "description": "Numbered colon segments with approximate distances from the anal opening, to mark where polyps were found.",
       "svg": "assets/patient-diagrams/svg/colon-polyp-map.svg",
       "pdf": "assets/patient-diagrams/pdf/colon-polyp-map.pdf",
       "thumbnail": "assets/patient-diagrams/thumbnails/colon-polyp-map.png",
@@ -231,6 +231,182 @@
       "thumbnail": "assets/patient-diagrams/thumbnails/pelvic-floor.png",
       "pdfBlank": "assets/patient-diagrams/pdf/pelvic-floor-blank.pdf",
       "thumbnailBlank": "assets/patient-diagrams/thumbnails/pelvic-floor-blank.png"
+    },
+    {
+      "id": "ng-tube",
+      "title": "Nasogastric (NG) Tube",
+      "category": "Lines, Drains and Tubes",
+      "description": "Tube through the nose and esophagus into the stomach, for suction (drainage) or feeding.",
+      "svg": "assets/patient-diagrams/svg/ng-tube.svg",
+      "pdf": "assets/patient-diagrams/pdf/ng-tube.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/ng-tube.png",
+      "pdfBlank": "assets/patient-diagrams/pdf/ng-tube-blank.pdf",
+      "thumbnailBlank": "assets/patient-diagrams/thumbnails/ng-tube-blank.png"
+    },
+    {
+      "id": "nasoenteric-tube",
+      "title": "Nasoenteric Feeding Tube (NJ / Dobhoff)",
+      "category": "Lines, Drains and Tubes",
+      "description": "Thin feeding tube through the nose and stomach, past the pylorus, with its tip in the small intestine.",
+      "svg": "assets/patient-diagrams/svg/nasoenteric-tube.svg",
+      "pdf": "assets/patient-diagrams/pdf/nasoenteric-tube.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/nasoenteric-tube.png",
+      "pdfBlank": "assets/patient-diagrams/pdf/nasoenteric-tube-blank.pdf",
+      "thumbnailBlank": "assets/patient-diagrams/thumbnails/nasoenteric-tube-blank.png"
+    },
+    {
+      "id": "peg-tube",
+      "title": "PEG Tube (Gastrostomy)",
+      "category": "Lines, Drains and Tubes",
+      "description": "Feeding tube through the belly wall into the stomach: where it sits, plus a cross-section of the bumper and bolster.",
+      "svg": "assets/patient-diagrams/svg/peg-tube.svg",
+      "pdf": "assets/patient-diagrams/pdf/peg-tube.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/peg-tube.png",
+      "pdfBlank": "assets/patient-diagrams/pdf/peg-tube-blank.pdf",
+      "thumbnailBlank": "assets/patient-diagrams/thumbnails/peg-tube-blank.png"
+    },
+    {
+      "id": "gastrostomy-button",
+      "title": "Low-Profile Gastrostomy Button",
+      "category": "Lines, Drains and Tubes",
+      "description": "Balloon button in cross-section: feeding and balloon ports, extension set, and the water-filled balloon.",
+      "svg": "assets/patient-diagrams/svg/gastrostomy-button.svg",
+      "pdf": "assets/patient-diagrams/pdf/gastrostomy-button.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/gastrostomy-button.png",
+      "pdfBlank": "assets/patient-diagrams/pdf/gastrostomy-button-blank.pdf",
+      "thumbnailBlank": "assets/patient-diagrams/thumbnails/gastrostomy-button-blank.png"
+    },
+    {
+      "id": "gj-tube",
+      "title": "Gastrojejunostomy (GJ) Tube",
+      "category": "Lines, Drains and Tubes",
+      "description": "One tube with two ports: G port drains the stomach, J port feeds through an inner tube into the jejunum.",
+      "svg": "assets/patient-diagrams/svg/gj-tube.svg",
+      "pdf": "assets/patient-diagrams/pdf/gj-tube.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/gj-tube.png",
+      "pdfBlank": "assets/patient-diagrams/pdf/gj-tube-blank.pdf",
+      "thumbnailBlank": "assets/patient-diagrams/thumbnails/gj-tube-blank.png"
+    },
+    {
+      "id": "esophageal-stent",
+      "title": "Esophageal Stent",
+      "category": "Lines, Drains and Tubes",
+      "description": "Self-expanding metal mesh stent holding open a narrowed esophagus, with flared ends.",
+      "svg": "assets/patient-diagrams/svg/esophageal-stent.svg",
+      "pdf": "assets/patient-diagrams/pdf/esophageal-stent.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/esophageal-stent.png",
+      "pdfBlank": "assets/patient-diagrams/pdf/esophageal-stent-blank.pdf",
+      "thumbnailBlank": "assets/patient-diagrams/thumbnails/esophageal-stent-blank.png"
+    },
+    {
+      "id": "biliary-stent",
+      "title": "Biliary and Pancreatic Stents",
+      "category": "Lines, Drains and Tubes",
+      "description": "ERCP stents in the common bile duct and pancreatic duct, ending in the duodenum.",
+      "svg": "assets/patient-diagrams/svg/biliary-stent.svg",
+      "pdf": "assets/patient-diagrams/pdf/biliary-stent.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/biliary-stent.png",
+      "pdfBlank": "assets/patient-diagrams/pdf/biliary-stent-blank.pdf",
+      "thumbnailBlank": "assets/patient-diagrams/thumbnails/biliary-stent-blank.png"
+    },
+    {
+      "id": "biliary-drain",
+      "title": "Percutaneous Biliary Drain (PTBD)",
+      "category": "Lines, Drains and Tubes",
+      "description": "Drain through the skin and liver into the bile ducts, curled tip in the intestine, draining to a bag.",
+      "svg": "assets/patient-diagrams/svg/biliary-drain.svg",
+      "pdf": "assets/patient-diagrams/pdf/biliary-drain.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/biliary-drain.png",
+      "pdfBlank": "assets/patient-diagrams/pdf/biliary-drain-blank.pdf",
+      "thumbnailBlank": "assets/patient-diagrams/thumbnails/biliary-drain-blank.png"
+    },
+    {
+      "id": "cholecystostomy-tube",
+      "title": "Cholecystostomy Tube",
+      "category": "Lines, Drains and Tubes",
+      "description": "Drain through the skin and liver edge into the gallbladder, with a curled tip.",
+      "svg": "assets/patient-diagrams/svg/cholecystostomy-tube.svg",
+      "pdf": "assets/patient-diagrams/pdf/cholecystostomy-tube.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/cholecystostomy-tube.png",
+      "pdfBlank": "assets/patient-diagrams/pdf/cholecystostomy-tube-blank.pdf",
+      "thumbnailBlank": "assets/patient-diagrams/thumbnails/cholecystostomy-tube-blank.png"
+    },
+    {
+      "id": "tips",
+      "title": "TIPS (Liver Shunt)",
+      "category": "Lines, Drains and Tubes",
+      "description": "Stent through the liver connecting the portal vein to a hepatic vein to lower portal pressure.",
+      "svg": "assets/patient-diagrams/svg/tips.svg",
+      "pdf": "assets/patient-diagrams/pdf/tips.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/tips.png",
+      "pdfBlank": "assets/patient-diagrams/pdf/tips-blank.pdf",
+      "thumbnailBlank": "assets/patient-diagrams/thumbnails/tips-blank.png"
+    },
+    {
+      "id": "peritoneal-catheter",
+      "title": "Paracentesis and Tunneled Peritoneal Drain",
+      "category": "Lines, Drains and Tubes",
+      "description": "Ascites with the usual paracentesis site and a tunneled drain: exit site, tunnel, cuff and valve.",
+      "svg": "assets/patient-diagrams/svg/peritoneal-catheter.svg",
+      "pdf": "assets/patient-diagrams/pdf/peritoneal-catheter.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/peritoneal-catheter.png",
+      "pdfBlank": "assets/patient-diagrams/pdf/peritoneal-catheter-blank.pdf",
+      "thumbnailBlank": "assets/patient-diagrams/thumbnails/peritoneal-catheter-blank.png"
+    },
+    {
+      "id": "rectal-tube",
+      "title": "Rectal Tube / Fecal Management System",
+      "category": "Lines, Drains and Tubes",
+      "description": "Soft catheter through the anal canal held by a balloon in the rectum, draining to a bag.",
+      "svg": "assets/patient-diagrams/svg/rectal-tube.svg",
+      "pdf": "assets/patient-diagrams/pdf/rectal-tube.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/rectal-tube.png",
+      "pdfBlank": "assets/patient-diagrams/pdf/rectal-tube-blank.pdf",
+      "thumbnailBlank": "assets/patient-diagrams/thumbnails/rectal-tube-blank.png"
+    },
+    {
+      "id": "picc-line",
+      "title": "PICC Line (IV Nutrition)",
+      "category": "Lines, Drains and Tubes",
+      "description": "Catheter from an upper-arm vein to the large vein near the heart, used for TPN and IV medicines.",
+      "svg": "assets/patient-diagrams/svg/picc-line.svg",
+      "pdf": "assets/patient-diagrams/pdf/picc-line.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/picc-line.png",
+      "pdfBlank": "assets/patient-diagrams/pdf/picc-line-blank.pdf",
+      "thumbnailBlank": "assets/patient-diagrams/thumbnails/picc-line-blank.png"
+    },
+    {
+      "id": "central-line-port",
+      "title": "Tunneled Central Line and Implanted Port",
+      "category": "Lines, Drains and Tubes",
+      "description": "Tunneled line entering the neck vein with a chest exit site, and a port implanted under the skin.",
+      "svg": "assets/patient-diagrams/svg/central-line-port.svg",
+      "pdf": "assets/patient-diagrams/pdf/central-line-port.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/central-line-port.png",
+      "pdfBlank": "assets/patient-diagrams/pdf/central-line-port-blank.pdf",
+      "thumbnailBlank": "assets/patient-diagrams/thumbnails/central-line-port-blank.png"
+    },
+    {
+      "id": "colostomy",
+      "title": "Colostomy",
+      "category": "Ostomies",
+      "description": "End of the colon brought out through the belly as a stoma with a pouch; the rectum is closed or removed.",
+      "svg": "assets/patient-diagrams/svg/colostomy.svg",
+      "pdf": "assets/patient-diagrams/pdf/colostomy.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/colostomy.png",
+      "pdfBlank": "assets/patient-diagrams/pdf/colostomy-blank.pdf",
+      "thumbnailBlank": "assets/patient-diagrams/thumbnails/colostomy-blank.png"
+    },
+    {
+      "id": "ileostomy",
+      "title": "Ileostomy",
+      "category": "Ostomies",
+      "description": "End of the small intestine (ileum) brought out on the lower right belly as a stoma with a pouch.",
+      "svg": "assets/patient-diagrams/svg/ileostomy.svg",
+      "pdf": "assets/patient-diagrams/pdf/ileostomy.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/ileostomy.png",
+      "pdfBlank": "assets/patient-diagrams/pdf/ileostomy-blank.pdf",
+      "thumbnailBlank": "assets/patient-diagrams/thumbnails/ileostomy-blank.png"
     }
   ]
 }

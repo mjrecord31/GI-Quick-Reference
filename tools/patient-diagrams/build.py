@@ -24,7 +24,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 OUT = os.path.join(ROOT, "assets", "patient-diagrams")
 sys.path.insert(0, HERE)
-from diagrams import DIAGRAMS, render_diagram, BLANK_VIEWBOX  # noqa: E402
+from diagrams import DIAGRAMS as _ANATOMY, render_diagram, BLANK_VIEWBOX  # noqa: E402
+from devices import DEVICES  # noqa: E402
+
+DIAGRAMS = _ANATOMY + DEVICES   # anatomy templates, then lines/drains/tubes and ostomies
 
 FONT = "Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif"
 

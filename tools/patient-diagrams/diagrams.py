@@ -166,10 +166,14 @@ ST_RUGAE = ["M300,190 C340,250 380,300 400,400", "M340,170 C390,230 420,300 420,
             "M270,250 C300,320 330,380 320,450", "M220,470 C260,460 300,440 330,420"]
 
 
-def stomach(ox=0, oy=0, s=1.0, esophagus=True, duodenum=True, rugae=False, eso_top=20):
+DUO_STUB = "M138,444 C110,444 90,452 82,475 L78,580"
+
+
+def stomach(ox=0, oy=0, s=1.0, esophagus=True, duodenum=True, rugae=False, eso_top=20, duo=DUO_STUB):
+    """duo: duodenum path in stomach coordinates (pass a longer one to show the jejunum)."""
     out = []
     if duodenum:
-        out.append(tubes([(tp("M138,444 C110,444 90,452 82,475 L78,580", ox, oy, s), 40 * s)]))
+        out.append(tubes([(tp(duo, ox, oy, s), 40 * s)]))
     out.append(shape(tp(ST_BODY, ox, oy, s)))
     if duodenum:
         # open the pylorus into the duodenum, then mark the sphincter
@@ -309,7 +313,7 @@ def d_egd():
     return "".join(o)
 
 
-def d_liver():
+def liver_base():
     o = [tubes([("M300,40 L300,130", 26, "butt")], color="#444")]
     o.append(line("M300,450 C300,400 295,350 280,300", stroke="#555", sw=9))
     o.append(line("M300,450 C300,400 295,350 280,300", stroke="#fff", sw=4.5))      # portal vein (behind)
@@ -318,6 +322,11 @@ def d_liver():
     o.append(line("M380,108 C370,170 355,240 340,300", sw=2))                         # falciform ligament
     for d in ("M300,120 C260,140 220,160 170,170", "M300,120 C300,150 300,170 300,190", "M300,120 C340,135 380,150 430,150"):
         o.append(line(d, stroke="#777", sw=1.6, dash="6 5"))                             # hepatic veins
+    return o
+
+
+def d_liver():
+    o = liver_base()
     o += [lab(170, 250, 60, 470, "Right lobe"),
           lab(470, 165, 520, 250, "Left lobe"),
           lab(358, 240, 450, 330, "Falciform ligament"),
@@ -613,7 +622,7 @@ DIAGRAMS = [
     ("crohn-small-bowel", "Crohn Disease Small Bowel Template", "Small Bowel", "Inflamed segments with skip areas, a stricture and a fistula between loops.", d_crohn, None),
     ("colon-anatomy", "Colon Anatomy", "Colon", "Cecum and appendix through the ascending, transverse, descending and sigmoid colon to the rectum.", d_colon, None),
     ("diverticulosis", "Diverticulosis Template", "Colon", "Small pouches in the colon wall, most often in the sigmoid colon.", d_diverticula, None),
-    ("colon-polyp-map", "Colon Polyp Location Map", "Colon", "Numbered colon segments with approximate distances and a table to record polyp size and location.", d_polypmap, "polyps"),
+    ("colon-polyp-map", "Colon Polyp Location Map", "Colon", "Numbered colon segments with approximate distances from the anal opening, to mark where polyps were found.", d_polypmap, "polyps"),
     ("colonoscopy-anatomy", "Colonoscopy Anatomy", "Colon", "Path of the colonoscope from the anus around to the cecum and terminal ileum.", d_colonoscopy, "findings"),
     ("rectum-anus", "Rectum and Anus", "Rectum and Pelvic Floor", "Rectum, anal canal, dentate line, internal and external sphincters and pelvic floor muscle.", d_rectum, None),
     ("hemorrhoids", "Hemorrhoid Template", "Rectum and Pelvic Floor", "Internal and external hemorrhoids on a side view, plus a clock-face map to mark locations.", d_hemorrhoid, None),
