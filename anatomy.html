@@ -541,6 +541,20 @@ div.flow.flow-stack>.arrow{flex:none;height:18px;transform:rotate(90deg)!importa
 .pagetabs .lab-global{margin-left:auto}
 .pagetabs .lab-global+.ux-theme{margin-left:0}
 .vz-bar .lab-btn[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:var(--paper)}
+/* physiology / complication switches inside a full-screen anatomy figure */
+.vz-bar .anat-fsw{display:none}
+.vz-full .vz-bar .anat-fsw{display:inline-flex;background:none;border:0;padding:0 6px;height:32px;color:var(--ink);font-size:13px}
+.vz-bar .anat-fskey{display:none}.vz-full .vz-bar .anat-fskey{display:inline-flex}
+.vz-full .vz-bar .anat-fskey[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:var(--paper)}
+.anat-fslegend{display:none}
+.vz-full .anat-fslegend:not([hidden]){display:block;margin:8px 0 4px;padding:8px 12px}
+.vz-full .anat-fslegend h4{margin:0 0 6px}
+.vz-full .anat-fslegend ul{display:flex;flex-wrap:wrap;gap:6px 18px}
+/* in full screen the anatomy drawing gets most of the screen; captions scroll below */
+.vz-full.anat-figure .vz-t{flex:0 0 auto;height:calc(100dvh - 200px);min-height:260px}
+.vz-full.anat-figure .vz-t:not(.vz-zoomed)>svg{max-height:none}
+@media(max-width:700px),(orientation:portrait){.vz-full.anat-figure .vz-t{height:auto;min-height:0}.vz-full.anat-figure .vz-t:not(.vz-zoomed)>svg{height:auto!important}}
+.vz-full .vz-bar .anat-fsw .sw-track{width:34px;height:20px}.vz-full .vz-bar .anat-fsw .sw-knob{width:14px;height:14px}.vz-full .vz-bar .anat-fsw[aria-checked="true"] .sw-knob{left:17px}
 svg text.lab-hid,svg .lab-hid-ln{visibility:hidden}
 .vz-t svg text{cursor:pointer}
 svg .lab-ph{fill:transparent;stroke:none;opacity:0;cursor:default}
@@ -1673,6 +1687,46 @@ navLinks.forEach(a=>{const el=document.getElementById(a.getAttribute('href').sli
   sel.addEventListener('change',()=>{state.refChoice=sel.value;render();});
   document.querySelectorAll('.anat-mode').forEach(b=>b.addEventListener('click',()=>{state.mode=b.dataset.mode;save();render();}));
   [['anat-tog-p','p'],['anat-tog-c','c']].forEach(([id,k])=>$(id).addEventListener('click',()=>{state[k]=!state[k];save();render();}));
+  // The same two switches inside each figure's toolbar, shown only in full screen, so the
+  // overlays can be turned on and off without leaving full screen. They drive the main switches.
+  (function addFullScreenSwitches(tries){
+    const bars=[...document.querySelectorAll('.anat-figure .vz-bar')];
+    if(!bars.length){if(tries<60)setTimeout(()=>addFullScreenSwitches(tries+1),50);return;}
+    const mini=[];
+    bars.forEach(bar=>{
+      if(bar.querySelector('.anat-fsw'))return;
+      [['anat-tog-p','sw-p','Physiology','Absorption & physiology'],['anat-tog-c','sw-c','Complications','Complications & risks']].forEach(([id,cls,text,full])=>{
+        const main=$(id),b=document.createElement('button');
+        b.type='button';b.className='anat-switch anat-fsw '+cls;b.setAttribute('role','switch');b.title=full;b.setAttribute('aria-label',full);
+        b.innerHTML='<span class="sw-track"><span class="sw-knob"></span></span><span>'+text+'</span>';
+        b.addEventListener('click',()=>main.click());
+        b.__main=main;mini.push(b);
+        const hint=bar.querySelector('.vz-hint');bar.insertBefore(b,hint?hint.nextSibling:bar.firstChild);
+      });
+      // keep the order Physiology, Complications after the hint
+      const fs=bar.querySelectorAll('.anat-fsw');if(fs.length===2&&fs[0].classList.contains('sw-c'))bar.insertBefore(fs[1],fs[0]);
+    });
+    // the colour key: a copy of the page legend placed under the drawing in full screen, with a Key button
+    const legend=document.querySelector('.anat-legend');let showKey=true;const keys=[];
+    if(legend)bars.forEach(bar=>{
+      const fig=bar.closest('.anat-figure'),t=bar.nextElementSibling;if(!fig||!t||fig.querySelector('.anat-fslegend'))return;
+      const box=document.createElement('div');box.className='anat-legend anat-fslegend';box.setAttribute('role','group');box.setAttribute('aria-label','Diagram legend');
+      t.after(box);
+      const k=document.createElement('button');k.type='button';k.className='anat-fskey';k.title='Show or hide the colour key';
+      k.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h3M4 12h3M4 18h3M10 6h10M10 12h10M10 18h10"/></svg><span>Key</span>';
+      k.addEventListener('click',()=>{showKey=!showKey;drawKeys();});
+      const sw=bar.querySelectorAll('.anat-fsw');bar.insertBefore(k,sw.length?sw[sw.length-1].nextSibling:bar.firstChild);
+      keys.push({box,k});
+    });
+    function drawKeys(){if(!legend)return;const html=legend.innerHTML;
+      keys.forEach(({box,k})=>{if(box.innerHTML!==html)box.innerHTML=html;box.hidden=!showKey;k.setAttribute('aria-pressed',String(showKey));k.setAttribute('aria-label',showKey?'Hide colour key':'Show colour key');});}
+    drawKeys();
+    if(legend)new MutationObserver(drawKeys).observe(legend,{subtree:true,attributes:true,childList:true,characterData:true});
+    const sync=()=>mini.forEach(b=>b.setAttribute('aria-checked',b.__main.getAttribute('aria-checked')||'false'));
+    sync();
+    const mo=new MutationObserver(sync);
+    ['anat-tog-p','anat-tog-c'].forEach(id=>mo.observe($(id),{attributes:true,attributeFilter:['aria-checked']}));
+  })(0);
   const tb=$('anat-tbody');
   DATA.views.forEach(v=>{const tr=document.createElement('tr');tr.dataset.view=v.id;tr.dataset.cat=v.category;
     tr.innerHTML='<td><a href="#anat-'+v.id+'"></a></td><td></td><td></td><td></td>';
