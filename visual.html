@@ -522,7 +522,8 @@ main [id]{scroll-margin-top:78px}
 .vz-t.vz-zoomed.vz-drag{cursor:grabbing;user-select:none}
 .vz-t.vz-zoomed>svg{width:calc(var(--vz,1)*100%)!important;min-width:calc(var(--vz,1)*520px)!important;max-width:none!important}
 .vz-full{position:fixed!important;inset:0!important;z-index:2147483000!important;margin:0!important;border-radius:0!important;max-width:none!important;width:auto!important;overflow:auto!important;background:var(--paper)!important;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))!important;box-shadow:none!important;display:flex!important;flex-direction:column}
-.vz-full .vz-t{flex:1 1 auto;min-height:0;max-height:none!important;overflow:auto!important;display:flex;align-items:flex-start;justify-content:center}
+.vz-full .vz-t{flex:1 1 auto;min-height:0;max-height:none!important;overflow:auto!important;display:flex;align-items:flex-start;justify-content:flex-start}
+.vz-full .vz-t>svg{margin:auto!important;flex:none!important}
 .vz-full .vz-t:not(.vz-zoomed)>svg{width:100%!important;min-width:0!important;height:100%!important;max-height:calc(100dvh - 150px)}
 .vz-full .vz-t.vz-zoomed>svg{height:auto!important;flex:none}
 .vz-full .vz-bar{position:sticky;top:0;z-index:2;background:var(--paper);padding:4px 0;margin:0 0 6px}
@@ -2761,7 +2762,19 @@ document.addEventListener('toggle',e=>{const d=e.target;if(!d.classList||!d.clas
     const bx=mk(IC.full+'<span>Full screen</span>','Full screen',()=>openFig===fig?close():open());
     t.parentNode.insertBefore(bar,t);
     function render(){t.style.setProperty('--vz',sc);t.classList.toggle('vz-zoomed',sc>1.001);t.classList.toggle('vz-small',sc<0.999);
-      pct.textContent=Math.round(sc*100)+'%';bo.disabled=sc<=MIN+1e-3;bi.disabled=sc>=MAX-1e-3;bf.disabled=Math.abs(sc-1)<1e-3;}
+      pct.textContent=Math.round(sc*100)+'%';bo.disabled=sc<=MIN+1e-3;bi.disabled=sc>=MAX-1e-3;bf.disabled=Math.abs(sc-1)<1e-3;applySize();}
+    // full screen: 100% = the drawing fitted to the screen, and zoom scales that fitted size (in px)
+    let fit=null;
+    function fitSize(){const svg=t.querySelector(':scope>svg');if(!svg)return;const vb=svg.viewBox&&svg.viewBox.baseVal;
+      const ar=vb&&vb.width&&vb.height?vb.width/vb.height:1.5;const z=t.classList.contains('vz-zoomed'),sm=t.classList.contains('vz-small');
+      t.classList.remove('vz-zoomed','vz-small');const d0=svg.style.display;svg.style.display='none';
+      const cs=getComputedStyle(t),W=t.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),H=t.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+      svg.style.display=d0;t.classList.toggle('vz-zoomed',z);t.classList.toggle('vz-small',sm);
+      let w=W,h=W/ar;if(H>=120&&h>H){h=H;w=H*ar;}fit={w:Math.max(80,Math.floor(w)),h:Math.max(60,Math.floor(h))};}
+    function applySize(){const svg=t.querySelector(':scope>svg');if(!svg)return;const S=svg.style;
+      if(openFig===fig&&fit){S.setProperty('width',fit.w*sc+'px','important');S.setProperty('height',fit.h*sc+'px','important');['min-width','max-width','max-height'].forEach(p=>S.setProperty(p,p==='min-width'?'0':'none','important'));}
+      else ['width','height','min-width','max-width','max-height'].forEach(p=>S.removeProperty(p));}
+    window.addEventListener('resize',()=>{if(openFig!==fig)return;const k=fit?fit.w:0;fitSize();if(fit&&k&&sc>1){t.scrollLeft*=fit.w/k;t.scrollTop*=fit.w/k;}render();});
     // zoom keeping the point under (cx,cy) fixed; default = centre of the visible area
     function zoomAt(ns,cx,cy){ns=Math.max(MIN,Math.min(MAX,ns));if(Math.abs(ns-1)<0.04)ns=1;
       const r=t.getBoundingClientRect();if(cx==null){cx=r.left+t.clientWidth/2;cy=r.top+t.clientHeight/2;}
@@ -2770,7 +2783,7 @@ document.addEventListener('toggle',e=>{const d=e.target;if(!d.classList||!d.clas
     function open(){if(openFig)openFig.__vzClose();openFig=fig;fig.classList.add('vz-full');root.classList.add('vz-lock');
       bx.innerHTML=IC.exit+'<span>Exit full screen</span>';bx.setAttribute('aria-label','Exit full screen');bx.title='Exit full screen (Esc)';
       try{if(fig.requestFullscreen&&document.fullscreenEnabled)fig.requestFullscreen().catch(()=>{});}catch(e){}
-      bx.focus();}
+      fitSize();render();bx.focus();}
     function close(){fig.classList.remove('vz-full');root.classList.remove('vz-lock');openFig=null;
       bx.innerHTML=IC.full+'<span>Full screen</span>';bx.setAttribute('aria-label','Full screen');bx.title='Full screen';
       try{if(document.fullscreenElement===fig)document.exitFullscreen().catch(()=>{});}catch(e){}
