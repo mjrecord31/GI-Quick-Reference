@@ -1636,7 +1636,7 @@ if(location.hash)reveal(decodeURIComponent(location.hash.slice(1)),true);
     function label(){const h=anyHidden();btn.innerHTML=TAG+'<span>'+(h?'Show labels':'Hide labels')+'</span>';btn.setAttribute('aria-pressed',String(h));btn.title=h?'Show every label':'Hide all labels (or click any single label to hide it)';}
     btn.addEventListener('click',()=>{anyHidden()?setAll(false):setAll(true);});
     if(bar){const full=bar.querySelector('[aria-label="Full screen"],[aria-label="Exit full screen"]');bar.insertBefore(btn,full||null);}else t.parentNode.insertBefore(btn,t);
-    function texts(){return [...svg.querySelectorAll('text')].filter(x=>!x.closest('.lab-layer')&&x.textContent.trim()&&x.getClientRects().length&&getComputedStyle(x).display!=='none');}
+    function texts(){return [...svg.querySelectorAll('text')].filter(x=>!x.closest('.lab-layer,[data-nolab]')&&x.textContent.trim()&&x.getClientRects().length&&getComputedStyle(x).display!=='none');}
     function geom(x,M){let bb;try{bb=x.getBBox();}catch(e){return null;}if(!bb.width)return null;
       const m=x.getCTM();if(!m||!M)return null;const r=M.multiply(m);
       const P=(a,b)=>{const q=svg.createSVGPoint();q.x=a;q.y=b;return q.matrixTransform(r);};
@@ -1666,7 +1666,7 @@ if(location.hash)reveal(decodeURIComponent(location.hash.slice(1)),true);
     function toggle(k){ex.has(k)?ex.delete(k):ex.add(k);build();}
     function setAll(v){all=v;ex.clear();build();}
     // click a visible label to hide it
-    svg.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('text');if(!x||x.closest('.lab-layer')||x.classList.contains('lab-hid'))return;
+    svg.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('text');if(!x||x.closest('.lab-layer,[data-nolab]')||x.classList.contains('lab-hid'))return;
       const C=svg.getCTM();const q=geom(x,C?C.inverse():null);if(!q)return;toggle(q.key);});
     const strip=v=>(v||'').replace(/\blab-hid\b/g,'').trim();
     const mo=new MutationObserver(recs=>{if(busy||!anyHidden())return;
