@@ -293,7 +293,7 @@ tr.discontinued td{background:var(--rowalt);color:var(--muted);font-style:italic
 .anat-panel-tag{font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:800;color:var(--muted);min-height:0;margin-bottom:4px}
 .anat-panel-tag:empty{display:none}
 .anat-svg .anat-mtext{font-size:10.5px;font-weight:800;fill:#fff}
-.anat-svg .anat-mark{cursor:help}
+.anat-svg .anat-mark{cursor:pointer}
 .anat-svg .anat-mark{outline:none}.anat-svg .anat-mark.on circle:not(.anat-mhit),.anat-svg .anat-mark.on rect,.anat-svg .anat-mark:focus-visible circle:not(.anat-mhit),.anat-svg .anat-mark:focus-visible rect{stroke:var(--ink);stroke-width:2.5}
 .anat-tip{position:fixed;z-index:2147483600;max-width:min(320px,calc(100vw - 16px));background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px 10px;box-shadow:0 6px 22px rgba(0,0,0,.18);font-size:13px;line-height:1.45;pointer-events:auto}
 .anat-tip[hidden]{display:none}
@@ -616,8 +616,8 @@ main tbody td.lab-h *{visibility:hidden}
 <figure class="anat-figure" id="anat-fig-ref" hidden>
 <div class="anat-panel-tag" id="anat-tag-ref"></div>
 <div class="anat-scroll">
-<svg id="anat-svg-ref" class="anat-svg" viewBox="0 0 680 460" role="img" aria-labelledby="anat-svg-title-ref anat-svg-desc-ref" preserveAspectRatio="xMidYMid meet">
-<title id="anat-svg-title-ref">GI anatomy diagram</title><desc id="anat-svg-desc-ref"></desc>
+<span id="anat-svg-title-ref" hidden>GI anatomy diagram</span><svg id="anat-svg-ref" class="anat-svg" viewBox="0 0 680 460" role="img" aria-labelledby="anat-svg-title-ref anat-svg-desc-ref" preserveAspectRatio="xMidYMid meet">
+<desc id="anat-svg-desc-ref"></desc>
 <g id="anat-zones-ref"></g><g id="anat-layers-ref"></g><g id="anat-over-ref"></g><g id="anat-anast-ref"></g><g id="anat-labels-ref"></g><g id="anat-marks-ref"></g>
 </svg>
 </div>
@@ -627,8 +627,8 @@ main tbody td.lab-h *{visibility:hidden}
 <figure class="anat-figure" id="anat-fig">
 <div class="anat-panel-tag" id="anat-tag"></div>
 <div class="anat-scroll">
-<svg id="anat-svg" class="anat-svg" viewBox="0 0 680 460" role="img" aria-labelledby="anat-svg-title anat-svg-desc" preserveAspectRatio="xMidYMid meet">
-<title id="anat-svg-title">GI anatomy diagram</title><desc id="anat-svg-desc"></desc>
+<span id="anat-svg-title" hidden>GI anatomy diagram</span><svg id="anat-svg" class="anat-svg" viewBox="0 0 680 460" role="img" aria-labelledby="anat-svg-title anat-svg-desc" preserveAspectRatio="xMidYMid meet">
+<desc id="anat-svg-desc"></desc>
 <g id="anat-zones"></g><g id="anat-layers"></g><g id="anat-over"></g><g id="anat-anast"></g><g id="anat-labels"></g><g id="anat-marks"></g>
 </svg>
 </div>
