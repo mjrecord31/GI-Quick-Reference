@@ -109,7 +109,7 @@ const patientDiagrams = [
     id: "biliary-tree",
     title: "Biliary Tree",
     category: "Hepatobiliary",
-    description: "Hepatic ducts, cystic duct, gallbladder and common bile duct draining at the ampulla.",
+    description: "Hepatic ducts, cystic duct, gallbladder and common bile duct, which passes behind the duodenal bulb and joins the pancreatic duct at the ampulla in the 2nd part of the duodenum.",
     thumbnail: "assets/patient-diagrams/thumbnails/biliary-tree.png",
     pdf: "assets/patient-diagrams/pdf/biliary-tree.pdf",
     thumbnailBlank: "assets/patient-diagrams/thumbnails/biliary-tree-blank.png",

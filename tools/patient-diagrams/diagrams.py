@@ -281,8 +281,9 @@ def d_gerd():
 def d_hiatal():
     o = []
     # order matters: neck -> stomach -> pouch -> esophagus -> diaphragm
-    o.append(tubes([("M300,318 L300,449", 34, "butt")]))                      # neck through the hiatus
-    o.append(stomach(300 - 250 * 0.5, 365, 0.5, esophagus=False))              # rest of the stomach, below
+    # sliding hernia: one continuous stomach, pinched (not a thin tube) where it passes the hiatus
+    o.append(tubes([("M300,318 L300,388", 40, "butt")]))                      # stomach waist through the hiatus
+    o.append(stomach(300 - 250 * 0.5, 318, 0.5, esophagus=False))              # rest of the stomach, just below
     o.append(shape("M283,336 C215,322 205,215 288,200 L312,200 C395,215 385,322 317,336"))   # herniated pouch
     o.append(tubes([("M300,40 L300,203", 25, "butt")]))
     o.append(line("M30,352 Q140,326 279,338") + line("M30,368 Q140,342 279,354") + line("M279,338 L279,354"))
@@ -292,7 +293,7 @@ def d_hiatal():
           lab(350, 250, 470, 120, "Part of the stomach\npushed up into the\nchest (hiatal hernia)"),
           lab(90, 352, 70, 390, "Diaphragm"),
           lab(279, 346, 170, 250, "Widened opening\n(hiatus)"),
-          lab(400, 500, 480, 520, "Rest of the stomach\n(below diaphragm)"),
+          lab(400, 470, 480, 520, "Rest of the stomach\n(below diaphragm)"),
           text(560, 320, "Chest", "end", 13, 600, "#555"),
           text(560, 386, "Abdomen", "end", 13, 600, "#555")]
     return "".join(o)
@@ -336,23 +337,41 @@ def d_liver():
           lab(299, 430, 380, 470, "Portal vein (blood\nfrom the intestines)")]
     return "".join(o)
 
+# Biliary base. The common bile duct passes BEHIND the first part of the
+# duodenum (the bulb, drawn dashed there), runs through the head of the
+# pancreas, joins the pancreatic duct and opens at the major papilla on the
+# inner wall of the SECOND (descending) part. It never drains into the bulb.
+DUO_BIL = "M398,372 C330,368 270,372 258,410 L256,540 C258,575 300,585 360,580 L520,572"
+CBD_HIDDEN = "M300,334 C301,360 302,390 303,416"
+
+
 def biliary_core(scope=False):
     o = [shape(tp(LIVER, 40, -40, 0.85), fill="none", stroke=SOFT, sw=1.8)]
-    o.append(shape("M285,470 C300,450 350,450 420,445 C490,440 540,430 560,440 C575,455 560,470 520,475 "
-                   "C450,485 380,500 340,540 C320,560 290,560 285,530 Z", fill="none", stroke=SOFT, sw=1.8, extra='stroke-dasharray="6 5"'))
+    o.append(shape("M300,418 C330,410 360,438 420,436 C490,432 540,424 560,434 C575,451 560,466 520,471 "
+                   "C450,481 380,498 345,533 C325,554 295,554 290,528 Z", fill="none", stroke=SOFT, sw=1.8, extra='stroke-dasharray="6 5"'))
     o.append(shape("M240,312 C215,315 160,350 150,400 C143,440 180,455 205,430 C230,405 250,345 252,325 Z"))
-    items = [("M330,420 C300,420 270,425 260,450 L260,540 C262,575 300,585 360,580 L520,572", 50),
+    items = [(DUO_BIL, 50),
              ("M300,200 C270,190 230,170 190,160", 12), ("M190,160 L150,130", 7), ("M190,160 L165,195", 7),
              ("M300,200 C330,190 380,170 420,155", 12), ("M420,155 L460,128", 7), ("M420,155 L440,190", 7),
              ("M300,200 L300,300", 15), ("M300,300 C285,302 262,310 246,322", 8),
-             ("M300,300 C302,380 300,450 280,500", 15),
-             ("M540,455 C470,462 380,475 330,492 C310,498 295,500 280,502", 8)]
+             ("M300,300 L300,334", 15, "butt"),                                       # CBD above the bulb
+             ("M303,416 C304,440 303,462 298,474 C295,482 292,486 290,488", 15, "butt"),  # CBD in the pancreatic head
+             ("M540,455 C470,462 380,475 330,484 C314,487 302,488 290,488", 8),      # pancreatic duct
+             ("M296,488 L270,489", 11, "butt")]                                         # common channel into the duodenum
     o.append(tubes(items))
+    ant = "C430,372 468,352 498,312"                                  # stomach (antrum), faint; covers the bulb's end
+    o.append(f'<path d="M383,372 {ant}" fill="none" stroke="{SOFT}" stroke-width="65.6" stroke-linecap="butt"/>')
+    o.append(f'<path d="M378,372 L383,372 {ant}" fill="none" stroke="#fff" stroke-width="62" stroke-linecap="butt"/>')   # stomach (antrum), faint, covers the bulb end
+    o.append(text(470, 300, "Stomach", "start", 13, 400, "#777", True))
+    for dx in (-8.8, 8.8):                                                            # CBD behind the bulb
+        o.append(line(tp(CBD_HIDDEN, dx, 0), sw=1.8, dash="5 4"))
+    o.append(line("M383,343 L383,349 M383,395 L383,401", stroke=SOFT, sw=1.8))        # pylorus marks
     if scope:
-        o.append(line("M440,250 C420,320 400,380 350,420 C310,445 285,455 270,500", stroke="#222", sw=14))
-        o.append(line("M440,250 C420,320 400,380 350,420 C310,445 285,455 270,500", stroke="#fff", sw=7))
+        sc = "M492,318 C460,352 425,370 380,372 C320,374 270,378 262,418 L262,476"
+        o.append(line(sc, stroke="#222", sw=14))
+        o.append(line(sc, stroke="#fff", sw=7))
         o.append(arrow_defs())
-        o.append('<path d="M272,500 C290,470 300,400 300,330" fill="none" stroke="#222" stroke-width="2.4" stroke-dasharray="5 4" marker-end="url(#ah)"/>')
+        o.append('<path d="M266,484 C284,488 296,484 300,468 C306,440 304,400 301,318" fill="none" stroke="#222" stroke-width="2.4" stroke-dasharray="5 4" marker-end="url(#ah)"/>')
     return o
 
 
@@ -360,8 +379,9 @@ def d_biliary():
     o = biliary_core()
     o += [lab(215,170,120,110,"Right hepatic duct"), lab(380,170,470,100,"Left hepatic duct","start"),
           lab(300,250,400,250,"Common hepatic duct","start"), lab(268,308,170,280,"Cystic duct"),
-          lab(185,410,80,470,"Gallbladder","start"), lab(298,410,400,380,"Common bile duct","start"),
-          lab(470,463,500,520,"Pancreatic duct","start"), lab(268,505,150,545,"Ampulla (papilla)"),
+          lab(185,410,80,470,"Gallbladder","start"), lab(303,445,430,400,"Common bile duct\n(behind the bulb)","start"),
+          lab(345,371,440,330,"Duodenal bulb\n(1st part)","start"),
+          lab(470,463,500,520,"Pancreatic duct","start"), lab(276,489,150,520,"Ampulla (papilla) on\nthe 2nd part"),
           lab(380,580,430,600-10,"Duodenum","start"), text(560, 60, "Liver (outline)", "end", 13, 400, "#777", True)]
     return "".join(o)
 
@@ -383,17 +403,18 @@ def d_gallbladder():
 
 def d_ercp():
     o = biliary_core(scope=True)
-    o += [lab(430,300,500,250,"Endoscope\n(duodenoscope)","start"),
-          lab(275,500,150,545,"Papilla (ampulla)"), lab(300,380,420,370,"Catheter / dye\ninto the bile duct","start"),
+    o += [lab(450,355,500,250,"Endoscope (via\nthe stomach)","start"),
+          lab(276,489,150,520,"Papilla (ampulla)"), lab(303,440,420,400,"Catheter / dye\ninto the bile duct","start"),
           lab(185,410,80,470,"Gallbladder","start"), lab(470,463,500,520,"Pancreatic duct","start"),
           lab(380,580,430,590,"Duodenum","start"), lab(215,170,120,110,"Bile ducts in the liver")]
     return "".join(o)
 
 
 def d_pancreas():
-    o = [tubes([("M325,230 L325,500", 12), ("M350,230 L350,500", 14)], color="#555")]
+    # SMA/SMV run behind the pancreatic neck but IN FRONT of the 3rd part of the duodenum
+    o = [tubes([(DUO_C, 44)])]
+    o.append(tubes([("M325,230 L325,500", 12), ("M350,230 L350,500", 14)], color="#555"))
     o.append(shape("M540,62 C600,45 625,110 592,150 C575,128 560,100 540,62 Z"))
-    o.append(tubes([(DUO_C, 44)]))
     o.append(shape(PANCREAS, fill="#f1f1f1"))
     o += [lab(230,320,60,330,"Head"), lab(315,215,300,120+0,"Neck","middle"),
           lab(420,200,430,110,"Body","middle"), lab(545,150,540,230,"Tail","start"),
@@ -523,7 +544,7 @@ def d_polypmap():
     o += [lab(140,492,60,520,"Cecum (~150 cm)"), lab(128,340,40,300,"Ascending colon"),
           lab(360,148,300,60,"Transverse colon\n(~60–110 cm)","middle"), lab(477,270,520,200,"Descending colon\n(~40–60 cm)"),
           lab(430,445,520,330,"Sigmoid colon\n(~15–40 cm)"), lab(322,495,380,530,"Rectum (0–15 cm)"),
-          text(300,598,"Distances are approximate, from the anal opening","middle",13,400,"#555",True)]
+          text(300,598,"Approximate lengths along the colon from the anus; scope readings are shorter once loops are straightened","middle",13,400,"#555",True)]
     return "".join(o)
 
 
@@ -612,7 +633,7 @@ DIAGRAMS = [
     ("hiatal-hernia", "Hiatal Hernia", "Upper GI", "Part of the stomach pushed up through a widened opening in the diaphragm into the chest.", d_hiatal, None),
     ("upper-endoscopy", "Upper Endoscopy Anatomy", "Upper GI", "Path of the scope during an EGD: mouth, esophagus, stomach and duodenum.", d_egd, "findings"),
     ("liver-anatomy", "Liver Anatomy", "Hepatobiliary", "Right and left lobes, falciform ligament, gallbladder, portal vein, hepatic veins and IVC.", d_liver, None),
-    ("biliary-tree", "Biliary Tree", "Hepatobiliary", "Hepatic ducts, cystic duct, gallbladder and common bile duct draining at the ampulla.", d_biliary, None),
+    ("biliary-tree", "Biliary Tree", "Hepatobiliary", "Hepatic ducts, cystic duct, gallbladder and common bile duct, which passes behind the duodenal bulb and joins the pancreatic duct at the ampulla in the 2nd part of the duodenum.", d_biliary, None),
     ("gallbladder", "Gallbladder", "Hepatobiliary", "Fundus, body and neck of the gallbladder with the cystic, common hepatic and common bile ducts.", d_gallbladder, None),
     ("ercp-anatomy", "ERCP Anatomy", "Hepatobiliary", "Duodenoscope at the papilla with a catheter passed into the bile duct; shows the pancreatic duct.", d_ercp, "findings"),
     ("pancreatic-anatomy", "Pancreatic Anatomy", "Pancreas", "Head, neck, body, tail and uncinate process, cradled by the duodenum, with the spleen and SMA/SMV.", d_pancreas, None),

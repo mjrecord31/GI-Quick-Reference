@@ -98,7 +98,7 @@ def d_nasoenteric():
     tip = [float(v) for v in tp("M360,637", SX, SY, SS).split()[1].split(",")]
     o += [lab(300, 84, 150, 60, "Thin tube placed\nthrough the nose"), lab(GE[0], 220, 450, 230, "Esophagus"),
           lab(380, 360, 520, 380, "Stomach"), lab(267, 450, 150, 430, "Passes the pylorus"),
-          lab(240, 500, 150, 520, "Duodenum"), lab(tip[0], tip[1], 450, 560, "Tip in the small\nintestine (jejunum)"),
+          lab(240, 500, 150, 520, "Duodenum"), lab(tip[0], tip[1], 450, 560, "Tip in the small intestine\n(duodenum or jejunum)"),
           lab(540, 150, 560, 200, "Feeding connection")]
     return "".join(o)
 
@@ -195,26 +195,28 @@ def skin_left(x=40):
 
 def d_bilstent():
     o = biliary_core()
-    o.append(device("M300,340 C302,400 300,450 282,500 L262,512", w=9, color="#333"))     # plastic biliary stent
-    o.append(line("M296,360 L306,354 M292,470 L283,463", stroke="#333", sw=2.4))            # flaps
-    o.append(device("M330,492 C310,498 295,500 268,505", w=6, color="#666"))               # pancreatic stent
-    o += [lab(303, 400, 420, 380, "Bile duct stent (plastic\nor metal) keeps bile flowing"),
-          lab(266, 510, 150, 545, "End sits in the\nduodenum"),
-          lab(318, 495, 470, 470, "Pancreatic duct stent\n(sometimes placed)"),
+    o.append(device("M303,420 C304,444 303,462 298,474 C294,484 286,489 262,491", w=9, color="#333"))     # plastic biliary stent
+    o.append(line("M298,432 L309,428 M292,472 L284,466", stroke="#333", sw=2.4))            # flaps
+    o.append(device("M336,483 C316,488 300,493 266,499", w=6, color="#666"))               # pancreatic stent
+    o += [lab(304, 445, 420, 380, "Bile duct stent\n(plastic or metal)"),
+          lab(264, 492, 150, 545, "End sits in the 2nd part\nof the duodenum"),
+          lab(322, 487, 470, 470, "Pancreatic stent\n(sometimes)"),
           lab(215, 170, 120, 110, "Bile ducts"), lab(185, 410, 80, 470, "Gallbladder"), lab(380, 580, 430, 590, "Duodenum")]
     return "".join(o)
 
 
 def d_ptbd():
     o = biliary_core() + [skin_left()]
-    path = "M-20,250 L40,240 C100,225 160,195 215,170 C250,180 280,190 300,205 L300,300 C302,380 300,450 280,500 L262,515"
+    path = "M-20,250 L40,240 C100,225 160,195 215,170 C250,180 280,190 300,205 L300,334"
     o.append(device(path, w=5))
-    o.append(f'<circle cx="250" cy="530" r="13" fill="none" stroke="#1b1b1b" stroke-width="5"/>')   # pigtail in the duodenum
-    o.append(line("M262,515 C255,520 248,520 245,518", stroke="#1b1b1b", sw=5))
+    o.append(line("M300,334 C301,360 302,390 303,416", stroke="#1b1b1b", sw=2.4, dash="6 4"))   # behind the bulb
+    o.append(device("M303,416 C304,440 303,462 298,474 C295,484 288,489 266,492 L258,505", w=5))
+    o.append(f'<circle cx="254" cy="519" r="13" fill="none" stroke="#1b1b1b" stroke-width="5"/>')   # pigtail in the duodenum
+    o.append(line("M258,505 L256,506", stroke="#1b1b1b", sw=5))
     o.append(f'<rect x="28" y="228" width="24" height="26" rx="4" fill="#e3e3e3" stroke="{INK}" stroke-width="1.5"/>')
     o += [lab(-15, 250, 60, 300, "Drain to a bag outside"), lab(40, 241, 60, 180, "Exits the skin\n(dressing here)"),
           lab(120, 214, 120, 120, "Passes through\nthe liver"), lab(300, 260, 420, 250, "Inside the bile ducts"),
-          lab(250, 530, 150, 570, "Curled tip in the\nintestine (internal-\nexternal drain)"),
+          lab(254, 519, 150, 570, "Curled tip in the\nintestine (internal-\nexternal drain)"),
           lab(185, 410, 80, 470, "Gallbladder")]
     return "".join(o)
 
@@ -253,14 +255,14 @@ def d_peritoneal():
     o.append(line("M152,400 C200,392 250,408 300,400 C350,392 400,408 449,400", stroke="#666", sw=1.8))
     o.append(line("M360,330 C380,370 395,410 400,445", stroke="#1b1b1b", sw=5, dash="7 5"))          # tunnel under the skin
     o.append(device("M400,445 C410,500 380,540 330,560 C290,575 250,560 240,540"))
-    o.append(f'<rect x="391" y="425" width="18" height="12" fill="#bbb" stroke="{INK}" stroke-width="1.3"/>')   # cuff
+    o.append(f'<rect x="363" y="346" width="18" height="12" fill="#bbb" stroke="{INK}" stroke-width="1.3"/>')   # cuff sits in the tunnel near the exit site
     o.append(device("M360,330 C370,300 400,285 440,280"))
     o.append(shape("M440,272 L470,272 L470,290 L440,290 Z", fill="#cfcfcf"))
-    o.append(line("M215,505 L235,525 M235,505 L215,525", sw=3))
+    o.append(line("M412,505 L432,525 M432,505 L412,525", sw=3))                   # left lower quadrant (page right)
     o += [lab(300, 480, 150, 470, "Fluid in the belly\n(ascites)"), lab(360, 330, 450, 330, "Catheter exits\nthe skin"),
-          lab(381, 390, 520, 420, "Tunnel under\nthe skin"), lab(409, 431, 520, 470, "Cuff (anchors\nthe catheter)"),
+          lab(388, 405, 520, 420, "Tunnel under\nthe skin"), lab(381, 352, 520, 470, "Cuff in the tunnel (anchors\nthe catheter)"),
           lab(300, 568, 450, 570, "Catheter tip in\nthe fluid"), lab(470, 281, 560, 240, "Valve: connects to\na drainage bottle"),
-          lab(225, 515, 120, 560, "Usual paracentesis\nneedle site")]
+          lab(422, 515, 520, 540, "Usual paracentesis site\n(left lower belly)")]
     return "".join(o)
 
 
@@ -310,7 +312,7 @@ def d_cvc():
     o.append(f'<rect x="234" y="216" width="14" height="10" fill="#bbb" stroke="{INK}" stroke-width="1.2"/>')
     o.append(device("M232,236 C225,260 218,280 210,300", w=5) + device("M232,236 C236,262 238,284 236,306", w=5))
     # implanted port on the patient's left (page right)
-    o.append(device("M400,232 C380,215 360,195 330,185 C310,182 300,183 294,186", w=4))
+    o.append(device("M400,232 C380,215 360,195 330,185 C310,182 300,184 296,192 L294,232", w=4))
     o.append(f'<ellipse cx="408" cy="240" rx="20" ry="16" fill="#d9d9d9" stroke="{INK}" stroke-width="2"/>'
              f'<ellipse cx="408" cy="236" rx="9" ry="7" fill="#fff" stroke="{INK}" stroke-width="1.5"/>')
     o += [lab(288, 150, 150, 120, "Line enters the neck\nvein (jugular)"), lab(240, 205, 150, 200, "Tunnel under the skin\n(with cuff)"),
