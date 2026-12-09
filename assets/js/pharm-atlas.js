@@ -38,6 +38,7 @@
       '<title>' + esc(a.title) + '</title>' + a.svg + '<g class="pa-badges"></g></svg>';
     var svg = host.firstChild;
     svg.__art = a;
+    var app = host.closest('.pa-app'); if (app && app.__zoomSync) app.__zoomSync();
     if (!opts.explore) {
       svg.classList.add('pa-noexplore');
       $$('.pa-s', svg).forEach(function (g) { g.removeAttribute('tabindex'); g.removeAttribute('role'); });
@@ -121,6 +122,7 @@
       '<div class="pa-stage"><div class="pa-figure pa-explore"><div class="pa-figcap"><span>Hover, tap or Tab to a structure, then Enter.</span><b id="pa-ex-name"></b></div><div id="pa-ex-fig"></div></div>' +
       '<div role="region" aria-label="Structure details" class="pa-panel-html" id="pa-ex-panel" aria-live="polite"></div></div>';
     $$('.pa-tab', root).forEach(function (b) { b.addEventListener('click', function () { explorerView(b.getAttribute('data-v')); }); });
+    zoomable(root);
     explorerView('trunk');
     explorerSelect('parietal', true);
   }
@@ -173,6 +175,7 @@
       '<div class="pa-stage"><div class="pa-figure"><div class="pa-figcap"><span id="pa-at-kicker"></span><span>Click a <b style="color:var(--c-med)">blue drug badge</b> to light up its target</span></div><div id="pa-at-fig"></div></div>' +
       '<div role="region" aria-label="Drug class details" class="pa-panel-html" id="pa-at-panel" aria-live="polite"></div></div>';
     $$('.pa-tab', root).forEach(function (b) { b.addEventListener('click', function () { atlasModule(b.getAttribute('data-m')); }); });
+    zoomable(root);
     atlasModule('acid');
   }
   function atlasModule(mid, cid, drugId) {
@@ -219,6 +222,7 @@
     $$('#pa-ibd-app .pa-tab').forEach(function (b) { b.addEventListener('click', function () { ibdView(b.getAttribute('data-v')); }); });
     $$('#pa-ibd-app [data-f]').forEach(function (b) { b.addEventListener('click', function () { ib.filter = b.getAttribute('data-f'); ibdDraw(); }); });
     $$('#pa-ibd-app [data-i]').forEach(function (b) { b.addEventListener('click', function () { ib.inflamed = b.getAttribute('data-i') === '1'; ibdDraw(); }); });
+    zoomable(root);
     ibdView('master');
   }
   function ibdVisible() {
@@ -381,6 +385,167 @@
     if ((m = /^pa-mod-(.+)$/.exec(id))) { atlasModule(m[1]); $('#pa-atlas').scrollIntoView({ block: 'start' }); return true; }
     if ((m = /^pa-s-(.+)$/.exec(id)) && S[m[1]]) { explorerSelect(m[1]); $('#pa-explorer').scrollIntoView({ block: 'start' }); return true; }
     return false;
+  }
+
+
+  /* ================================================================ ZOOM + FULL SCREEN
+     Every figure (explorer, mechanism atlas, IBD map) gets a toolbar: zoom out, level, zoom in,
+     fit, full screen. Zoom works by rewriting the SVG viewBox, so text stays crisp at any level.
+       mouse   Ctrl/⌘ + wheel (any time) or plain wheel (in full screen); drag to pan when zoomed
+       touch   pinch to zoom, one-finger drag to pan when zoomed
+       keys    + / − / 0 with focus in the figure; Esc leaves full screen
+     Full screen shows the whole section (tabs, chips, figure, details panel). It uses the browser's
+     Fullscreen API when allowed and always falls back to a fixed overlay (iframes, iPhone). */
+  var MAXZ = 8;
+  function zoomable(app) {
+    var fig = $('.pa-figure', app), host = $('[id$="-fig"]', fig), cap = $('.pa-figcap', fig);
+    var z = { svg: null, base: null, vb: null };
+    var bar = el('div', { 'class': 'pa-zbar', role: 'toolbar', 'aria-label': 'Figure zoom' },
+      '<button type="button" data-z="out" aria-label="Zoom out" title="Zoom out (−)">−</button>' +
+      '<span class="pa-zlvl" aria-live="polite">100%</span>' +
+      '<button type="button" data-z="in" aria-label="Zoom in" title="Zoom in (+)">+</button>' +
+      '<button type="button" data-z="fit" aria-label="Fit figure" title="Fit (0)">Fit</button>' +
+      '<button type="button" data-z="fs" class="pa-fsbtn" aria-pressed="false" title="Full screen">' +
+      '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M1 5V1h4M11 1h4v4M15 11v4h-4M5 15H1v-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Full screen</span></button>');
+    cap.appendChild(bar);
+    host.setAttribute('tabindex', '0');
+    host.setAttribute('aria-label', 'Figure. Plus and minus keys zoom, zero fits.');
+    function sync() {   /* adopt a freshly rendered svg */
+      var svg = $('svg.pa-svg', host);
+      if (svg && svg !== z.svg) {
+        z.svg = svg; z.base = svg.getAttribute('viewBox').split(/[\s,]+/).map(Number); z.vb = z.base.slice();
+        svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+        apply();
+      }
+      return z.svg;
+    }
+    function level() { return z.base[2] / z.vb[2]; }
+    function apply() {
+      var b = z.base, v = z.vb;
+      v[2] = Math.min(b[2], Math.max(b[2] / MAXZ, v[2])); v[3] = v[2] * b[3] / b[2];
+      v[0] = Math.min(b[0] + b[2] - v[2], Math.max(b[0], v[0]));
+      v[1] = Math.min(b[1] + b[3] - v[3], Math.max(b[1], v[1]));
+      z.svg.setAttribute('viewBox', v.map(function (n) { return +n.toFixed(2); }).join(' '));
+      var L = level();
+      $('.pa-zlvl', bar).textContent = Math.round(L * 100) + '%';
+      $('[data-z="out"]', bar).disabled = L <= 1.001; $('[data-z="fit"]', bar).disabled = L <= 1.001;
+      $('[data-z="in"]', bar).disabled = L >= MAXZ - 0.001;
+      fig.classList.toggle('pa-zoomed', L > 1.001);
+    }
+    function toSvg(cx, cy) {   /* client px -> svg user units */
+      var m = z.svg.getScreenCTM(); if (!m) return null;
+      var pt = z.svg.createSVGPoint(); pt.x = cx; pt.y = cy; return pt.matrixTransform(m.inverse());
+    }
+    function zoomBy(f, cx, cy) {
+      if (!sync()) return;
+      var P = (cx == null) ? { x: z.vb[0] + z.vb[2] / 2, y: z.vb[1] + z.vb[3] / 2 } : toSvg(cx, cy);
+      if (!P) return;
+      var nw = Math.min(z.base[2], Math.max(z.base[2] / MAXZ, z.vb[2] / f)), k = nw / z.vb[2];
+      z.vb = [P.x - (P.x - z.vb[0]) * k, P.y - (P.y - z.vb[1]) * k, nw, z.vb[3] * k];
+      apply();
+    }
+    function fit() { if (sync()) { z.vb = z.base.slice(); apply(); } }
+    function panPx(dx, dy) { var m = z.svg.getScreenCTM(); if (!m) return; z.vb[0] -= dx / m.a; z.vb[1] -= dy / m.d; apply(); }
+
+    bar.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      var a = b.getAttribute('data-z');
+      if (a === 'in') zoomBy(1.5); else if (a === 'out') zoomBy(1 / 1.5); else if (a === 'fit') fit(); else if (a === 'fs') toggleFs();
+    });
+    host.addEventListener('wheel', function (e) {
+      if (!(e.ctrlKey || e.metaKey || app.classList.contains('pa-fs'))) return;
+      e.preventDefault();
+      zoomBy(Math.exp(-e.deltaY * (e.deltaMode === 1 ? 0.05 : 0.0022)), e.clientX, e.clientY);
+    }, { passive: false });
+    fig.addEventListener('keydown', function (e) {
+      if (e.target.closest && e.target.closest('input,select,textarea')) return;
+      if (e.key === '+' || e.key === '=') { e.preventDefault(); zoomBy(1.5); }
+      else if (e.key === '-' || e.key === '_') { e.preventDefault(); zoomBy(1 / 1.5); }
+      else if (e.key === '0') { e.preventDefault(); fit(); }
+      else if (e.target === host && level() > 1.001 && /^Arrow/.test(e.key)) {
+        e.preventDefault(); var d = 40; panPx(e.key === 'ArrowLeft' ? d : e.key === 'ArrowRight' ? -d : 0, e.key === 'ArrowUp' ? d : e.key === 'ArrowDown' ? -d : 0);
+      }
+    });
+
+    /* pointer pan + pinch; a drag never turns into a click on a structure or badge */
+    var pts = {}, drag = null, pinch = null, swallow = false;
+    host.addEventListener('pointerdown', function (e) {
+      if (!sync() || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var ids = Object.keys(pts);
+      if (ids.length === 2) {
+        var a = pts[ids[0]], b = pts[ids[1]];
+        pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1 }; drag = null; swallow = true;
+        ids.forEach(function (id) { try { host.setPointerCapture(+id); } catch (_) { } });
+      } else if (ids.length === 1) drag = { x: e.clientX, y: e.clientY, id: e.pointerId, moved: false };
+    });
+    host.addEventListener('pointermove', function (e) {
+      if (!pts[e.pointerId]) return;
+      pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var ids = Object.keys(pts);
+      if (pinch && ids.length >= 2) {
+        var a = pts[ids[0]], b = pts[ids[1]], d = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+        zoomBy(d / pinch.d, (a.x + b.x) / 2, (a.y + b.y) / 2); pinch.d = d; e.preventDefault(); return;
+      }
+      if (!drag || drag.id !== e.pointerId || level() <= 1.001) return;
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.moved && Math.hypot(dx, dy) < 5) return;
+      if (!drag.moved) { drag.moved = true; swallow = true; fig.classList.add('pa-panning'); try { host.setPointerCapture(e.pointerId); } catch (_) { } }
+      panPx(dx, dy); drag.x = e.clientX; drag.y = e.clientY; e.preventDefault();
+    });
+    var lastTap = null, tapZoomAt = 0;
+    function up(e) {
+      if (e.type === 'pointerup' && e.pointerType === 'touch' && !pinch && !(drag && drag.moved) && Object.keys(pts).length === 1) {
+        var now = Date.now();
+        if (lastTap && now - lastTap.t < 320 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 30) { zoomBy(2, e.clientX, e.clientY); tapZoomAt = now; lastTap = null; }
+        else lastTap = { t: now, x: e.clientX, y: e.clientY };
+      }
+      delete pts[e.pointerId];
+      if (Object.keys(pts).length < 2) pinch = null;
+      if (drag && drag.id === e.pointerId) drag = null;
+      fig.classList.remove('pa-panning');
+      if (swallow && !Object.keys(pts).length) setTimeout(function () { swallow = false; }, 0);
+    }
+    host.addEventListener('pointerup', up); host.addEventListener('pointercancel', up);
+    host.addEventListener('click', function (e) { if (swallow) { e.stopPropagation(); e.preventDefault(); swallow = false; } }, true);
+    host.addEventListener('dblclick', function (e) { if (Date.now() - tapZoomAt < 500) { e.preventDefault(); return; } if (sync()) { e.preventDefault(); zoomBy(e.shiftKey ? 1 / 2 : 2, e.clientX, e.clientY); } });
+
+    /* full screen */
+    var native = false;
+    function setFs(on) {
+      app.classList.toggle('pa-fs', on);
+      document.documentElement.classList.toggle('pa-fs-lock', on);
+      var b = $('.pa-fsbtn', bar); b.setAttribute('aria-pressed', String(on));
+      $('span', b).textContent = on ? 'Exit full screen' : 'Full screen';
+      b.title = on ? 'Exit full screen (Esc)' : 'Full screen';
+      if (on) { app.setAttribute('role', 'dialog'); app.setAttribute('aria-modal', 'true'); app.setAttribute('aria-label', (app.closest('section').querySelector('h2') || {}).textContent || 'Figure'); }
+      else { app.removeAttribute('role'); app.removeAttribute('aria-modal'); app.removeAttribute('aria-label'); }
+      requestAnimationFrame(function () { if (z.svg) apply(); });
+    }
+    function toggleFs() {
+      var on = !app.classList.contains('pa-fs');
+      if (on) {
+        $$('.pa-app.pa-fs').forEach(function (o) { if (o !== app && o.__exitFs) o.__exitFs(); });
+        setFs(true); host.focus({ preventScroll: true });
+        if (app.requestFullscreen && !document.fullscreenElement) {
+          try { var pr = app.requestFullscreen({ navigationUI: 'hide' }); native = true; if (pr && pr.catch) pr.catch(function () { native = false; }); } catch (_) { native = false; }
+        }
+      } else exitFs();
+    }
+    function exitFs() {
+      setFs(false);
+      if (native && document.fullscreenElement === app && document.exitFullscreen) { try { var pr = document.exitFullscreen(); if (pr && pr.catch) pr.catch(function () { }); } catch (_) { } }
+      native = false;
+      app.scrollIntoView({ block: 'start' });
+    }
+    app.__exitFs = exitFs;
+    document.addEventListener('fullscreenchange', function () {
+      if (native && document.fullscreenElement !== app && app.classList.contains('pa-fs')) { native = false; exitFs(); }
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && app.classList.contains('pa-fs')) { e.preventDefault(); exitFs(); } });
+    app.classList.add('pa-app');
+    app.__zoomSync = sync;
+    return { sync: sync, fit: fit };
   }
 
   explorerInit(); atlasInit(); ibdInit(); compareInit(); liverInit(); studyInit(); finderInit();
