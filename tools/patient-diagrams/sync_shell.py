@@ -58,9 +58,9 @@ def sync_search_index():
              "id": "pd-" + it["id"], "w": 2, "page": "patient"} for it in items]
     f = os.path.join(ROOT, "search-index.js")
     s = open(f).read()
-    if SEARCH_START in s:
-        s = s[:s.index(SEARCH_START)].rstrip("\n")
-    s += "\n" + SEARCH_START + "window.GI_SEARCH=(window.GI_SEARCH||[]).concat(" + json.dumps(docs, ensure_ascii=False) + ");" + SEARCH_END + "\n"
+    if SEARCH_START in s:  # remove only our own block; other blocks (e.g. PHARM) stay
+        s = s[:s.index(SEARCH_START)].rstrip("\n") + s[s.index(SEARCH_END) + len(SEARCH_END):]
+    s = s.rstrip("\n") + "\n" + SEARCH_START + "window.GI_SEARCH=(window.GI_SEARCH||[]).concat(" + json.dumps(docs, ensure_ascii=False) + ");" + SEARCH_END + "\n"
     open(f, "w").write(s)
     print("search index:", len(docs), "diagram entries")
 
