@@ -6321,16 +6321,14 @@ if(location.hash)reveal(decodeURIComponent(location.hash.slice(1)),true);
   const cells=()=>[...document.querySelectorAll('main table tbody td')].filter(cellOK);
   document.addEventListener('click',e=>{const td=e.target.closest&&e.target.closest('td');if(!cellOK(td))return;
     if(td.classList.contains('lab-h')){e.preventDefault();e.stopPropagation();td.classList.remove('lab-h');sync();return;}
-    if(e.target.closest('a,button,input,select,textarea,label,summary'))return;
-    const sel=window.getSelection&&String(window.getSelection());if(sel&&sel.trim())return;
-    td.classList.add('lab-h');sync();},true);
+    /* clinical page: clicking a visible cell no longer hides it; use the Hide labels toggle */},true);
   // ---------- global switch ----------
   const pageHidden=()=>figs.some(f=>f.any())||!!document.querySelector('td.lab-h');
   function addGlobal(){document.querySelectorAll('.pagetabs').forEach(nav=>{
     if(!document.querySelector('main table, .vz-t'))return;
     const b=document.createElement('button');b.type='button';b.className='lab-global';
     const draw=()=>{const h=pageHidden();b.innerHTML=TAG+'<span class="lab-txt">'+(h?'Show all labels':'Hide labels')+'</span>';b.setAttribute('aria-pressed',String(h));
-      b.title=h?'Show every label and table cell again':'Hide all diagram labels and table answers on this page. Click any label or cell to hide or show just that one.';b.setAttribute('aria-label',b.title);};
+      b.title=h?'Show every label and table cell again':'Hide all diagram labels and table answers on this page. While hidden, click a cell to reveal just that one.';b.setAttribute('aria-label',b.title);};
     b.addEventListener('click',()=>{const h=!pageHidden();figs.forEach(f=>f.setAll(h));cells().forEach(c=>c.classList.toggle('lab-h',h));sync();});
     b.__draw=draw;draw();const th=nav.querySelector('.ux-theme');nav.insertBefore(b,th||null);});}
   setTimeout(()=>{document.querySelectorAll('.vz-t').forEach(setupFig);addGlobal();},20);
