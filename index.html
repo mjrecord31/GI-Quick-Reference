@@ -555,6 +555,21 @@ main tbody td.lab-h *{visibility:hidden}
 .sidetabs a{display:block;color:var(--sidefg);padding:7px 10px;border-radius:8px;font-weight:700;font-size:14px;text-decoration:none;border:1px solid rgba(255,255,255,.14)}
 .sidetabs a[aria-current="page"]{background:rgba(255,255,255,.14)}
 .navgroup{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;opacity:.6;margin:14px 10px 4px;font-weight:800}
+/* collapsible topic groups in the clinical sidebar */
+button.navgroup{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;width:calc(100% - 12px);margin:12px 6px 2px;padding:6px 6px 6px 4px;border-radius:7px;cursor:pointer;font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;font-weight:800;color:var(--sidefg);opacity:.72}
+button.navgroup:hover{opacity:1;background:rgba(255,255,255,.08)}
+button.navgroup:focus-visible{opacity:1;outline:2px solid #fff;outline-offset:1px}
+button.navgroup .chev{display:block;width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .15s;flex:none;margin:0 2px 2px}
+button.navgroup[aria-expanded="false"] .chev{transform:rotate(-45deg);margin-bottom:0}
+button.navgroup .ng-label{flex:1}
+button.navgroup .ng-count{font-size:10px;letter-spacing:0;opacity:.75;font-weight:700;padding:1px 6px;border-radius:999px;background:rgba(255,255,255,.1)}
+.navsect-body[hidden]{display:none}
+.navlabel-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.navlabel-row .navlabel{margin-right:0}
+.navgroups-all{all:unset;cursor:pointer;font-size:11px;font-weight:700;color:var(--sidefg);opacity:.7;padding:3px 8px;border-radius:6px;margin-right:6px;white-space:nowrap}
+.navgroups-all:hover{opacity:1;background:rgba(255,255,255,.1)}
+.navgroups-all:focus-visible{outline:2px solid #fff;opacity:1}
+@media (prefers-reduced-motion: reduce){button.navgroup .chev{transition:none}}
 .topic[data-pin="open"]>.topic-head{display:none}
 </style>
 </head><body><script>try{var _t=localStorage.getItem("gi-theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script>
@@ -5937,7 +5952,42 @@ document.querySelectorAll('.navtopic').forEach(n=>{
   b.setAttribute('aria-label','Show '+n.querySelector('.topic-main').textContent+' sections');
   b.addEventListener('click',()=>setNav(n,n.querySelector('.subnav').hidden));
 });
-function openNavFor(tid){const n=document.querySelector('.navtopic[data-topic="'+tid+'"]');if(n)setNav(n,true);}
+// collapsible topic groups (Upper GI, Small bowel & colon …); state is remembered per browser
+const navGroups=(function(){
+  const nav=document.getElementById('nav');if(!nav)return [];
+  let saved={};try{saved=JSON.parse(localStorage.getItem('gi-navgroups')||'{}')||{}}catch(_){}
+  const save=()=>{try{const o={};groups.forEach(g=>{if(!g.open)o[g.key]=0});localStorage.setItem('gi-navgroups',JSON.stringify(o))}catch(_){}};
+  const groups=[];
+  [...nav.querySelectorAll(':scope > .navgroup')].forEach((h,i)=>{
+    const label=h.textContent.trim(),key=label.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+    const sect=document.createElement('div');sect.className='navsect';
+    const body=document.createElement('div');body.className='navsect-body';body.id='navsect-'+key;
+    let n=h.nextElementSibling;const items=[];
+    while(n&&!n.classList.contains('navgroup')){items.push(n);n=n.nextElementSibling;}
+    const btn=document.createElement('button');btn.type='button';btn.className='navgroup';btn.setAttribute('aria-controls',body.id);
+    const cnt=items.filter(x=>x.classList.contains('navtopic')).length;
+    btn.innerHTML='<span class="chev" aria-hidden="true"></span><span class="ng-label"></span><span class="ng-count" aria-hidden="true">'+cnt+'</span>';
+    btn.querySelector('.ng-label').textContent=label;
+    h.replaceWith(sect);sect.append(btn,body);items.forEach(x=>body.appendChild(x));
+    const g={key,btn,body,open:true};
+    g.set=(open,persist)=>{g.open=open;body.hidden=!open;btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',(open?'Collapse ':'Expand ')+label+' ('+cnt+' topics)');if(persist!==false){save();syncAll();}};
+    sect.__open=o=>g.set(o);
+    btn.addEventListener('click',()=>g.set(!g.open));
+    g.set(saved[key]!==0,false);
+    groups.push(g);
+  });
+  // "Collapse all / Expand all" next to the "On this page" label
+  const lab=nav.previousElementSibling;let all=null;
+  if(lab&&lab.classList.contains('navlabel')&&groups.length){
+    const row=document.createElement('div');row.className='navlabel-row';lab.replaceWith(row);row.appendChild(lab);
+    all=document.createElement('button');all.type='button';all.className='navgroups-all';row.appendChild(all);
+    all.addEventListener('click',()=>{const open=!groups.some(g=>g.open);groups.forEach(g=>g.set(open,false));save();syncAll();});
+  }
+  function syncAll(){if(!all)return;const any=groups.some(g=>g.open);all.textContent=any?'Collapse all':'Expand all';all.setAttribute('aria-label',any?'Collapse all topic groups':'Expand all topic groups');}
+  syncAll();
+  return groups;
+})();
+function openNavFor(tid){const n=document.querySelector('.navtopic[data-topic="'+tid+'"]');if(n){setNav(n,true);const sct=n.closest('.navsect');if(sct&&sct.__open&&sct.querySelector('.navsect-body').hidden)sct.__open(true);}}
 function reveal(id,scroll){
   const el=document.getElementById(id);if(!el)return false;
   const t=el.classList.contains('topic')?el:el.closest('.topic');
