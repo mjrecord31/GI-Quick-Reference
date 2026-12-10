@@ -3,6 +3,7 @@
 
 Idempotent: shapes and views are replaced by id, so it can be run again after edits.
     python3 tools/anatomy/add_procedures.py
+Then re-run tools/anatomy/add_frequency.py to restore the "how common" ratings.
 """
 import json, re, pathlib
 
