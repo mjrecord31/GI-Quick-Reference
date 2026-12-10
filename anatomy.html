@@ -1571,12 +1571,11 @@ navLinks.forEach(a=>{const el=document.getElementById(a.getAttribute('href').sli
   function freqBars(n){const s=document.createElement('span');s.className='anat-fbars';s.setAttribute('aria-hidden','true');
     for(let i=1;i<=4;i++){const b=document.createElement('i');if(i<=n)b.className='on';s.appendChild(b);}return s;}
   function freqMark(btn,v){if(!v.freq)return;btn.insertBefore(freqBars(v.freq),btn.firstChild);
-    btn.title=FREQ[v.freq][0]+': '+FREQ[v.freq][1].toLowerCase()+(v.freqNote?'. '+v.freqNote:'');
     btn.setAttribute('aria-label',v.name+' ('+FREQ[v.freq][0].toLowerCase()+')');}
   function freqChip(c,v){
     let note=c.nameEl.nextElementSibling;if(!note||!note.classList.contains('anat-freqnote')){note=document.createElement('p');note.className='anat-freqnote';c.nameEl.after(note);}
     note.hidden=true;if(!v.freq)return;
-    const ch=document.createElement('span');ch.className='anat-freqchip f'+v.freq;ch.title=FREQ[v.freq][1];
+    const ch=document.createElement('span');ch.className='anat-freqchip f'+v.freq;
     ch.appendChild(freqBars(v.freq));ch.appendChild(document.createTextNode(FREQ[v.freq][0]));c.nameEl.appendChild(ch);
     note.textContent=FREQ[v.freq][1]+'.'+(v.freqNote?' '+v.freqNote:'');note.hidden=false;}
   // FREQ JS END
@@ -1756,7 +1755,7 @@ navLinks.forEach(a=>{const el=document.getElementById(a.getAttribute('href').sli
     ['p','c'].forEach(t=>{if(state[t])(v.effects||[]).filter(e=>e.t===t).forEach(e=>drawZone(e,v,c.gZ));});
     v.svgLayers.forEach(l=>drawLayer(l,c.gL,isSame(l)));
     if(opt.overlayRef){const cur=new Set(v.svgLayers.map(l=>l.base+'|'+l.kind));opt.overlayRef.svgLayers.filter(l=>!cur.has(l.base+'|'+l.kind)&&l.kind!=='ghost'&&l.kind!=='ghostOutline').forEach(l=>drawOutline(l,c.gO));}
-    v.anastomoses.forEach(a=>{const ci=el('circle',{cx:a.x,cy:a.y,r:6,fill:C.anast,style:'stroke:var(--paper)','stroke-width':1.5},c.gA);el('title',{},ci).textContent=a.name;});
+    v.anastomoses.forEach(a=>{const ci=el('circle',{cx:a.x,cy:a.y,r:6,fill:C.anast,style:'stroke:var(--paper)','stroke-width':1.5},c.gA);ci.setAttribute('role','img');ci.setAttribute('aria-label',a.name);});
     (v.texts||[]).forEach(tx=>{const t=el('text',{x:tx.x,y:tx.y,'text-anchor':tx.anchor||'middle',class:'anat-ptext'},c.gT);t.textContent=tx.text;});
     const layerSame=Object.fromEntries(v.svgLayers.map(l=>[l.base,isSame(l)]));
     v.labels.forEach(lb=>drawLabel(c,lb,lb.target&&layerSame[lb.target]));
@@ -1870,7 +1869,7 @@ navLinks.forEach(a=>{const el=document.getElementById(a.getAttribute('href').sli
   DATA.views.forEach(v=>{const tr=document.createElement('tr');tr.dataset.view=v.id;tr.dataset.cat=v.category;
     tr.innerHTML='<td><a href="#anat-'+v.id+'"></a></td><td class="anat-ftd"></td><td></td><td></td><td></td>';
     const a=tr.querySelector('a');a.textContent=v.name;a.addEventListener('click',()=>select(v.id,false));
-    if(v.freq){tr.children[1].appendChild(freqBars(v.freq));tr.children[1].appendChild(document.createTextNode(FREQ[v.freq][0]));tr.children[1].title=FREQ[v.freq][1];}else tr.children[1].textContent='Reference';tr.dataset.freq=v.freq||0;tr.children[2].textContent=v.table.papilla;tr.children[3].textContent=v.table.limbs;tr.children[4].textContent=v.table.ercp;tb.appendChild(tr);});
+    if(v.freq){tr.children[1].appendChild(freqBars(v.freq));tr.children[1].appendChild(document.createTextNode(FREQ[v.freq][0]));}else tr.children[1].textContent='Reference';tr.dataset.freq=v.freq||0;tr.children[2].textContent=v.table.papilla;tr.children[3].textContent=v.table.limbs;tr.children[4].textContent=v.table.ercp;tb.appendChild(tr);});
   const tog=$('anat-showall');
   if(tog)tog.addEventListener('click',()=>{showAll=!showAll;tog.setAttribute('aria-pressed',String(showAll));tog.textContent=showAll?'Show current category only':'Show all procedures';filterTable();});
   // FREQ SORT START: optionally order each category's buttons (and the table) by how common they are
@@ -1878,7 +1877,6 @@ navLinks.forEach(a=>{const el=document.getElementById(a.getAttribute('href').sli
     const orig=new Map();document.querySelectorAll('.anat-group').forEach(g=>orig.set(g,[...g.children]));
     const torig=[...$('anat-tbody').children];
     function apply(){btn.setAttribute('aria-pressed',String(on));btn.textContent=on?'Most common first ✓':'Most common first';
-      btn.title=on?'Back to the default order':'Order procedures from most to least common';
       orig.forEach((kids,g)=>{const list=on?[...kids].sort((a,b)=>(byId[b.dataset.view].freq||0)-(byId[a.dataset.view].freq||0)):kids;list.forEach(k=>g.appendChild(k));});
       const tb=$('anat-tbody');(on?[...torig].sort((a,b)=>(+b.dataset.freq)-(+a.dataset.freq)):torig).forEach(r=>tb.appendChild(r));}
     btn.addEventListener('click',()=>{on=!on;try{localStorage.setItem('gi-anat-sort',on?'freq':'')}catch(_){}apply();});apply();})();

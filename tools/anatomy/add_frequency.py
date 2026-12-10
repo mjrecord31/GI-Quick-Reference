@@ -87,12 +87,11 @@ JS = r'''
   function freqBars(n){const s=document.createElement('span');s.className='anat-fbars';s.setAttribute('aria-hidden','true');
     for(let i=1;i<=4;i++){const b=document.createElement('i');if(i<=n)b.className='on';s.appendChild(b);}return s;}
   function freqMark(btn,v){if(!v.freq)return;btn.insertBefore(freqBars(v.freq),btn.firstChild);
-    btn.title=FREQ[v.freq][0]+': '+FREQ[v.freq][1].toLowerCase()+(v.freqNote?'. '+v.freqNote:'');
     btn.setAttribute('aria-label',v.name+' ('+FREQ[v.freq][0].toLowerCase()+')');}
   function freqChip(c,v){
     let note=c.nameEl.nextElementSibling;if(!note||!note.classList.contains('anat-freqnote')){note=document.createElement('p');note.className='anat-freqnote';c.nameEl.after(note);}
     note.hidden=true;if(!v.freq)return;
-    const ch=document.createElement('span');ch.className='anat-freqchip f'+v.freq;ch.title=FREQ[v.freq][1];
+    const ch=document.createElement('span');ch.className='anat-freqchip f'+v.freq;
     ch.appendChild(freqBars(v.freq));ch.appendChild(document.createTextNode(FREQ[v.freq][0]));c.nameEl.appendChild(ch);
     note.textContent=FREQ[v.freq][1]+'.'+(v.freqNote?' '+v.freqNote:'');note.hidden=false;}
   // FREQ JS END
@@ -132,7 +131,7 @@ def main():
         s = sub1(s, "tr.innerHTML='<td><a href=\"#anat-'+v.id+'\"></a></td><td></td><td></td><td></td>';",
                  "tr.innerHTML='<td><a href=\"#anat-'+v.id+'\"></a></td><td class=\"anat-ftd\"></td><td></td><td></td><td></td>';")
         s = sub1(s, "tr.children[1].textContent=v.table.papilla;tr.children[2].textContent=v.table.limbs;tr.children[3].textContent=v.table.ercp;",
-                 "if(v.freq){tr.children[1].appendChild(freqBars(v.freq));tr.children[1].appendChild(document.createTextNode(FREQ[v.freq][0]));tr.children[1].title=FREQ[v.freq][1];}else tr.children[1].textContent='Reference';"
+                 "if(v.freq){tr.children[1].appendChild(freqBars(v.freq));tr.children[1].appendChild(document.createTextNode(FREQ[v.freq][0]));}else tr.children[1].textContent='Reference';"
                  "tr.dataset.freq=v.freq||0;tr.children[2].textContent=v.table.papilla;tr.children[3].textContent=v.table.limbs;tr.children[4].textContent=v.table.ercp;")
         s = sub1(s, '<th>Procedure</th><th>Papilla intact?</th>', '<th>Procedure</th><th>How common</th><th>Papilla intact?</th>')
         # key + sort toggle under the procedure buttons
@@ -149,7 +148,6 @@ def main():
     const orig=new Map();document.querySelectorAll('.anat-group').forEach(g=>orig.set(g,[...g.children]));
     const torig=[...$('anat-tbody').children];
     function apply(){btn.setAttribute('aria-pressed',String(on));btn.textContent=on?'Most common first ✓':'Most common first';
-      btn.title=on?'Back to the default order':'Order procedures from most to least common';
       orig.forEach((kids,g)=>{const list=on?[...kids].sort((a,b)=>(byId[b.dataset.view].freq||0)-(byId[a.dataset.view].freq||0)):kids;list.forEach(k=>g.appendChild(k));});
       const tb=$('anat-tbody');(on?[...torig].sort((a,b)=>(+b.dataset.freq)-(+a.dataset.freq)):torig).forEach(r=>tb.appendChild(r));}
     btn.addEventListener('click',()=>{on=!on;try{localStorage.setItem('gi-anat-sort',on?'freq':'')}catch(_){}apply();});apply();})();
@@ -157,6 +155,10 @@ def main():
 '''
         anchor = "  function fromHash(){"
         s = sub1(s, anchor, sort_js.lstrip('\n') + anchor)
+    # no native hover tooltips inside the diagrams: anastomosis dots carry an aria-label instead of an SVG <title>
+    old_t = "el('title',{},ci).textContent=a.name;"
+    if old_t in s:
+        s = sub1(s, old_t, "ci.setAttribute('role','img');ci.setAttribute('aria-label',a.name);")
     PAGE.write_text(s)
     print('rated', sum(1 for v in D['views'] if v.get('freq')), 'views')
 
