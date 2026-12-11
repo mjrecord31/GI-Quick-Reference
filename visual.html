@@ -2438,6 +2438,94 @@ const SCX={eso:Object.assign(s=>eso(s)+esoX(s)+TXB(s),{anch:Object.assign({},eso
  bowel:Object.assign(s=>bowel(s)+bowelX(s)+TXB(s,150,30),{anch:Object.assign({},bowel.anch,{appx:[80,404]})}),
  wall:Object.assign(s=>wall(s)+TXB(s),{anch:wall.anch}),lob:Object.assign(s=>lob(s)+TXB(s),{anch:lob.anch}),circ:Object.assign(s=>circ(s)+TXB(s),{anch:circ.anch}),bil:Object.assign(s=>bil(s)+TXB(s),{anch:bil.anch})};
 
+/* ---------- MOTION LAYER: moving particles, pulses and waves added on top of the scenes ----------
+   Uses the player's speed (D) and its pause (svg.pauseAnimations), and the site-wide Motion switch. */
+const MOV=(function(){
+ const R=(x)=>(Math.round(x*100)/100);
+ const DROP=r=>`<path d="M0,${-r*1.4} C${R(r*.7)},${R(-r*.5)} ${r},${R(r*.1)} ${r},${R(r*.5)} A${r},${r} 0 0 1 ${-r},${R(r*.5)} C${-r},${R(r*.1)} ${R(-r*.7)},${R(-r*.5)} 0,${-r*1.4}Z"/>`;
+ // particles along a path: c colour, n count, dur seconds (at 1×), r radius, o.ring (light dot with coloured rim), o.drop, o.lbl, o.rect (w,h)
+ const P=(d,c,n,dur,r=3.6,o={})=>{let s='';for(let i=0;i<n;i++){const b='-'+(dur*i/n/SPD).toFixed(2)+'s';
+   const shape=o.drop?`<g fill="${c}">${DROP(r)}</g>`:o.rect?`<rect x="${-o.rect[0]/2}" y="${-o.rect[1]/2}" width="${o.rect[0]}" height="${o.rect[1]}" rx="${Math.min(o.rect[0],o.rect[1])/2}" fill="${c}"/>`:o.ring?`<circle r="${r}" fill="#fff" stroke="${c}" stroke-width="2"/>`:`<circle r="${r}" fill="${c}"/>`;
+   s+=`<g class="vp-mvp">${shape}${o.lbl?`<text y="${R(r*.38)}" text-anchor="middle" font-size="${R(r*1.05)}" fill="#fff" font-weight="800">${o.lbl}</text>`:''}<animateMotion dur="${D(dur)}" begin="${b}" repeatCount="indefinite" path="${d}"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="${D(dur)}" begin="${b}" repeatCount="indefinite"/></g>`;}return s;};
+ const PR=(x,y,r,c,dur=2,kt)=>`<circle cx="${x}" cy="${y}" r="2" fill="none" stroke="${c}" stroke-width="2.5" class="vp-mvr"><animate attributeName="r" values="2;${r}" dur="${D(dur)}" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="${D(dur)}" repeatCount="indefinite"/></circle>`;
+ // irregular beat (arrhythmia): ring at uneven times
+ const BEAT=(x,y,r,c,irregular)=>irregular?`<circle cx="${x}" cy="${y}" r="2" fill="none" stroke="${c}" stroke-width="2.5"><animate attributeName="r" values="2;${r};2;2;${r};2;${r};2" keyTimes="0;.1;.11;.38;.48;.49;.62;1" dur="${D(3.4)}" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0;0;.9;0;.9;0;0" keyTimes="0;.1;.11;.38;.48;.49;.62;1" dur="${D(3.4)}" repeatCount="indefinite"/></circle>`:PR(x,y,r,c,1);
+ const WAVE=(x,y,w,h,c,dur)=>{const bw=Math.max(26,w*.12);return `<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="4" fill="${c}"><animate attributeName="x" values="${x-bw};${x+w}" dur="${D(dur)}" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.5;.5;0" keyTimes="0;.12;.88;1" dur="${D(dur)}" repeatCount="indefinite"/></rect>`;};
+ const BOB=(x,y,inner,dy,dur)=>`<g>${inner}<animateTransform attributeName="transform" type="translate" values="0 0;0 ${dy};0 0" dur="${D(dur)}" repeatCount="indefinite"/></g>`;
+ const L=s=>s?`<g class="vp-mv" aria-hidden="true">${s}</g>`:'';
+ const WATER='#2f7de1',ACIDC='#d1192b';
+ return {
+ bowel(s){let o='';
+  if(s.water){[[150,70,150,36],[300,70,300,36],[450,70,450,36],[520,150,556,150],[110,200,70,200]].forEach(a=>{o+=P(`M${a[0]},${a[1]} L${a[2]},${a[3]}`,WATER,2,2,3.4,{drop:1});});
+   o+=P(COL,'#8a5a2b',3,14,6.5);}
+  return L(o);},
+ circ(s){let o='';
+  o+=BEAT(300,118,34,'#d43c3c',!!s.rfx);
+  o+=P('M300,154 L300,378','#d43c3c',4,s.under?4.6:3,3.6,{ring:1});
+  const pa=s.poph?[1,3.6]:[2,1.8];
+  o+=P('M300,96 C270,80 240,84 214,100',  '#3b6fd8',pa[0],pa[1],3.4,{ring:1})+P('M300,96 C330,80 360,84 386,100','#3b6fd8',pa[0],pa[1],3.4,{ring:1});
+  // through the lung: oxygenated (red) normally; with HPS blood rushes through dilated vessels and stays blue
+  const lung=s.hps?['#3b6fd8',3,1.1]:['#d43c3c',2,2.2];
+  o+=P('M214,100 C190,110 176,134 168,160',lung[0],lung[1],lung[2],3.2)+P('M386,100 C410,110 424,134 432,160',lung[0],lung[1],lung[2],3.2);
+  o+=P('M300,284 L444,290','#d43c3c',s.renvc?1:3,s.renvc?3.8:1.8,3.4,{ring:1});
+  const sp=s.vd?[4,1.4]:[2,2.4];
+  o+=P('M300,250 L200,276','#d43c3c',sp[0],sp[1],3.2,{ring:1})+P('M300,290 L220,320','#d43c3c',sp[0],sp[1],3.2,{ring:1});
+  if(s.vd)o+=PR(210,310,40,'#d1192b',2.2);
+  if(s.neuro)o+=P('M420,338 L456,318',PUR,2,1.4,3.2);
+  if(s.asc)o+=P('M200,334 L200,384',WATER,3,2.4,3.4,{drop:1})+P('M160,338 L150,382',WATER,2,2.8,3.4,{drop:1});
+  if(s.refeed)o+=P('M300,154 L300,378','#e8b923',+s.refeed>1?4:2,3,3,{});
+  if(s.rfx)o+=PR(468,290,30,ORG,1.6);
+  return L(o);},
+ wall(s){const colon=s.seg==='colon';const vh=s.vil==='flat'?6:s.vil==='blunt'?34:76,cd=s.crypt==='hyper'?62:34,base=colon?150:180,mm=colon?226:base+cd+12;let o='';
+  o+=WAVE(20,mm+40,452,22,'var(--vp-musc)',s.fast?2:4.5);
+  if(s.gluten)[60,140,220,300,380,450].forEach((x,i)=>{o+=P(`M${x},40 L${x+6},${base-vh-6}`,'#d4a017',1,2.6+i%3*.4,3,{rect:[14,5]});});
+  if(s.iel)[[108,base-Math.max(vh*.5,4)],[270,base-Math.max(vh*.5,4)],[432,base-Math.max(vh*.5,4)]].forEach(p=>{o+=PR(p[0],p[1],14,PUR,1.8);});
+  const top=base-vh-4;
+  if(s.osm)[90,250,400].forEach(x=>{o+=P(`M${x},${top} L${x},40`,WATER,2,2,3.4,{drop:1});});
+  if(s.sec)[81,189,297,405].forEach(x=>{o+=P(`M${x},${base+14} L${x},40`,WATER,2,2.2,3.4,{drop:1})+P(`M${x+8},${base+14} L${x+8},50`,GRN,1,2.2,5.5,{lbl:'Cl'});});
+  if(s.inv)[180,230].forEach(x=>{o+=P(`M${x},${mm+18} L${x+10},${Math.max(40,top-30)}`,PUR,2,3,3.6,{ring:1});});
+  if(s.micro){const lo=s.micro==='low';o+=P('M20,74 C120,64 220,86 320,72 C400,62 440,80 472,74',['#4caf7a','#5b8bd6','#d6a24a','#a873c7'][0],lo?1:3,10,3,{rect:[10,5]})+P('M20,104 C120,96 220,112 320,100 C400,92 440,108 472,100','#5b8bd6',lo?1:3,12,3,{rect:[10,5]});}
+  if(s.spore)[[100,73],[160,99],[250,75],[340,103],[410,77]].forEach(p=>{o+=PR(p[0],p[1],14,'#5a3d7a',2.4);});
+  if(s.tox)[80,200,320,430].forEach((x,i)=>{o+=P(`M${x},56 L${x+4},${base-12}`,ORG,2,2.2+i%2*.3,3.2);});
+  if(s.nphil)[120,240,360].forEach(x=>{o+=P(`M${x},${mm+18} L${x+6},${base+18}`,PUR,2,2.6,3.4,{ring:1});});
+  if(s.pm)[90,220,350].forEach(x=>{o+=PR(x,base-12,26,'#c9b24b',2);});
+  if(s.coll)o+=P('M20,96 L470,96',WATER,6,3,3.4,{drop:1})+P('M20,120 L470,120',WATER,4,2.6,3,{drop:1});
+  return L(o);},
+ eso(s){let o='';const typ=s.eso||'normal';const lesY=typ==='hh'?262:296;
+  if(s.ues==='open'&&s.bolus==='phar')o+=P('M212,96 C222,110 228,120 230,140','#b07a3c',1,1.2,7);
+  if(s.bolus==='oral')o+=P('M112,66 C150,58 196,70 212,96','#b07a3c',1,2.4,7);
+  if(s.reflux){const hi=s.reflux==='high';o+=P(`M240,352 L232,${lesY+20} L230,${hi?180:240}`,ACIDC,hi?5:3,hi?2:2.8,3.4);}
+  if(s.tlesr)o+=PR(230,lesY+14,24,ACIDC,2.4);
+  if(s.bolus==='stasis')o+=P('M230,284 L230,352','#b07a3c',1,3.6,4.5);
+  if(s.pocket)o+=PR(230,276,24,ACIDC,2);
+  if(s.zk&&s.zkfood)o+=P(s.zk==='large'?'M228,112 C250,120 262,150 264,176':'M228,112 C240,118 252,126 258,138','#8a5a2b',2,2.4,3.4);
+  if(s.asp)o+=P('M252,190 C230,200 190,190 172,176','#8a5a2b',2,2.4,3.2);
+  if(s.retch)o+=PR(300,370,44,'var(--vp-obs)',1.2)+P(`M300,380 C270,360 240,340 232,${lesY+10}`,'#8a5a2b',3,1.6,3.4);
+  if(s.mw)o+=P('M224,318 L216,356','#d1192b',3,1.8,3,{drop:1});
+  if(s.boer)o+=P('M248,262 C270,252 286,246 300,240','#9aa3ab',3,1.6,3.6,{ring:1})+P('M248,272 C270,274 288,276 304,276','#9aa3ab',2,1.8,3.6,{ring:1});
+  if(s.eos)o+=PR(230,210,30,PUR,2.2);
+  if(s.impact)o+=PR(230,232,30,'var(--vp-obs)',1.6);
+  if(s.hh==='para'||s.hh==='mixed'||s.volv)o+=PR(270,250,34,'var(--vp-obs)',2.2);
+  return L(o);},
+ hpb(s){let o='';
+  if(s.tx==='ercp'&&s.stone==='cbd')o+=P('M320,258 C318,290 312,306 307,318 L292,338','var(--vp-stone)',1,3,6.5,{ring:0});
+  if(s.tx==='stent'||(s.tx==='ercp'&&s.stone==='duod'))o+=P('M250,112 L304,150 L318,205 C322,255 314,298 307,318 L296,330','#1d7a33',5,3.4,3.2,{ring:1});
+  if(s.tx==='eus')o+=PR(300,330,46,'#5b8bd6',1.8);
+  return L(o);},
+ pelvic(s){let o='';const mode=s.pf||'rest';const ANG=mode==='push'?132:mode==='dys'?78:mode==='squeeze'?72:94;
+  const J=mode==='dys'||mode==='squeeze'?[352,288]:mode==='push'?[372,306]:[362,296];const th=(-43+ANG)*Math.PI/180,E2=[J[0]+86*Math.cos(th),J[1]+86*Math.sin(th)];
+  const mid=[(J[0]+E2[0])/2,(J[1]+E2[1])/2];
+  // sensation: rectal stretch → S2–S4 (sensory) ; weaker / slower when neuropathic
+  if(s.sense==='normal'||s.neuro)o+=P(`M${R(E2[0]+12)},${R(E2[1]-14)} C420,360 470,320 486,250`,'var(--vp-nerve)',s.neuro?1:3,s.neuro?3.4:1.6,3.2);
+  if(mode==='squeeze')o+=PR(mid[0],mid[1],30,'var(--vp-musc)',1.2);
+  if(mode==='dys')o+=PR(J[0]-10,J[1]+20,32,'var(--vp-obs)',1.4);
+  if(s.push)o+=P('M300,20 L380,170','#9aa3ab',3,1.6,3.4,{ring:1})+P('M360,20 L420,170','#9aa3ab',2,1.6,3.4,{ring:1});
+  if(s.stool==='liquid'&&(s.eas==='defect'||s.neuro))o+=P(`M${J[0]},${J[1]} L${R(E2[0]+20*(E2[0]-J[0])/86)},${R(E2[1]+20*(E2[1]-J[1])/86)}`,'#c9a45c',3,2.2,3.4,{drop:1});
+  return L(o);}
+ };
+})();
+Object.keys(MOV).forEach(k=>{const base=SCX[k]||({pelvic})[k];if(!base)return;const f=s=>base(s)+MOV[k](s);f.anch=base.anch;SCX[k]=f;});
+
 /* ---------- imaging / lab schematics for the expansion ---------- */
 const hist=(inner)=>`<rect x="0" y="24" width="320" height="180" fill="#f6dbe6"/>${inner}`;
 const colo=(inner,base='#d9806c')=>`<circle cx="160" cy="118" r="94" fill="${base}"/><circle cx="160" cy="118" r="94" fill="url(#IMGRAD)"/><circle cx="160" cy="118" r="30" fill="#5a1d14" opacity=".8"/>${inner}`;
@@ -3203,5 +3291,6 @@ navLinks.forEach(a=>{const el=document.getElementById(a.getAttribute('href').sli
 // PHYS JS END
 
 </script>
+<script src="assets/js/anim-toggle.js"></script>
 <script src="assets/js/fs-text.js"></script>
 </body></html>

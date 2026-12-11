@@ -453,4 +453,6 @@ html.pa-fs-lock,html.pa-fs-lock body{overflow:hidden!important}
 .pa-block circle{fill:var(--paper);stroke:#d32f2f;stroke-width:2.2}
 .pa-block path{stroke:#d32f2f;stroke-width:2.6;stroke-linecap:round;fill:none}
 .pa-anote{font-size:12px;font-weight:700;fill:var(--c-med);paint-order:stroke;stroke:var(--paper);stroke-width:3px}
+.pa-pt.k-bile circle{fill:var(--c-gb)}.pa-pt.k-bact rect{fill:#6d8f3a}.pa-pt.k-lymph circle{fill:var(--c-imm);stroke:#fff;stroke-width:1.5}.pa-pt.k-cyto circle{fill:#e65100}.pa-pt.k-food circle{fill:#b07a3c}
+.pa-trail.k-bile,.pa-trail.k-bact,.pa-trail.k-lymph,.pa-trail.k-cyto,.pa-trail.k-food{stroke:none}
 /* ANIM CSS END */

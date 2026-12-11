@@ -31,7 +31,9 @@
     vblood: { name: 'Portal blood', r: 4 }, chyme: { name: 'Chyme', r: 5.5 }, fat: { name: 'Undigested fat', r: 4.5 },
     enz: { name: 'Enzymes', r: 3.4 }, ach: { name: 'Acetylcholine', r: 3.2 }, ht: { name: 'Serotonin', r: 3.6 },
     da: { name: 'Dopamine', r: 3.6 }, hist: { name: 'Histamine', r: 3.6 }, hormone: { name: 'Hormone', r: 3.6 },
-    caps: { name: 'Enzyme capsule', shape: 'caps' }, ffa: { name: 'Fatty acids', r: 3.4 }
+    caps: { name: 'Enzyme capsule', shape: 'caps' }, ffa: { name: 'Fatty acids', r: 3.4 },
+    bile: { name: 'Bile', r: 3.6 }, bact: { name: 'Bacteria / antigen', shape: 'bact' }, lymph: { name: 'T cells', r: 6 },
+    cyto: { name: 'Cytokines (IL-12, IL-23, TNF)', r: 3.4 }, food: { name: 'Food / chyme', r: 5 }
   };
 
   /* ------------------------------------------------------------------ specs per class, per scene */
@@ -178,6 +180,14 @@
         { f: 'M770,170 L770,380', k: 'water', n: 4, dur: 2.4, nOn: 1 },
         { f: 'M470,100 C560,90 660,110 780,100', k: 'water', n: 2, dur: 4, nOn: 5, only: 'on' }],
         off: 'NHE3 absorbs Na⁺ from the lumen and water follows it out.', on: 'Tenapanor blocks NHE3: Na⁺ stays in the lumen and so does water. (It also tightens junctions to reduce pain signaling.)' } },
+    bismuth: { wall: { items: [
+        { f: 'M30,58 L400,58', k: 'bact', n: 4, dur: 7 },
+        { f: 'M310,160 L310,100', k: 'cl', n: 3, dur: 2.2, nOn: 1 },
+        { f: 'M330,230 L330,86', k: 'water', n: 3, dur: 2.4, nOn: 1 },
+        { f: 'M30,70 L400,70', k: 'drug', n: 4, dur: 6, only: 'on' },
+        { pulse: [200, 60, 22], only: 'on', dur: 1.8 }, { pulse: [330, 60, 22], only: 'on', dur: 1.8 }],
+        off: 'Bacterial enterotoxins and prostaglandins drive chloride, and water with it, into the lumen.',
+        on: 'Salicylate damps prostaglandin-driven secretion, and bismuth binds toxins and bacteria in the lumen, so far less fluid is lost.' } },
     opioidad: { wall: { items: [
         { f: 'M380,290 L246,302', k: 'drug', n: 2, dur: 1.6, only: 'on' },
         { f: 'M60,318 L150,318 L240,318 L340,318 L410,318', k: 'signal', n: 5, dur: 1.4, nOn: 3, cut: .48 },
@@ -272,6 +282,10 @@
   var reduce = false;
   try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
   state.paused = reduce;
+  /* the site-wide Motion switch (anim-toggle.js) decides the starting state and can pause or resume */
+  function globalOn() { return window.GIAnim ? window.GIAnim.on() : !reduce; }
+  var started = false;
+  document.addEventListener('gi-anim', function (e) { state.paused = !e.detail.on; draw(); bar(); });
 
   function el(tag, attrs, parent) {
     var e = document.createElementNS(NS, tag);
@@ -284,6 +298,7 @@
     if (K.shape === 'drop') el('path', { d: 'M0,-6 C3,-2 4.6,0.6 4.6,2.4 A4.6,4.6 0 0 1 -4.6,2.4 C-4.6,0.6 -3,-2 0,-6 Z' }, g);
     else if (K.shape === 'sq') el('rect', { x: -4, y: -4, width: 8, height: 8, rx: 2, transform: 'rotate(45)' }, g);
     else if (K.shape === 'caps') el('ellipse', { rx: 11, ry: 6 }, g);
+    else if (K.shape === 'bact') el('rect', { x: -9, y: -4, width: 18, height: 8, rx: 4 }, g);
     else if (K.label) { el('circle', { r: 8.5 }, g); var t = el('text', { y: 3, 'text-anchor': 'middle' }, g); t.textContent = K.label; }
     else el('circle', { r: K.r || 4 }, g);
   }
@@ -294,13 +309,19 @@
     if (!svg) return;
     var old = svg.querySelector('.pa-anim'); if (old) old.parentNode.removeChild(old);
     if (!spec) return;
-    var on = state.mode === 'on';
+    render(svg, spec, state.mode);
+    /* data-anim-local="play": the learner pressed Play here, so the site-wide switch leaves this diagram running */
+    if (state.paused) svg.removeAttribute('data-anim-local'); else svg.setAttribute('data-anim-local', 'play');
+    try { if (state.paused) { svg.pauseAnimations(); } else svg.unpauseAnimations(); } catch (e) {}
+  }
+  function render(svg, spec, mode) {
+    var on = mode === 'on';
     var layer = el('g', { 'class': 'pa-anim', 'aria-hidden': 'true' });
     var badges = svg.querySelector('.pa-badges');
     svg.insertBefore(layer, badges);
     var marks = [];
     spec.items.forEach(function (it) {
-      if (it.only && it.only !== state.mode) return;
+      if (it.only && it.only !== mode) return;
       if (it.wave) {
         var w = it.wave, dur = on && it.durOn ? it.durOn : it.dur, op = on && it.opOn != null ? it.opOn : it.op;
         var cp = 'pa-wclip' + Math.random().toString(36).slice(2, 8);
@@ -347,13 +368,13 @@
       el('circle', { r: 10 }, x);
       el('path', { d: 'M-5,-5 L5,5 M5,-5 L-5,5' }, x);
     });
-    try { if (state.paused) { svg.pauseAnimations(); } else svg.unpauseAnimations(); } catch (e) {}
   }
 
-  function legend() {
+  function legend() { return legendFor(state.spec, state.mode); }
+  function legendFor(spec, mode) {
     var seen = {}, out = [];
-    state.spec.items.forEach(function (it) { if (it.k && !seen[it.k] && (!it.only || it.only === state.mode)) { seen[it.k] = 1; out.push(it.k); } });
-    var blocked = state.spec.items.some(function (it) { return it.f && (state.mode === 'on' ? it.cut != null : (it.cutOff != null && it.cutOff < 1)) && (!it.only || it.only === state.mode); });
+    spec.items.forEach(function (it) { if (it.k && !seen[it.k] && (!it.only || it.only === mode)) { seen[it.k] = 1; out.push(it.k); } });
+    var blocked = spec.items.some(function (it) { return it.f && (mode === 'on' ? it.cut != null : (it.cutOff != null && it.cutOff < 1)) && (!it.only || it.only === mode); });
     var h = out.map(function (k) {
       var K = KIND[k] || { name: k };
       return '<span class="pa-akey"><svg viewBox="-10 -10 20 20" aria-hidden="true"><g class="pa-pt k-' + k + '">' + keyGlyph(k) + '</g></svg>' + K.name + '</span>';
@@ -366,6 +387,7 @@
     if (K.shape === 'drop') return '<path d="M0,-6 C3,-2 4.6,0.6 4.6,2.4 A4.6,4.6 0 0 1 -4.6,2.4 C-4.6,0.6 -3,-2 0,-6 Z"/>';
     if (K.shape === 'sq') return '<rect x="-4" y="-4" width="8" height="8" rx="2" transform="rotate(45)"/>';
     if (K.shape === 'caps') return '<ellipse rx="8" ry="4.5"/>';
+    if (K.shape === 'bact') return '<rect x="-8" y="-3.5" width="16" height="7" rx="3.5"/>';
     if (K.label) return '<circle r="8.5"/><text y="3" text-anchor="middle">' + K.label + '</text>';
     return '<circle r="' + Math.max(3.4, (K.r || 4)) + '"/>';
   }
@@ -387,9 +409,84 @@
   function apply(svg, cid, barEl) {
     var scene = svg && svg.getAttribute('data-scene');
     var byScene = A[cid] || null, spec = byScene && scene ? byScene[scene] : null;
+    if (!started) { started = true; state.paused = !globalOn(); }
     if (cid !== state.cid) state.mode = 'on';
     state.svg = svg; state.cid = cid; state.spec = spec || null; state.bar = barEl || state.bar;
     draw(); bar();
   }
-  window.PharmAnim = { apply: apply, specs: A, has: function (cid, scene) { return !!(A[cid] && A[cid][scene]); } };
+  /* ------------------------------------------------------------------ explorer / IBD map: normal physiology in motion */
+  var TRUNK = {
+    items: [
+      { f: 'M300,22 C302,90 306,160 316,222', k: 'food', n: 2, dur: 3.2 },
+      { f: 'M298,374 C282,372 266,372 256,380 C246,392 246,430 248,452 C252,474 280,480 312,478 C334,476 346,466 352,446 C390,452 446,466 440,490 C434,514 320,494 298,514 C276,536 450,528 450,556 C450,584 330,566 320,590 C312,616 430,612 420,636 C410,660 290,646 262,630 C240,618 220,636 204,646', k: 'food', n: 6, dur: 16 },
+      { f: 'M184,640 C176,560 168,460 164,370 C163,352 170,344 180,344 C230,400 300,430 340,428 C400,426 450,400 482,340 C496,336 504,346 504,362 C504,450 500,540 496,600 C494,650 450,676 410,664 C380,656 360,668 356,690 C354,712 354,730 356,748', k: 'chyme', n: 5, dur: 22 },
+      { f: 'M310,520 C306,480 302,450 300,420 C288,380 270,330 250,290 C246,282 240,276 232,272', k: 'vblood', n: 4, dur: 4.2 },
+      { f: 'M452,396 C400,410 340,416 300,420 C288,380 270,330 250,290 C246,282 240,276 232,272', k: 'vblood', n: 4, dur: 4.6 },
+      { f: 'M338,392 C320,360 300,330 286,300 C276,280 262,272 252,268', k: 'blood', n: 3, dur: 2.2 },
+      { f: 'M218,286 C226,300 234,320 238,350 L242,384 C246,400 250,412 256,424', k: 'bile', n: 3, dur: 3 },
+      { f: 'M458,390 C420,402 370,412 330,422 C300,430 278,428 258,428', k: 'enz', n: 4, dur: 4 }],
+    off: 'Food moves from the esophagus through the stomach and small bowel into the colon. Portal blood carries absorbed nutrients to the liver, the hepatic artery brings oxygen, and bile and pancreatic juice drain into the duodenum.' };
+  var IBDMAP = {
+    items: [
+      { f: 'M10,60 L1190,60', k: 'bact', n: 7, dur: 18 },
+      { f: 'M460,160 C420,190 380,210 350,236', k: 'bact', n: 2, dur: 2.6 },
+      { f: 'M412,258 C520,220 600,220 660,226', k: 'cyto', n: 3, dur: 2.4 },
+      { f: 'M412,352 C520,380 600,380 660,372', k: 'cyto', n: 3, dur: 2.4 },
+      { f: 'M690,212 C680,180 640,160 560,140', k: 'cyto', n: 3, dur: 2.2 },
+      { f: 'M924,140 L924,262 C860,300 820,310 780,320', k: 'lymph', n: 3, dur: 5 },
+      { f: 'M1075,238 C1080,300 1040,360 1020,420 C1004,470 990,500 980,530', k: 'lymph', n: 2, dur: 5 },
+      { pulse: [220, 248, 30], dur: 2 }],
+    off: 'Bacteria and food antigens cross a damaged barrier; dendritic cells release IL-12 and IL-23 that drive Th1 and Th17 cells, macrophages release TNF, and α4β7 T cells home from the venule into the gut wall.' };
+  var AMBCAP = {
+    gland: 'Acid secretion at rest: histamine, gastrin and acetylcholine drive the proton pump, H⁺ leaves the parietal cell and acid fills the lumen.',
+    wall: 'Normal gut-wall activity: chyme moves along the lumen, myenteric nerves fire and contraction waves sweep the muscle, while water and ions cross the epithelium.',
+    emesis: 'The vomiting reflex: gut 5-HT and vagal afferents, the chemoreceptor trigger zone, the vestibular system and higher centres all signal the vomiting centre.'
+  };
+  function ambientSpec(scene) {
+    if (scene === 'trunk') return TRUNK;
+    if (scene === 'ibd') return IBDMAP;
+    var items = [], seen = {};
+    Object.keys(A).forEach(function (cid) {
+      var sp = A[cid][scene]; if (!sp || !sp.items) return;
+      sp.items.forEach(function (it) {
+        if (it.only === 'on') return;
+        var key = it.f ? it.f + '|' + it.k : it.wave ? 'w' + it.wave.join(',') : it.pulse ? 'p' + it.pulse.join(',') : null;
+        if (!key || seen[key] || it.note) return; seen[key] = 1;
+        var c = {}; for (var k in it) c[k] = it[k];
+        if (c.f) { delete c.cut; if (c.cutOff != null && c.cutOff >= 1) delete c.cutOff; }
+        items.push(c);
+      });
+    });
+    return items.length ? { items: items, off: AMBCAP[scene] || 'Normal physiology in motion.' } : null;
+  }
+  /* one ambient layer per bar element (the explorer and the IBD map can both run) */
+  function ambient(svg, scene, barEl) {
+    if (!svg) return;
+    var spec = ambientSpec(scene), inst = barEl ? (barEl.__amb = barEl.__amb || { paused: !globalOn() }) : { paused: !globalOn() };
+    inst.svg = svg; inst.spec = spec; inst.bar = barEl;
+    ambDraw(inst); ambBar(inst);
+    if (barEl && !barEl.__ambWired) {
+      barEl.__ambWired = 1;
+      document.addEventListener('gi-anim', function (e) { inst.paused = !e.detail.on; ambDraw(inst); ambBar(inst); });
+    }
+  }
+  function ambDraw(inst) {
+    var svg = inst.svg; if (!svg) return;
+    var old = svg.querySelector('.pa-anim'); if (old) old.parentNode.removeChild(old);
+    if (!inst.spec) return;
+    render(svg, inst.spec, 'off');
+    if (inst.paused) svg.removeAttribute('data-anim-local'); else svg.setAttribute('data-anim-local', 'play');
+    try { if (inst.paused) svg.pauseAnimations(); else svg.unpauseAnimations(); } catch (e) {}
+  }
+  function ambBar(inst) {
+    var b = inst.bar; if (!b) return;
+    if (!inst.spec) { b.hidden = true; b.innerHTML = ''; return; }
+    b.hidden = false;
+    b.innerHTML = '<div class="pa-anim-top"><b class="pa-anim-h">Physiology in motion</b>' +
+      '<button type="button" class="pa-btn pa-anim-play" aria-pressed="' + (!inst.paused) + '">' + (inst.paused ? '▶ Play' : '❚❚ Pause') + '</button></div>' +
+      '<p class="pa-anim-cap">' + inst.spec.off + '</p><div class="pa-anim-key">' + legendFor(inst.spec, 'off') + '</div>';
+    b.querySelector('.pa-anim-play').addEventListener('click', function () { inst.paused = !inst.paused; ambDraw(inst); ambBar(inst); });
+  }
+
+  window.PharmAnim = { ambient: ambient, apply: apply, specs: A, has: function (cid, scene) { return !!(A[cid] && A[cid][scene]); } };
 })();

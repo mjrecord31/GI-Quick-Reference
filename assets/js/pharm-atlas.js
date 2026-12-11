@@ -119,7 +119,7 @@
   function explorerInit() {
     var root = $('#pa-explorer-app'); if (!root) return;
     root.innerHTML = '<div class="pa-tabs" role="tablist" aria-label="Explorer views">' + EXV.map(function (v) { return '<button type="button" class="pa-tab" role="tab" data-v="' + v.id + '">' + v.name + '</button>'; }).join('') + '</div>' +
-      '<div class="pa-stage"><div class="pa-figure pa-explore"><div class="pa-figcap"><span>Hover, tap or Tab to a structure, then Enter.</span><b id="pa-ex-name"></b></div><div id="pa-ex-fig"></div></div>' +
+      '<div class="pa-stage"><div class="pa-figure pa-explore"><div class="pa-figcap"><span>Hover, tap or Tab to a structure, then Enter.</span><b id="pa-ex-name"></b></div><div id="pa-ex-fig"></div><div id="pa-ex-anim" class="pa-anim-bar" hidden></div></div>' +
       '<div role="region" aria-label="Structure details" class="pa-panel-html" id="pa-ex-panel" aria-live="polite"></div></div>';
     $$('.pa-tab', root).forEach(function (b) { b.addEventListener('click', function () { explorerView(b.getAttribute('data-v')); }); });
     zoomable(root);
@@ -141,6 +141,7 @@
       g.addEventListener('mouseleave', function () { $('#pa-ex-name').textContent = ex.sel ? S[ex.sel].name : ''; });
     });
     markSel();
+    if (window.PharmAnim && window.PharmAnim.ambient) window.PharmAnim.ambient(svg, v, $('#pa-ex-anim'));
   }
   function markSel() { $$('#pa-ex-fig .pa-s').forEach(function (g) { g.classList.toggle('sel', g.getAttribute('data-s') === ex.sel); }); }
   function explorerSelect(id, quiet) {
@@ -218,7 +219,7 @@
       ['all', 'biologic', 'small', 'conventional'].map(function (f) { return '<button type="button" data-f="' + f + '">' + (f === 'all' ? 'All therapies' : KIND[f] + 's') + '</button>'; }).join('') +
       '</div><div class="pa-seg" role="group" aria-label="Mucosa state"><button type="button" data-i="0">Healthy mucosa</button><button type="button" data-i="1">Inflamed mucosa</button></div></div>' +
       '<div id="pa-ibd-cls" class="pa-ibd-cls"></div><div id="pa-ibd-chain"></div>' +
-      '<div class="pa-stage wide"><div class="pa-figure"><div class="pa-figcap"><span id="pa-ibd-cap">Signature figure: every IBD therapy placed on the inflammatory cascade</span></div><div id="pa-ibd-fig"></div></div>' +
+      '<div class="pa-stage wide"><div class="pa-figure"><div class="pa-figcap"><span id="pa-ibd-cap">Signature figure: every IBD therapy placed on the inflammatory cascade</span></div><div id="pa-ibd-fig"></div><div id="pa-ibd-anim" class="pa-anim-bar" hidden></div></div>' +
       '<div role="region" aria-label="IBD therapy details" class="pa-panel-html" id="pa-ibd-panel" aria-live="polite"></div></div>';
     $$('#pa-ibd-app .pa-tab').forEach(function (b) { b.addEventListener('click', function () { ibdView(b.getAttribute('data-v')); }); });
     $$('#pa-ibd-app [data-f]').forEach(function (b) { b.addEventListener('click', function () { ib.filter = b.getAttribute('data-f'); ibdDraw(); }); });
@@ -240,6 +241,7 @@
     $$('#pa-ibd-app [data-i]').forEach(function (b) { b.setAttribute('aria-pressed', String((b.getAttribute('data-i') === '1') === ib.inflamed)); });
     var a = ART.ibd();
     ib.svg = renderScene($('#pa-ibd-fig'), 'ibd', { vb: a.views[ib.view], inflamed: ib.inflamed });
+    if (window.PharmAnim && window.PharmAnim.ambient) window.PharmAnim.ambient(ib.svg, 'ibd', $('#pa-ibd-anim'));
     var vis = ibdVisible();
     badges(ib.svg, vis, function (c) { ibdClass(c); });
     $('#pa-ibd-cls').innerHTML = vis.map(function (k) { return '<button type="button" class="pa-chip" data-c="' + k + '" aria-pressed="false"><span class="k">' + KIND[C[k].ibd] + '</span>' + esc(C[k].name) + '</button>'; }).join('');
