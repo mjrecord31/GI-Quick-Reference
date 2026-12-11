@@ -34,7 +34,7 @@
   function renderScene(host, scene, opts) {
     opts = opts || {};
     var a = ART[scene]();
-    host.innerHTML = '<svg class="pa-svg' + (opts.inflamed ? ' inflamed' : '') + '" viewBox="' + (opts.vb || a.vb) + '" role="group" aria-label="' + esc(a.title) + '">' +
+    host.innerHTML = '<svg class="pa-svg' + (opts.inflamed ? ' inflamed' : '') + '" data-scene="' + scene + '" viewBox="' + (opts.vb || a.vb) + '" role="group" aria-label="' + esc(a.title) + '">' +
       '<title>' + esc(a.title) + '</title>' + a.svg + '<g class="pa-badges"></g></svg>';
     var svg = host.firstChild;
     svg.__art = a;
@@ -171,7 +171,7 @@
     var root = $('#pa-atlas-app'); if (!root) return;
     root.innerHTML = '<div class="pa-tabs" role="tablist" aria-label="Physiologic systems">' + D.modules.map(function (m) {
       return '<button type="button" class="pa-tab" role="tab" id="pa-mod-' + m.id + '" data-m="' + m.id + '"><span class="dot" style="background:' + SYS[m.id] + '"></span>' + esc(m.title) + '</button>';
-    }).join('') + '</div><p id="pa-at-intro" class="pa-intro"></p><div id="pa-at-cls" class="pa-chips" style="margin-bottom:6px"></div><div id="pa-at-chain"></div>' +
+    }).join('') + '</div><p id="pa-at-intro" class="pa-intro"></p><div id="pa-at-cls" class="pa-chips" style="margin-bottom:6px"></div><div id="pa-at-chain"></div><div id="pa-at-anim" class="pa-anim-bar" hidden></div>' +
       '<div class="pa-stage"><div class="pa-figure"><div class="pa-figcap"><span id="pa-at-kicker"></span><span>Click a <b style="color:var(--c-med)">blue drug badge</b> to light up its target</span></div><div id="pa-at-fig"></div></div>' +
       '<div role="region" aria-label="Drug class details" class="pa-panel-html" id="pa-at-panel" aria-live="polite"></div></div>';
     $$('.pa-tab', root).forEach(function (b) { b.addEventListener('click', function () { atlasModule(b.getAttribute('data-m')); }); });
@@ -193,6 +193,7 @@
   function atlasClass(cid, drugId) {
     at.cls = cid; at.drug = drugId || null;
     highlight(at.svg, cid);
+    if (window.PharmAnim) window.PharmAnim.apply(at.svg, cid, $('#pa-at-anim'));
     $$('#pa-at-cls .pa-chip').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-c') === cid)); });
     var c = C[cid], ch = c.chain.slice(); if (drugId) ch[0] = G[drugId].name;
     $('#pa-at-chain').innerHTML = chainHTML({ chain: ch });

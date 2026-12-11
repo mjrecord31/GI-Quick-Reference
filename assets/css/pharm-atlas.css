@@ -421,3 +421,36 @@ html.pa-fs-lock,html.pa-fs-lock body{overflow:hidden!important}
 .pa-zbar .pa-fsbtn svg{width:14px!important;height:14px!important;flex:0 0 14px;display:block;fill:none;stroke:currentColor}
 .pa-zbar .pa-fsbtn svg path{fill:none!important;stroke:currentColor!important}
 @media (hover: none){.pa-app.pa-fs .pa-figure::after{content:"Pinch or double-tap to zoom · drag to pan"}}
+/* ANIM CSS START: mechanism animations (pharm-anim.js) */
+.pa-anim-bar{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 10px;background:color-mix(in srgb,var(--c-water) 6%,var(--paper))}
+.pa-anim-top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.pa-anim-h{font-size:14px;margin-right:auto}
+.pa-anim-cap{margin:8px 0 6px;font-size:14px;line-height:1.45}
+.pa-anim-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted)}
+.pa-akey{display:inline-flex;align-items:center;gap:5px}
+.pa-akey svg{width:18px;height:18px;overflow:visible}
+.pa-anim{pointer-events:none}
+.pa-trail{fill:none;stroke-width:9;stroke-linecap:round;opacity:.13;stroke:var(--muted)}
+.pa-trail.k-water{stroke:var(--c-water);opacity:.1}
+.pa-trail.k-signal{stroke:var(--c-ner)}
+.pa-trail.k-blood{stroke:var(--c-art)}
+.pa-trail.k-vblood{stroke:var(--c-vein)}
+.pa-pt circle,.pa-pt path,.pa-pt rect,.pa-pt ellipse{stroke:var(--paper);stroke-width:1.2}
+.pa-pt.k-water path{fill:var(--c-water)}
+.pa-pt.k-na circle{fill:#d9a441}.pa-pt.k-cl circle{fill:#2e9d6b}.pa-pt.k-h circle{fill:var(--c-acid)}.pa-pt.k-k circle{fill:#7e57c2}
+.pa-pt.k-nh3 circle{fill:#c0392b}.pa-pt.k-nh4 circle{fill:var(--c-med)}.pa-pt.k-chol circle{fill:#c9a640}.pa-pt.k-ba circle{fill:var(--c-gb)}
+.pa-pt text{font-size:7.4px;font-weight:800;fill:#fff;stroke:none;font-family:system-ui,sans-serif}
+.pa-pt.k-chol text{fill:#3a2d00}
+.pa-pt.k-drug rect{fill:var(--c-med)}
+.pa-pt.k-signal circle{fill:var(--c-ner);filter:drop-shadow(0 0 3px var(--c-ner))}
+.pa-pt.k-blood circle{fill:var(--c-art)}.pa-pt.k-vblood circle{fill:var(--c-vein)}
+.pa-pt.k-chyme circle{fill:var(--c-sto)}.pa-pt.k-fat circle{fill:var(--c-sb)}.pa-pt.k-ffa circle{fill:#c9a640}
+.pa-pt.k-enz circle{fill:var(--c-pan)}.pa-pt.k-ach circle{fill:var(--c-ner)}.pa-pt.k-ht circle{fill:#ec407a}
+.pa-pt.k-da circle{fill:#8d6e63}.pa-pt.k-hist circle{fill:#ef6c00}.pa-pt.k-hormone circle{fill:#ab47bc}
+.pa-pt.k-caps ellipse{fill:var(--c-pan)}
+.pa-wave{fill:var(--c-sto)}
+.pa-pulse{fill:none;stroke:var(--c-med);stroke-width:2.4}
+.pa-block circle{fill:var(--paper);stroke:#d32f2f;stroke-width:2.2}
+.pa-block path{stroke:#d32f2f;stroke-width:2.6;stroke-linecap:round;fill:none}
+.pa-anote{font-size:12px;font-weight:700;fill:var(--c-med);paint-order:stroke;stroke:var(--paper);stroke-width:3px}
+/* ANIM CSS END */
