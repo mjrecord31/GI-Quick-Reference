@@ -48,19 +48,39 @@
     '.vp-fs .vp-fspanel>.vp-road{order:4}.vp-fs .vp-fspanel>.vp-paths{order:5}.vp-fs .vp-fspanel>.vp-sliders{order:6}' +
     '.vp-fs .vp-fspanel>.vp-side{border-bottom:1px solid var(--line)}' +
     '.vp-fs .vp-fspanel>.vp-side>*{zoom:var(--fst-s,1)}.vp-fs .vp-fspanel .vp-now{font-size:16.5px}' +
+    /* drag handle between the diagram and the text panel */
+    '.fst-split{position:relative;flex:none;touch-action:none;user-select:none;-webkit-user-select:none;cursor:col-resize;min-width:14px;min-height:14px;background:transparent;outline:none;z-index:2}' +
+    '.fst-split::before{content:"";position:absolute;background:var(--line);top:0;bottom:0;left:50%;width:1px;transform:translateX(-50%)}' +
+    '.fst-split::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:44px;margin:-22px 0 0 -3px;border-radius:4px;background:var(--muted);opacity:.55;transition:opacity .15s,background .15s}' +
+    '.fst-split.fst-v{cursor:row-resize}' +
+    '.fst-split.fst-v::before{left:0;right:0;top:50%;bottom:auto;width:auto;height:1px;transform:translateY(-50%)}' +
+    '.fst-split.fst-v::after{width:44px;height:6px;margin:-3px 0 0 -22px}' +
+    '.fst-split:hover::after,.fst-split.fst-drag::after{opacity:1;background:var(--blue,#1565C0)}' +
+    '.fst-split:focus-visible::after{opacity:1;background:var(--blue,#1565C0);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue,#1565C0) 30%,transparent)}' +
+    'html.fst-dragging,html.fst-dragging *{cursor:inherit!important;user-select:none!important}' +
+    'html.fst-dragging.fst-dh{cursor:col-resize!important}html.fst-dragging.fst-dv{cursor:row-resize!important}' +
+    /* visual player */
+    '.vp-player.vp-fs.fst-split-on{grid-template-columns:minmax(0,1fr) 14px var(--fst-pw,clamp(290px,30vw,380px))}' +
+    '.vp-player.vp-fs.fst-split-on>.vp-fspanel{border-left:0}' +
+    '@media (max-width:700px),(max-aspect-ratio:4/5){.vp-player.vp-fs.fst-split-on{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 14px minmax(0,var(--fst-ph,48%))}.vp-player.vp-fs.fst-split-on>.vp-fspanel{border-top:0}}' +
+    /* pharmacology atlas */
+    '.pa-app.pa-fs.fst-split-on>.pa-stage{column-gap:0;row-gap:0;grid-template-columns:minmax(0,1fr) 14px var(--fst-pw,minmax(300px,380px))}' +
+    '@media (max-width:1000px){.pa-app.pa-fs.fst-split-on>.pa-stage{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 14px minmax(0,var(--fst-ph,40%))}}' +
     /* pharmacology atlas: the detail panel */
     '.pa-app.pa-fs .pa-panel-html>*{zoom:var(--fst-s,1)}' +
     '@media (min-width:900px){' +
-      '.vz-full.fst-capfig{display:grid!important;grid-template-columns:minmax(0,1fr) clamp(320px,31vw,480px);grid-template-rows:auto auto minmax(0,1fr);column-gap:16px}' +
+      '.vz-full.fst-capfig{display:grid!important;grid-template-columns:minmax(0,1fr) 14px var(--fst-pw,clamp(320px,31vw,480px));grid-template-rows:auto auto minmax(0,1fr);column-gap:0}' +
       '.vz-full.fst-capfig>*{grid-column:1/-1}' +
       '.vz-full.fst-capfig>.vz-t{grid-column:1;grid-row:3;min-height:0}' +
-      '.vz-full.fst-capfig>.fst-side{grid-column:2;grid-row:3;border-left:1px solid var(--line);padding-left:12px}' +
+      '.vz-full.fst-capfig>.fst-split{grid-column:2;grid-row:3}' +
+      '.vz-full.fst-capfig>.fst-side{grid-column:3;grid-row:3;padding-left:8px}' +
       '.vz-full.fst-capfig .vz-t:not(.vz-zoomed)>svg{max-height:100%}' +
     '}' +
     '@media (max-width:899.98px){' +
       '.vz-full.fst-capfig{overflow:hidden!important}' +
       '.vz-full.fst-capfig>.vz-t{flex:1 1 auto;min-height:28dvh}' +
-      '.vz-full.fst-capfig>.fst-side{flex:0 1 auto;max-height:52dvh;border-top:1px solid var(--line)}' +
+      '.vz-full.fst-capfig>.fst-side{flex:0 1 auto;max-height:52dvh}' +
+      '.vz-full.fst-capfig.fst-sized>.fst-side{flex:none;height:var(--fst-ph);max-height:none}' +
       '.vz-full.fst-capfig .vz-t:not(.vz-zoomed)>svg{max-height:100%}' +
     '}';
   document.head.appendChild(css);
@@ -197,6 +217,99 @@
     box.__fstOrig = null;
   }
 
+  /* ---------- resizable text panel ---------- */
+  var PKEY = 'gi-fs-pane', pane = {};
+  try { pane = JSON.parse(localStorage.getItem(PKEY) || '{}') || {}; } catch (e) { pane = {}; }
+  function savePane() { try { localStorage.setItem(PKEY, JSON.stringify(pane)); } catch (e) {} }
+  /* {host: grid/flex container, fig: diagram element, panel: text panel, cls: element that carries the size variables} */
+  function splitParts(box) {
+    var c = box.classList;
+    if (c.contains('fst-capfig')) return { host: box, fig: box.querySelector(':scope > .vz-t'), panel: box.querySelector(':scope > .fst-side'), cls: box };
+    if (c.contains('vp-player')) return { host: box, fig: box.querySelector(':scope > .vp-body'), panel: box.querySelector(':scope > .vp-fspanel'), cls: box };
+    if (c.contains('pa-app')) { var stg = box.querySelector(':scope > .pa-stage'); if (!stg) return null;
+      return { host: stg, fig: stg.querySelector(':scope > .pa-figure'), panel: stg.querySelector(':scope > .pa-panel-html'), cls: box }; }
+    return null;
+  }
+  function sideBySide(pp) { var f = pp.fig.getBoundingClientRect(), q = pp.panel.getBoundingClientRect(); return q.left >= f.right - 2; }
+  function applyPane(box) {
+    var pp = box.__fstSplit; if (!pp) return;
+    var st2 = pp.cls.style;
+    if (pane.w) st2.setProperty('--fst-pw', (pane.w * 100).toFixed(2) + '%'); else st2.removeProperty('--fst-pw');
+    if (pane.h) st2.setProperty('--fst-ph', (pane.h * 100).toFixed(2) + '%'); else st2.removeProperty('--fst-ph');
+    pp.cls.classList.toggle('fst-sized', !!pane.h);
+    orient(box);
+  }
+  function orient(box) {
+    var pp = box.__fstSplit; if (!pp || !pp.el.isConnected) return;
+    var h = sideBySide(pp);
+    pp.el.classList.toggle('fst-v', !h);
+    pp.el.setAttribute('aria-orientation', h ? 'vertical' : 'horizontal');
+    var hb = pp.host.getBoundingClientRect(), pb = pp.panel.getBoundingClientRect();
+    var frac = h ? pb.width / (hb.width || 1) : pb.height / (hb.height || 1);
+    pp.el.setAttribute('aria-valuenow', Math.round(frac * 100));
+  }
+  var rzPend = false;
+  function nudgeLayout() { if (rzPend) return; rzPend = true; requestAnimationFrame(function () { rzPend = false; window.dispatchEvent(new Event('resize')); }); }
+  function ensureSplit(box) {
+    var pp = splitParts(box); if (!pp || !pp.fig || !pp.panel) return;
+    var el = box.__fstSplit && box.__fstSplit.el;
+    if (!el) {
+      el = document.createElement('div'); el.className = 'fst-split'; el.tabIndex = 0;
+      el.setAttribute('role', 'separator'); el.setAttribute('aria-label', 'Resize the text panel (drag, or use the arrow keys; double-click to reset)');
+      el.setAttribute('aria-valuemin', '15'); el.setAttribute('aria-valuemax', '80');
+      wireSplit(box, el);
+    }
+    pp.el = el; box.__fstSplit = pp;
+    if (el.parentNode !== pp.host || el.nextElementSibling !== pp.panel) pp.host.insertBefore(el, pp.panel);
+    pp.cls.classList.add('fst-split-on');
+    applyPane(box);
+  }
+  function removeSplit(box) {
+    var pp = box.__fstSplit; if (!pp) return;
+    if (pp.el.parentNode) pp.el.parentNode.removeChild(pp.el);
+    pp.cls.classList.remove('fst-split-on', 'fst-sized');
+    pp.cls.style.removeProperty('--fst-pw'); pp.cls.style.removeProperty('--fst-ph');
+    box.__fstSplit = null;
+  }
+  function setFrac(box, horiz, f) {
+    if (horiz) pane.w = Math.max(0.15, Math.min(0.75, f)); else pane.h = Math.max(0.15, Math.min(0.8, f));
+    applyPane(box); nudgeLayout();
+  }
+  function wireSplit(box, el) {
+    var drag = null;
+    el.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return;
+      var pp = box.__fstSplit; if (!pp) return;
+      drag = { horiz: sideBySide(pp), id: e.pointerId };
+      try { el.setPointerCapture(e.pointerId); } catch (x) {}
+      el.classList.add('fst-drag');
+      document.documentElement.classList.add('fst-dragging', drag.horiz ? 'fst-dh' : 'fst-dv');
+      e.preventDefault();
+    });
+    el.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var r = box.__fstSplit.host.getBoundingClientRect();
+      setFrac(box, drag.horiz, drag.horiz ? (r.right - e.clientX) / r.width : (r.bottom - e.clientY) / r.height);
+    });
+    function end() {
+      if (!drag) return; drag = null; el.classList.remove('fst-drag');
+      document.documentElement.classList.remove('fst-dragging', 'fst-dh', 'fst-dv');
+      savePane(); nudgeLayout();
+    }
+    el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end); el.addEventListener('lostpointercapture', end);
+    el.addEventListener('dblclick', function () { var h = sideBySide(box.__fstSplit); if (h) delete pane.w; else delete pane.h; savePane(); applyPane(box); nudgeLayout(); });
+    el.addEventListener('keydown', function (e) {
+      var pp = box.__fstSplit; if (!pp) return;
+      var h = sideBySide(pp), hb = pp.host.getBoundingClientRect(), pb = pp.panel.getBoundingClientRect();
+      var cur = h ? pb.width / hb.width : pb.height / hb.height, d = e.shiftKey ? 0.1 : 0.04, k = e.key;
+      /* arrows toward the diagram make the text panel bigger */
+      var grow = h ? (k === 'ArrowLeft') : (k === 'ArrowUp'), shrink = h ? (k === 'ArrowRight') : (k === 'ArrowDown');
+      if (grow || shrink) { setFrac(box, h, cur + (grow ? d : -d)); savePane(); e.preventDefault(); }
+      else if (k === 'Home' || k === 'End') { setFrac(box, h, k === 'Home' ? 0.8 : 0.15); savePane(); e.preventDefault(); }
+    });
+  }
+  window.addEventListener('resize', function () { active.forEach(function (a) { orient(a.box); }); });
+
   /* ---------- tracking which containers are full screen ---------- */
   var active = [];   /* {box, mo} */
   function isFull(el) { var c = el.classList; return c.contains('vz-full') || (c.contains('pa-app') && c.contains('pa-fs')) || (c.contains('vp-player') && c.contains('vp-fs')); }
@@ -210,16 +323,18 @@
       /* ignore our own style/class writes on <text> */
       if (!list.some(function (m) { return m.type === 'childList'; })) return;
       a.pend = true;
-      requestAnimationFrame(function () { a.pend = false; if (active.indexOf(a) >= 0) { ensureGroup(box); applyTo(box); } });
+      requestAnimationFrame(function () { a.pend = false; if (active.indexOf(a) >= 0) { ensureGroup(box); ensureSplit(box); applyTo(box); } });
     });
     a.mo.observe(box, { childList: true, subtree: true });
     active.push(a);
     ensureGroup(box);
-    requestAnimationFrame(function () { applyTo(box); });
+    ensureSplit(box);
+    requestAnimationFrame(function () { applyTo(box); orient(box); });
   }
   function leave(box) {
     active = active.filter(function (a) { if (a.box !== box) return true; a.mo.disconnect(); return false; });
     restore(box);
+    removeSplit(box);
     capUnlayout(box);
     var sl = slotFor(box), g = sl && sl.parent.querySelector(':scope > .fst');
     if (g) g.hidden = true;
