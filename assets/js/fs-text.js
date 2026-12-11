@@ -4,7 +4,7 @@
   When any figure enters full screen (shell figures: .vz-full; pharmacology atlas apps: .pa-app.pa-fs;
   visual pathway players: .vp-player.vp-fs)
   a small "Text" group is added to that figure's toolbar:
-    A−  /  size %  /  A+    scales every SVG label in the figure (60%–250%)
+    A−  /  size %  /  A+    scales every SVG label in the figure (60%–250%) and the step description
     Contrast               bolder labels, a halo behind labels that sit on the page background,
                            and faint/grey labels darkened; dimmed parts of a diagram are made more visible
   Settings are remembered on this device (localStorage 'gi-fs-text') and re-applied when the figure redraws.
@@ -31,7 +31,38 @@
     '.fst-hc svg text.fst-dark{fill:var(--ink,#111)!important}' +
     '.fst-hc .pa-svg.pa-focus [data-p]:not(.on){opacity:.62!important}' +
     '.fst-hc svg [opacity="0.35"],.fst-hc svg [opacity=".35"]{opacity:.7}' +
-    '@media (max-width:600px){.fst .fst-l{display:none}.fst{margin-right:0}}';
+    '@media (max-width:600px){.fst .fst-l{display:none}.fst{margin-right:0}}' +
+    /* stepwise figures (physiology): description beside (wide) or right under (narrow) the diagram, large and scrollable */
+    '.vz-full{--c-dim:.5}.vz-full.fst-hc{--c-dim:.7}' +
+    '.vz-full.fst-capfig .fst-side{display:flex;flex-direction:column;min-height:0;overflow:auto;overscroll-behavior:contain;background:var(--paper)}' +
+    '.vz-full.fst-capfig .fst-side>*{flex:none}' +
+    '.vz-full.fst-capfig .fst-side .pcap{font-size:calc(16.5px * var(--fst-s,1));line-height:1.55;padding:14px 18px 16px;min-height:0;border:0;border-left:4px solid var(--h3,var(--accent,#2e6b4f));background:var(--wash);margin:6px 0}' +
+    '.vz-full.fst-capfig .fst-side .pcap b{font-size:1.08em}.vz-full.fst-capfig .fst-side .pcap p{margin:6px 0 0}' +
+    '.vz-full.fst-capfig .fst-side .pfig-ctrl{border-top:0}' +
+    /* anatomy: the structure description (figcaption) */
+    '.vz-full.fst-capfig .fst-side>figcaption{zoom:var(--fst-s,1);font-size:16px;line-height:1.55;padding:12px 14px;margin:0 0 8px;border-left:4px solid var(--h3,var(--accent,#2e6b4f));background:var(--wash,transparent)}' +
+    '.vz-full.fst-capfig .fst-side>figcaption:empty,.vz-full.fst-capfig .fst-side>figcaption:not(:has(*:not(:empty))){display:none}' +
+    '.vz-full.fst-capfig .fst-side>.anat-legend{margin:0}' +
+    /* visual pathway player: step buttons, then the description, then modes and paths */
+    '.vp-fs .vp-fspanel>.vp-ctrl{order:1}.vp-fs .vp-fspanel>.vp-side{order:2}.vp-fs .vp-fspanel>.vp-top{order:3;position:static}' +
+    '.vp-fs .vp-fspanel>.vp-road{order:4}.vp-fs .vp-fspanel>.vp-paths{order:5}.vp-fs .vp-fspanel>.vp-sliders{order:6}' +
+    '.vp-fs .vp-fspanel>.vp-side{border-bottom:1px solid var(--line)}' +
+    '.vp-fs .vp-fspanel>.vp-side>*{zoom:var(--fst-s,1)}.vp-fs .vp-fspanel .vp-now{font-size:16.5px}' +
+    /* pharmacology atlas: the detail panel */
+    '.pa-app.pa-fs .pa-panel-html>*{zoom:var(--fst-s,1)}' +
+    '@media (min-width:900px){' +
+      '.vz-full.fst-capfig{display:grid!important;grid-template-columns:minmax(0,1fr) clamp(320px,31vw,480px);grid-template-rows:auto auto minmax(0,1fr);column-gap:16px}' +
+      '.vz-full.fst-capfig>*{grid-column:1/-1}' +
+      '.vz-full.fst-capfig>.vz-t{grid-column:1;grid-row:3;min-height:0}' +
+      '.vz-full.fst-capfig>.fst-side{grid-column:2;grid-row:3;border-left:1px solid var(--line);padding-left:12px}' +
+      '.vz-full.fst-capfig .vz-t:not(.vz-zoomed)>svg{max-height:100%}' +
+    '}' +
+    '@media (max-width:899.98px){' +
+      '.vz-full.fst-capfig{overflow:hidden!important}' +
+      '.vz-full.fst-capfig>.vz-t{flex:1 1 auto;min-height:28dvh}' +
+      '.vz-full.fst-capfig>.fst-side{flex:0 1 auto;max-height:52dvh;border-top:1px solid var(--line)}' +
+      '.vz-full.fst-capfig .vz-t:not(.vz-zoomed)>svg{max-height:100%}' +
+    '}';
   document.head.appendChild(css);
 
   /* ---------- colour helpers (for the contrast mode) ---------- */
@@ -49,6 +80,7 @@
   function applyTo(box) {
     var bg = pageBg(box);
     box.classList.toggle('fst-hc', st.hc);
+    box.style.setProperty('--fst-s', st.scale);
     texts(box).forEach(function (t) {
       if (t.__fs0 == null) { t.__fsInline = t.style.fontSize; t.__fs0 = parseFloat(getComputedStyle(t).fontSize) || 0; }
       if (t.__fs0) { if (st.scale === 1) t.style.fontSize = t.__fsInline; else t.style.fontSize = (t.__fs0 * st.scale).toFixed(2) + 'px'; }
@@ -100,6 +132,7 @@
   function restore(box) {
     restoreViewBox(box);
     box.classList.remove('fst-hc');
+    box.style.removeProperty('--fst-s');
     texts(box).forEach(function (t) {
       if (t.__fs0 != null) { t.style.fontSize = t.__fsInline || ''; t.__fs0 = null; }
       t.classList.remove('fst-halo', 'fst-dark');
@@ -127,9 +160,9 @@
     if (g) { g.hidden = false; sync(g); return g; }
     g = document.createElement('div'); g.className = 'fst'; g.setAttribute('role', 'group'); g.setAttribute('aria-label', 'Label text size and contrast');
     g.innerHTML = '<span class="fst-l" aria-hidden="true">Text</span>' +
-      '<button type="button" class="fst-dn" aria-label="Smaller label text"><span class="fst-a1">A</span>−</button>' +
+      '<button type="button" class="fst-dn" aria-label="Smaller text"><span class="fst-a1">A</span>−</button>' +
       '<span class="fst-pct" aria-live="polite"></span>' +
-      '<button type="button" class="fst-up" aria-label="Larger label text"><span class="fst-a2">A</span>+</button>' +
+      '<button type="button" class="fst-up" aria-label="Larger text"><span class="fst-a2">A</span>+</button>' +
       '<button type="button" class="fst-hcb" aria-pressed="false" aria-label="High-contrast labels">Contrast</button>';
     sl.parent.insertBefore(g, sl.before);
     function step(d) { var i = STEPS.indexOf(st.scale); i = Math.max(0, Math.min(STEPS.length - 1, i + d)); st.scale = STEPS[i]; save(); refreshAll(); }
@@ -140,12 +173,37 @@
     return g;
   }
 
+  /* ---------- stepwise figures: move controls + description into a side panel while full screen ---------- */
+  function capLayout(box) {
+    if (!box.classList.contains('vz-full') || box.__fstOrig) return;
+    var cap = box.querySelector(':scope > .pcap, :scope > figcaption'), wrap = box.querySelector(':scope > .vz-t');
+    if (!cap || !wrap) return;
+    var kids = Array.prototype.slice.call(box.children), after = kids.slice(kids.indexOf(wrap) + 1).filter(function (n) { return n.tagName !== 'SCRIPT' && !n.hidden; });
+    box.__fstOrig = kids;
+    var side = document.createElement('div'); side.className = 'fst-side';
+    var ctrl = after.filter(function (n) { return n.classList.contains('pfig-ctrl'); });
+    var rest = after.filter(function (n) { return n !== cap && ctrl.indexOf(n) < 0; });
+    ctrl.concat([cap], rest).forEach(function (n) { side.appendChild(n); });
+    box.appendChild(side);
+    box.classList.add('fst-capfig');
+    requestAnimationFrame(function () { window.dispatchEvent(new Event('resize')); });   /* let the zoom code refit the drawing */
+  }
+  function capUnlayout(box) {
+    var orig = box.__fstOrig; if (!orig) return;
+    var side = box.querySelector(':scope > .fst-side'), ref = null;
+    for (var i = orig.length - 1; i >= 0; i--) { if (orig[i].parentNode !== box) box.insertBefore(orig[i], ref); ref = orig[i]; }
+    if (side) side.remove();
+    box.classList.remove('fst-capfig');
+    box.__fstOrig = null;
+  }
+
   /* ---------- tracking which containers are full screen ---------- */
   var active = [];   /* {box, mo} */
   function isFull(el) { var c = el.classList; return c.contains('vz-full') || (c.contains('pa-app') && c.contains('pa-fs')) || (c.contains('vp-player') && c.contains('vp-fs')); }
   function refreshAll() { active.forEach(function (a) { var g = ensureGroup(a.box); if (g) sync(g); applyTo(a.box); }); }
   function enter(box) {
     if (active.some(function (a) { return a.box === box; })) return;
+    capLayout(box);
     var a = { box: box, pend: false };
     a.mo = new MutationObserver(function (list) {
       if (a.pend) return;
@@ -162,6 +220,7 @@
   function leave(box) {
     active = active.filter(function (a) { if (a.box !== box) return true; a.mo.disconnect(); return false; });
     restore(box);
+    capUnlayout(box);
     var sl = slotFor(box), g = sl && sl.parent.querySelector(':scope > .fst');
     if (g) g.hidden = true;
   }
