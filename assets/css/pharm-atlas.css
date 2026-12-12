@@ -455,6 +455,14 @@ html.pa-fs-lock,html.pa-fs-lock body{overflow:hidden!important}
 .pa-anote{font-size:12px;font-weight:700;fill:var(--c-med);paint-order:stroke;stroke:var(--paper);stroke-width:3px}
 .pa-pt.k-bile circle{fill:var(--c-gb)}.pa-pt.k-bact rect{fill:#6d8f3a}.pa-pt.k-lymph circle{fill:var(--c-imm);stroke:#fff;stroke-width:1.5}.pa-pt.k-cyto circle{fill:#e65100}.pa-pt.k-food circle{fill:#b07a3c}
 .pa-trail.k-bile,.pa-trail.k-bact,.pa-trail.k-lymph,.pa-trail.k-cyto,.pa-trail.k-food{stroke:none}
+/* animation particles added December 2026 */
+.pa-pt.k-hp rect{fill:#8e5a2b}.pa-pt.k-cdiff rect{fill:#b23a3a}.pa-pt.k-flora rect{fill:#4f9a5a}
+.pa-pt.k-toxin circle{fill:#7a1f1f}.pa-pt.k-gas circle{fill:var(--paper);stroke:var(--muted);stroke-width:1.6}
+.pa-pt.k-opioid circle{fill:#6d4c41}.pa-pt.k-mucus circle{fill:#5fa8d3}.pa-pt.k-virus circle{fill:#8e24aa}
+.pa-pt.k-napqi circle{fill:#c0392b}.pa-pt.k-gsh circle{fill:#2e9d6b}.pa-pt.k-lipid circle{fill:#e3b23c}
+.pa-pt.k-neut circle{fill:#e08a1e}.pa-pt.k-eos circle{fill:#d6567a}.pa-pt.k-il circle{fill:#e65100}.pa-pt.k-chemo circle{fill:#ab47bc}
+.pa-pt.k-casc circle{fill:#d9822b}.pa-pt.k-itch circle{fill:#e0457b;filter:drop-shadow(0 0 3px #e0457b)}
+.pa-trail.k-hp,.pa-trail.k-cdiff,.pa-trail.k-flora,.pa-trail.k-gas,.pa-trail.k-eos,.pa-trail.k-neut{stroke:none}
 /* ANIM CSS END */
 
 /* additions: EoE, C. difficile, cholestasis artwork */

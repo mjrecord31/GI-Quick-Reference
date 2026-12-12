@@ -33,7 +33,12 @@
     da: { name: 'Dopamine', r: 3.6 }, hist: { name: 'Histamine', r: 3.6 }, hormone: { name: 'Hormone', r: 3.6 },
     caps: { name: 'Enzyme capsule', shape: 'caps' }, ffa: { name: 'Fatty acids', r: 3.4 },
     bile: { name: 'Bile', r: 3.6 }, bact: { name: 'Bacteria / antigen', shape: 'bact' }, lymph: { name: 'T cells', r: 6 },
-    cyto: { name: 'Cytokines (IL-12, IL-23, TNF)', r: 3.4 }, food: { name: 'Food / chyme', r: 5 }
+    cyto: { name: 'Cytokines (IL-12, IL-23, TNF)', r: 3.4 }, food: { name: 'Food / chyme', r: 5 },
+    hp: { name: 'H. pylori', shape: 'bact' }, cdiff: { name: 'C. difficile', shape: 'bact' }, flora: { name: 'Healthy microbiota', shape: 'bact' },
+    toxin: { name: 'Toxins A/B', r: 3.6 }, gas: { name: 'Gas bubbles', r: 5.5 }, opioid: { name: 'Opioid', r: 3.6 }, mucus: { name: 'Mucus / HCO₃⁻', r: 3.6 },
+    virus: { name: 'Viral genome', r: 4.2 }, napqi: { name: 'NAPQI (toxic)', r: 4 }, gsh: { name: 'Glutathione', r: 3.6 }, lipid: { name: 'Fatty acids / fat', r: 4.2 },
+    neut: { name: 'Neutrophils', r: 5.5 }, eos: { name: 'Eosinophils', r: 6 }, il: { name: 'IL-4, IL-13, IL-5', r: 3.4 }, chemo: { name: 'Eotaxin-3', r: 3.6 },
+    casc: { name: 'Disease cascade', r: 4.4 }, itch: { name: 'Itch signal', r: 3.6 }
   };
 
   /* ------------------------------------------------------------------ specs per class, per scene */
@@ -276,6 +281,308 @@
         off: 'Bile supersaturated with cholesterol lets crystals and stones form in the gallbladder.',
         on: 'Ursodiol lowers biliary cholesterol secretion and increases bile flow, making bile unsaturated so small cholesterol stones can slowly dissolve.' } }
   };
+  var A2 = {
+    /* =============================================================== ADDITIONS (December 2026) */
+    /* ---------------- acid, H. pylori, GERD */
+    pcab: { gland: { items: [
+        { f: 'M760,511 C700,560 560,560 520,300 C516,270 500,248 480,226', k: 'drug', n: 3, dur: 3, only: 'on' },
+        { pulse: [467, 217, 16], only: 'on', dur: 1.2 }, { pulse: [513, 247, 16], only: 'on', dur: 1.2 }, { pulse: [467, 277, 16], only: 'on', dur: 1.2 },
+        { f: 'M520,330 C512,300 494,270 474,226', k: 'h', n: 3, dur: 2.6, cut: .82 },
+        { f: 'M490,300 L490,150', k: 'h', n: 4, dur: 2.4, nOn: 1 }],
+        off: 'The H⁺/K⁺ ATPase pumps H⁺ out into the canaliculus and lumen.',
+        on: 'Vonoprazan competes with K⁺ at the pump: no acid activation is needed, it works from the first dose, and it holds intragastric pH up for longer than a PPI.' },
+      gerd: { items: [
+        { f: 'M620,400 C590,370 560,340 500,314', k: 'h', n: 4, dur: 2.6, nOn: 1 },
+        { f: 'M356,300 C354,260 352,220 354,150', k: 'h', n: 3, dur: 2.4, nOn: 1 }],
+        off: 'Acid fills the pocket below the LES and refluxes.', on: 'Potent, durable acid suppression: useful in erosive esophagitis (LA grade C/D) where it heals faster than lansoprazole.' } },
+    miso: { gland: { items: [
+        { f: 'M330,150 C350,130 370,120 396,112', k: 'drug', n: 2, dur: 1.8, only: 'on' },
+        { f: 'M400,112 L400,64', k: 'mucus', n: 1, dur: 2.2, nOn: 4 }, { f: 'M300,112 L300,64', k: 'mucus', n: 1, dur: 2.2, nOn: 4 },
+        { f: 'M490,300 L490,150', k: 'h', n: 4, dur: 2.4, nOn: 2 }],
+        off: 'NSAIDs block COX, so prostaglandins fall: less mucus and bicarbonate, less mucosal blood flow, more acid.',
+        on: 'Misoprostol (a PGE1 analog) restores mucus and bicarbonate secretion and modestly reduces acid, protecting against NSAID ulcers.' } },
+    hpabx: { gland: { items: [
+        { f: 'M450,88 L600,88', k: 'hp', n: 4, dur: 5, cut: .45 },
+        { f: 'M480,-10 L500,80', k: 'drug', n: 3, dur: 1.8, only: 'on' },
+        { f: 'M490,300 L490,150', k: 'h', n: 4, dur: 2.4, nOn: 1 },
+        { pulse: [500, 88, 18], only: 'on', dur: 1.6 }, { pulse: [560, 88, 18], only: 'on', dur: 1.6 }],
+        off: 'H. pylori lives under the mucus layer, using urease to buffer acid around itself, and causes gastritis, ulcers and cancer risk.',
+        on: 'Two or three antibiotics given with a PPI or vonoprazan: acid suppression raises gastric pH so the bacteria divide and the antibiotics work. Always test for cure.' } },
+    bismuth: { gland: { items: [
+        { f: 'M450,88 L600,88', k: 'hp', n: 4, dur: 5, cut: .55 },
+        { f: 'M560,-10 L540,80', k: 'drug', n: 3, dur: 2, only: 'on' },
+        { f: 'M640,-10 C660,60 680,100 690,130', k: 'drug', n: 2, dur: 2.2, only: 'on' },
+        { pulse: [690, 136, 22], only: 'on', dur: 2 }, { pulse: [540, 88, 18], only: 'on', dur: 1.6 }],
+        off: 'H. pylori under the mucus and an ulcer base exposed to acid and pepsin.',
+        on: 'Bismuth is directly toxic to H. pylori (no resistance develops) and coats the ulcer base. It anchors bismuth quadruple therapy.' } },
+
+    /* ---------------- EoE */
+    ppi: { eoe: { items: [
+        { f: 'M430,24 L362,140', k: 'drug', n: 2, dur: 1.8, only: 'on' },
+        { f: 'M300,160 C360,190 430,220 470,240', k: 'chemo', n: 3, dur: 2.2, nOn: 1 },
+        { f: 'M480,420 L480,260 C470,220 460,180 440,140', k: 'eos', n: 3, dur: 4, nOn: 1 }],
+        off: 'Type 2 cytokines make the epithelium release eotaxin-3, which pulls eosinophils into the esophagus.',
+        on: 'Beyond acid suppression, PPIs block IL-13-driven eotaxin-3 release; about 40–50% of patients go into histologic remission.' } },
+    stc: { eoe: { items: [
+        { f: 'M200,24 L200,92', k: 'drug', n: 3, dur: 1.6, only: 'on' },
+        { pulse: [120, 110, 22], only: 'on', dur: 1.8 }, { pulse: [220, 140, 22], only: 'on', dur: 1.8 },
+        { f: 'M180,286 C230,250 270,220 296,164', k: 'il', n: 4, dur: 2.2, nOn: 1 },
+        { f: 'M300,160 C360,190 430,220 470,240', k: 'chemo', n: 3, dur: 2.2, nOn: 1 },
+        { f: 'M480,420 L480,260 C470,220 460,180 440,140', k: 'eos', n: 3, dur: 4, nOn: 1 }],
+        off: 'Th2 cytokines and eotaxin-3 keep eosinophils flowing into the epithelium.',
+        on: 'Swallowed budesonide or fluticasone coats the mucosa and suppresses Th2 signaling locally, with little systemic exposure; watch for esophageal candidiasis.' } },
+    il4r: { eoe: { items: [
+        { f: 'M330,470 L332,250', k: 'drug', n: 3, dur: 2, only: 'on' },
+        { f: 'M180,286 C230,250 280,236 326,232', k: 'il', n: 4, dur: 2, cut: .9 },
+        { f: 'M300,160 C360,190 430,220 470,240', k: 'chemo', n: 3, dur: 2.2, nOn: 1 },
+        { f: 'M480,420 L480,260 C470,220 460,180 440,140', k: 'eos', n: 3, dur: 4, nOn: 1 }],
+        off: 'IL-4 and IL-13 bind IL-4Rα on the epithelium, driving eotaxin-3, barrier loss and fibrosis.',
+        on: 'Dupilumab blocks IL-4Rα, shutting off both IL-4 and IL-13 signals: fewer eosinophils, better swallowing, and less remodeling over time.' } },
+
+    /* ---------------- motility */
+    glp1: { motility: { items: [
+        { f: 'M110,430 C140,340 170,280 196,250', k: 'drug', n: 2, dur: 2, only: 'on' },
+        { pulse: [600, 372, 30], dur: 1.6, only: 'off' },
+        { f: 'M160,190 C220,240 270,280 330,302 C360,306 370,340 370,380', k: 'chyme', n: 4, dur: 4, nOn: 1, durOn: 9 }],
+        off: 'Normal emptying: antral contractions push chyme through the pylorus.',
+        on: 'GLP-1 receptor agonists slow gastric emptying (part of how they cause satiety): residual food at endoscopy, aspiration risk with sedation, nausea.' },
+      hepatocyte: { items: [
+        { f: 'M480,500 L480,462', k: 'drug', n: 2, dur: 1.6, only: 'on' },
+        { f: 'M480,40 C480,150 480,250 480,310', k: 'lipid', n: 4, dur: 3, nOn: 1, durOn: 4 },
+        { f: 'M480,394 L460,436', k: 'lipid', n: 1, dur: 2, nOn: 3 }],
+        off: 'Insulin resistance and excess calories deliver fatty acids to the liver, which stores them as fat droplets (steatosis).',
+        on: 'Semaglutide cuts weight and insulin resistance, so less fat reaches the liver; in ESSENCE it resolved MASH and slowed fibrosis.' } },
+
+    /* ---------------- emesis */
+    mara: { emesis: { items: [
+        { f: 'M600,100 C520,150 460,180 424,198', k: 'drug', n: 3, dur: 2, only: 'on' },
+        { f: 'M520,140 C490,170 450,190 418,200', k: 'hormone', n: 3, dur: 2 },
+        { f: 'M382,216 C360,230 348,244 344,252', k: 'signal', n: 3, dur: 1.4, cut: .1 },
+        { f: 'M420,478 C380,476 350,466 330,440 C300,400 300,350 308,298', k: 'signal', n: 3, dur: 2.4, nOn: 1 },
+        { f: 'M300,282 C220,330 150,360 110,400', k: 'signal', n: 3, dur: 2, nOn: 1 }],
+        off: 'Several transmitters (dopamine, serotonin, histamine) carry emetic signals into the NTS.',
+        on: 'Olanzapine blocks D2, 5-HT2, 5-HT3 and H1 receptors at once: added to an NK1 antagonist, 5-HT3 antagonist and dexamethasone for highly emetogenic chemotherapy.' } },
+    cortem: { emesis: { items: [
+        { f: 'M150,210 C210,230 260,250 292,258', k: 'drug', n: 2, dur: 2, only: 'on' },
+        { f: 'M420,478 C380,476 350,466 330,440 C300,400 300,350 308,298', k: 'signal', n: 3, dur: 2.4, nOn: 2 },
+        { f: 'M300,282 C220,330 150,360 110,400', k: 'signal', n: 3, dur: 2, nOn: 1 }],
+        off: 'Chemotherapy drives both acute and delayed emetic signaling.',
+        on: 'Dexamethasone (mechanism uncertain: less prostaglandin and 5-HT release, central effects) boosts every other antiemetic, especially for delayed nausea.' } },
+    cb1: { emesis: { items: [
+        { f: 'M210,330 C250,310 280,296 298,284', k: 'drug', n: 2, dur: 1.8, only: 'on' },
+        { pulse: [300, 262, 26], only: 'on', dur: 1.8 },
+        { f: 'M300,282 C220,330 150,360 110,400', k: 'signal', n: 3, dur: 2, nOn: 1 }],
+        off: 'The NTS and vomiting center fire the reflex.',
+        on: 'Dronabinol and nabilone activate CB1 receptors in the brainstem, damping the vomiting center. (Chronic heavy cannabis can do the opposite: cannabinoid hyperemesis.)' } },
+
+    /* ---------------- constipation, diarrhea, IBS, C. difficile (gut wall) */
+    pamora: { wall: { items: [
+        { f: 'M240,390 L240,328', k: 'opioid', n: 3, dur: 1.6, cut: .85, noamb: 1 },
+        { f: 'M230,450 C232,400 236,360 240,330', k: 'drug', n: 2, dur: 1.8, only: 'on' },
+        { f: 'M60,318 L150,318 L240,318 L340,318 L410,318', k: 'signal', n: 4, dur: 1.6, cutOff: .48 },
+        { wave: [20, 240, 390, 60], dur: 6, durOn: 2.4, op: .12, opOn: .45 },
+        { f: 'M40,75 L400,75', k: 'chyme', n: 2, dur: 8, nOn: 4, durOn: 3.6 }],
+        off: 'Opioids act on μ receptors in the myenteric plexus: propulsion stops, water is absorbed, the stool dries (opioid-induced constipation).',
+        on: 'Methylnaltrexone, naloxegol and naldemedine block gut μ receptors but do not cross into the brain, so analgesia is kept and bowel function returns.' } },
+    soft: { wall: { items: [
+        { f: 'M318,150 C280,120 240,96 210,84', k: 'drug', n: 2, dur: 2, only: 'on' },
+        { f: 'M60,40 C120,56 170,70 200,76', k: 'water', n: 1, dur: 2.4, nOn: 4 },
+        { f: 'M40,75 L400,75', k: 'chyme', n: 3, dur: 6 }],
+        off: 'Hard stool sheds water poorly.', on: 'Docusate is a surfactant that lets water and fat mix into the stool. Evidence of benefit is weak.' } },
+    alpha2: { wall: { items: [
+        { f: 'M800,450 C790,400 780,340 774,306', k: 'drug', n: 2, dur: 1.8, only: 'on' },
+        { f: 'M770,170 L770,380', k: 'water', n: 1, dur: 2.4, nOn: 4 },
+        { f: 'M60,318 L150,318 L240,318 L340,318 L410,318', k: 'signal', n: 4, dur: 1.6, nOn: 2, durOn: 2.6 }],
+        off: 'In diabetic autonomic neuropathy, loss of adrenergic tone leaves the colonocyte absorbing too little and transit too fast.',
+        on: 'Clonidine (α2 agonist) increases Na⁺ and water absorption and slows transit, helping diabetic diarrhea.' } },
+    sst: { wall: { items: [
+        { f: 'M70,240 C80,200 96,170 106,146', k: 'hormone', n: 3, dur: 2, cut: .8, noamb: 1 },
+        { f: 'M84,160 C96,150 104,146 110,142', k: 'drug', n: 2, dur: 1.4, only: 'on' },
+        { f: 'M310,160 L310,100', k: 'cl', n: 3, dur: 2, nOn: 1 },
+        { f: 'M330,230 L330,86', k: 'water', n: 3, dur: 2.2, nOn: 1 }],
+        off: 'Hormones from a neuroendocrine tumor (VIP, serotonin) or chemotherapy injury drive chloride and water into the lumen.',
+        on: 'Octreotide/lanreotide block hormone release and gut secretion: used for carcinoid and VIPoma diarrhea, high-output ostomies and chemotherapy diarrhea.' } },
+    glp2: { wall: { items: [
+        { f: 'M176,240 L176,150', k: 'drug', n: 2, dur: 1.8, only: 'on' },
+        { pulse: [176, 130, 26], only: 'on', dur: 2 },
+        { f: 'M160,74 L160,226', k: 'water', n: 1, dur: 3, nOn: 3 }, { f: 'M200,70 L200,232', k: 'water', n: 1, dur: 3, nOn: 3 },
+        { f: 'M40,75 L400,75', k: 'chyme', n: 4, dur: 3, durOn: 5 }],
+        off: 'In short bowel syndrome too little mucosa is left to absorb fluid and nutrients.',
+        on: 'Teduglutide (GLP-2 analog) grows taller villi and deeper crypts, increasing absorption and reducing parenteral support. Screen for colon polyps.' } },
+    tca: { wall: { items: [
+        { f: 'M130,450 C250,420 350,330 394,306', k: 'drug', n: 2, dur: 2.2, only: 'on' },
+        { f: 'M396,230 L396,470', k: 'signal', n: 4, dur: 1.6, nOn: 1, durOn: 2.6 },
+        { wave: [20, 240, 390, 60], dur: 2, durOn: 3.2, op: .4, opOn: .2 }],
+        off: 'Visceral hypersensitivity: ordinary gut signals are amplified along afferents and in the brain (gut–brain axis).',
+        on: 'Low-dose amitriptyline or nortriptyline damps pain signaling centrally and peripherally, and its anticholinergic effect slows transit (good for IBS-D, can worsen IBS-C).' } },
+    ht3ibs: { wall: { items: [
+        { f: 'M330,450 C350,360 380,260 394,224', k: 'drug', n: 2, dur: 2, only: 'on' },
+        { f: 'M366,196 L388,212', k: 'ht', n: 3, dur: 1.4 },
+        { f: 'M396,230 L396,470', k: 'signal', n: 4, dur: 1.6, cut: .05 },
+        { wave: [20, 240, 390, 60], dur: 1.8, durOn: 4, op: .45, opOn: .15 },
+        { f: 'M40,75 L400,75', k: 'chyme', n: 5, dur: 2.6, nOn: 2, durOn: 6 }],
+        off: 'Serotonin on 5-HT3 receptors drives pain afferents, secretion and fast colonic transit.',
+        on: 'Alosetron blocks 5-HT3: less urgency and pain, slower transit. Restricted to women with severe IBS-D because of ischemic colitis and severe constipation.' } },
+    pepmint: { wall: { items: [
+        { f: 'M330,100 C300,170 250,220 210,262', k: 'drug', n: 2, dur: 2, only: 'on' },
+        { wave: [20, 240, 390, 60], dur: 1.3, durOn: 4, op: .5, opOn: .1 },
+        { f: 'M396,230 L396,470', k: 'signal', n: 3, dur: 1.8, nOn: 1 }],
+        off: 'Smooth-muscle spasm causes cramping pain.',
+        on: 'Menthol blocks smooth-muscle calcium channels (and activates TRPM8), relaxing the gut wall. Enteric-coated capsules reduce reflux.' } },
+    mixop: { wall: { items: [
+        { f: 'M380,290 L246,302', k: 'drug', n: 2, dur: 1.6, only: 'on' },
+        { f: 'M60,318 L150,318 L240,318 L340,318 L410,318', k: 'signal', n: 5, dur: 1.4, nOn: 3, cut: .48 },
+        { wave: [20, 240, 390, 60], dur: 1.8, durOn: 5, op: .5, opOn: .14 },
+        { f: 'M40,75 L400,75', k: 'chyme', n: 5, dur: 2.4, nOn: 2, durOn: 7 },
+        { f: 'M396,230 L396,470', k: 'signal', n: 3, dur: 1.6, nOn: 1 }],
+        off: 'Fast transit, secretion and pain in IBS-D.',
+        on: 'Eluxadoline is a μ and κ agonist (slows transit) and δ antagonist (limits constipation and helps pain). Avoid without a gallbladder or with heavy alcohol use: pancreatitis.' } },
+    rifax: { wall: { items: [
+        { f: 'M30,50 L400,50', k: 'bact', n: 6, dur: 7, nOn: 2 },
+        { f: 'M30,64 L400,64', k: 'drug', n: 3, dur: 5, only: 'on' },
+        { f: 'M240,60 C300,50 350,46 384,52', k: 'gas', n: 3, dur: 2.6, nOn: 1, noamb: 1 }],
+        off: 'Bacterial overgrowth or altered flora ferment food into gas and drive bloating and diarrhea.',
+        on: 'Rifaximin stays in the gut lumen and reduces the bacterial load: used for IBS-D (repeatable 2-week courses), SIBO and travelers’ diarrhea.' } },
+    antifoam: { wall: { items: [
+        { f: 'M40,40 L400,40', k: 'gas', n: 5, dur: 7, durOn: 4, noamb: 1 },
+        { f: 'M300,-10 C340,20 370,40 382,56', k: 'drug', n: 2, dur: 1.8, only: 'on' },
+        { pulse: [382, 62, 22], only: 'on', dur: 1.6 }],
+        off: 'Small foamy bubbles are trapped in the gut and cause distension.',
+        on: 'Simethicone lowers surface tension so bubbles merge and pass more easily. It does not reduce gas production.' } },
+    cdiabx: { wall: { items: [
+        { f: 'M30,50 L400,50', k: 'cdiff', n: 5, dur: 6, cut: .5, noamb: 1 },
+        { f: 'M246,104 L246,170', k: 'toxin', n: 3, dur: 1.8, nOn: 1, noamb: 1 },
+        { f: 'M30,64 L400,64', k: 'drug', n: 3, dur: 5, only: 'on' }],
+        off: 'After antibiotics, C. difficile overgrows and releases toxins A and B that destroy colonocytes (colitis, pseudomembranes).',
+        on: 'Oral fidaxomicin or vancomycin stays in the colon and kills C. difficile. Fidaxomicin spares more normal flora, so fewer recurrences.' } },
+    fmt: { wall: { items: [
+        { f: 'M30,50 L400,50', k: 'cdiff', n: 4, dur: 6, nOn: 1, noamb: 1 },
+        { f: 'M30,36 L400,36', k: 'flora', n: 1, dur: 7, nOn: 6 },
+        { f: 'M246,104 L246,170', k: 'toxin', n: 3, dur: 1.8, nOn: 0, noamb: 1 }],
+        off: 'Recurrent C. difficile: the protective microbiota (and its secondary bile acids) never recovers.',
+        on: 'Restored microbiota (Rebyota, Vowst or donor FMT) outcompetes C. difficile and restores bile-acid metabolism that blocks spore germination.' } },
+    bezlo: { wall: { items: [
+        { f: 'M330,150 C300,130 280,120 262,116', k: 'drug', n: 3, dur: 1.6, only: 'on' },
+        { f: 'M246,104 L246,170', k: 'toxin', n: 3, dur: 1.8, cut: .2, noamb: 1 },
+        { pulse: [250, 112, 18], only: 'on', dur: 1.6 }],
+        off: 'Toxin B binds colonocytes and injures the mucosa.',
+        on: 'Bezlotoxumab neutralises toxin B, lowering recurrence. Production has been discontinued.' } },
+
+    /* ---------------- portal hypertension, HRS, ascites */
+    vaso: { portal: { items: [
+        { f: 'M200,340 C190,380 184,406 180,420', k: 'drug', n: 2, dur: 1.8, only: 'on' },
+        { f: BED, k: 'blood', n: 4, dur: 2.2, nOn: 2, durOn: 3.6 },
+        { f: PV, k: 'vblood', n: 5, dur: 2, nOn: 2, durOn: 3.4 },
+        { f: VARIX, k: 'vblood', n: 4, dur: 2.4, nOn: 1, durOn: 4 }],
+        off: 'Splanchnic vasodilation pours blood into the portal system and varices.',
+        on: 'Terlipressin acts on V1 receptors to constrict splanchnic vessels: portal inflow and variceal pressure fall.' },
+      nephron: { items: [
+        { f: 'M310,122 L258,122', k: 'drug', n: 2, dur: 1.4, only: 'on' }, { pulse: [140, 122, 26], only: 'on', dur: 1.6 },
+        { f: 'M140,64 L140,400', k: 'casc', n: 4, dur: 4, cut: .3 },
+        { f: 'M384,-6 L384,58', k: 'blood', n: 1, dur: 2, nOn: 4 },
+        { f: TUB, k: 'water', n: 1, dur: 7, nOn: 4, durOn: 4.6 }],
+        off: 'Hepatorenal syndrome: splanchnic vasodilation lowers effective volume and the kidneys clamp down (renal vasoconstriction, falling urine).',
+        on: 'Terlipressin (with albumin) constricts the splanchnic bed, restores effective volume and renal perfusion: creatinine falls (CONFIRM). Watch for hypoxia and ischemia.' } },
+    alpha1: { nephron: { items: [
+        { f: 'M310,158 L258,130', k: 'drug', n: 2, dur: 1.4, only: 'on' }, { pulse: [140, 122, 26], only: 'on', dur: 1.6 },
+        { f: 'M140,64 L140,400', k: 'casc', n: 4, dur: 4, cut: .3 },
+        { f: 'M384,-6 L384,58', k: 'blood', n: 1, dur: 2, nOn: 3 },
+        { f: TUB, k: 'water', n: 1, dur: 7, nOn: 3, durOn: 5 }],
+        off: 'Arterial underfilling keeps renal perfusion low.',
+        on: 'Midodrine (oral) or norepinephrine (ICU) raises vascular tone and mean arterial pressure, improving renal perfusion. Midodrine also helps refractory ascites.' } },
+    albumin: { nephron: { items: [
+        { f: 'M310,200 L258,194', k: 'drug', n: 3, dur: 1.4, only: 'on' }, { pulse: [140, 194, 26], only: 'on', dur: 1.6 },
+        { f: 'M140,64 L140,400', k: 'casc', n: 4, dur: 4, cut: .45 },
+        { f: 'M384,-6 L384,58', k: 'blood', n: 1, dur: 2, nOn: 3 }],
+        off: 'Low effective arterial volume activates RAAS, the sympathetic system and ADH.',
+        on: 'Albumin expands effective volume (and binds toxins): used after large-volume paracentesis, in SBP to prevent kidney injury, and with vasoconstrictors in HRS.' } },
+    enac: { nephron: { items: [
+        { f: 'M610,430 C650,390 680,360 694,342', k: 'drug', n: 2, dur: 1.6, only: 'on' },
+        { f: 'M690,330 L640,330', k: 'na', n: 3, dur: 1.6, cut: .1 },
+        { f: TUB, k: 'water', n: 2, dur: 6, nOn: 3, durOn: 5 }],
+        off: 'ENaC in the collecting duct reabsorbs Na⁺.', on: 'Amiloride blocks ENaC directly (no aldosterone needed): weak natriuresis, K⁺ retained. An option when spironolactone causes gynecomastia.' } },
+
+    /* ---------------- bile acids and cholestatic itch */
+    fxr: { biliary: { items: [
+        { f: 'M60,272 L60,230', k: 'drug', n: 2, dur: 1.4, only: 'on' }, { pulse: [60, 214, 22], only: 'on', dur: 1.6 },
+        { f: 'M120,126 C200,120 230,116 300,116 C330,140 360,200 380,240 C390,300 400,360 420,440', k: 'ba', n: 4, dur: 4, nOn: 2 }],
+        off: 'In PBC, bile acids accumulate and injure cholangiocytes and hepatocytes.',
+        on: 'Obeticholic acid activates FXR: bile-acid synthesis (CYP7A1) falls and export rises. Worsens itch; avoid in decompensated cirrhosis (US approval withdrawn 2025).' } },
+    ppar: { biliary: { items: [
+        { f: 'M124,272 L124,230', k: 'drug', n: 2, dur: 1.4, only: 'on' }, { pulse: [124, 214, 22], only: 'on', dur: 1.6 },
+        { f: 'M120,126 C200,120 230,116 300,116 C330,140 360,200 380,240 C390,300 400,360 420,440', k: 'ba', n: 4, dur: 4, nOn: 2 },
+        { f: 'M30,372 C110,352 190,392 300,366', k: 'itch', n: 4, dur: 2, nOn: 1 }],
+        off: 'Toxic bile acids and inflammation drive cholangiocyte injury and itch.',
+        on: 'Seladelpar and elafibranor (PPAR agonists) lower bile-acid synthesis and inflammation: ALP normalises in many patients, and seladelpar reduces itch (RESPONSE).' } },
+    pxr: { biliary: { items: [
+        { f: 'M190,272 L190,230', k: 'drug', n: 2, dur: 1.4, only: 'on' }, { pulse: [190, 214, 22], only: 'on', dur: 1.6 },
+        { f: 'M120,126 C200,120 230,116 300,116 C330,140 360,200 380,240 C390,300 400,360 420,440', k: 'ba', n: 4, dur: 4, nOn: 3 },
+        { f: 'M30,372 C110,352 190,392 300,366', k: 'itch', n: 4, dur: 2, nOn: 1 }],
+        off: 'Pruritogens accumulate in cholestasis.',
+        on: 'Rifampin activates PXR, inducing enzymes that detoxify and excrete pruritogens. Check liver tests: drug-induced hepatitis in ~5–10%.' } },
+    ibat: { biliary: { items: [
+        { f: 'M420,446 C400,480 320,496 210,500', k: 'ba', n: 3, dur: 3 },
+        { f: 'M16,500 C4,420 4,300 26,196', k: 'ba', n: 4, dur: 3.4, nOn: 1 },
+        { f: 'M330,516 L384,516', k: 'ba', n: 3, dur: 1.4, only: 'on' },
+        { f: 'M420,470 C340,490 260,500 210,504', k: 'drug', n: 2, dur: 1.8, only: 'on' },
+        { f: 'M30,372 C110,352 190,392 300,366', k: 'itch', n: 4, dur: 2, nOn: 1 }],
+        off: 'The ileal ASBT reabsorbs ~95% of bile acids and returns them to the liver, keeping the pruritogen pool high.',
+        on: 'Linerixibat, odevixibat and maralixibat block ASBT: bile acids go to the colon instead, the pool shrinks and itch improves (GLISTEN). Diarrhea is the main side effect.' } },
+    bas: { biliary: { items: [
+        { f: 'M420,446 C400,480 320,496 210,500', k: 'ba', n: 3, dur: 3 },
+        { f: 'M440,566 C320,546 200,530 132,520', k: 'drug', n: 3, dur: 2, only: 'on' }, { pulse: [128, 516, 20], only: 'on', dur: 1.8 },
+        { f: 'M16,500 C4,420 4,300 26,196', k: 'ba', n: 4, dur: 3.4, nOn: 1 },
+        { f: 'M330,516 L384,516', k: 'ba', n: 3, dur: 1.4, only: 'on' }],
+        off: 'Bile acids are reabsorbed in the terminal ileum.',
+        on: 'Cholestyramine binds bile acids in the gut lumen so they are excreted: first-line for cholestatic itch. Separate other drugs (including UDCA) by 4 h.' } },
+    opant: { biliary: { items: [
+        { f: 'M30,372 C110,352 190,392 300,366', k: 'itch', n: 4, dur: 2 },
+        { f: 'M230,424 L230,392', k: 'opioid', n: 3, dur: 1.4, cut: .8, noamb: 1 },
+        { f: 'M300,330 C280,350 250,366 238,372', k: 'drug', n: 2, dur: 1.6, only: 'on' },
+        { f: 'M300,370 C320,400 270,430 230,436', k: 'itch', n: 3, dur: 1.8, nOn: 1 }],
+        off: 'In cholestasis, endogenous opioid tone rises and amplifies itch centrally.',
+        on: 'Naltrexone blocks μ receptors: itch falls. Start very low to avoid an opioid-withdrawal-like reaction; avoid in decompensated liver disease.' } },
+    ssri: { biliary: { items: [
+        { f: 'M30,372 C110,352 190,392 300,366', k: 'itch', n: 4, dur: 2 },
+        { f: 'M330,452 L258,442', k: 'drug', n: 2, dur: 1.6, only: 'on' }, { pulse: [150, 438, 30], only: 'on', dur: 2 },
+        { f: 'M300,370 C320,400 270,430 230,436', k: 'itch', n: 3, dur: 1.8, nOn: 1 }],
+        off: 'The itch signal is processed in the CNS.', on: 'Sertraline (≈ 75–100 mg) modulates central serotonin pathways: a fourth-line option for cholestatic itch.' } },
+
+    /* ---------------- liver-specific therapy (hepatocyte) */
+    hbvna: { hepatocyte: { items: [
+        { f: 'M60,290 C150,290 230,296 270,298', k: 'drug', n: 2, dur: 1.8, only: 'on' }, { pulse: [345, 300, 26], only: 'on', dur: 1.6 },
+        { f: 'M206,336 C230,326 250,312 268,300', k: 'virus', n: 2, dur: 2 },
+        { f: 'M345,286 C345,220 340,120 346,62', k: 'virus', n: 4, dur: 3, cut: .08 }],
+        off: 'HBV cccDNA in the nucleus makes pgRNA, which is reverse-transcribed into new viral DNA and released.',
+        on: 'Tenofovir and entecavir block reverse transcriptase: viral DNA is not made and HBV DNA becomes undetectable, but cccDNA persists, so treatment is usually long-term.' } },
+    hcvdaa: { hepatocyte: { items: [
+        { f: 'M476,-6 L476,112', k: 'drug', n: 3, dur: 2, only: 'on' },
+        { f: 'M440,40 C430,70 420,100 420,120', k: 'virus', n: 2, dur: 2 },
+        { pulse: [476, 172, 30], only: 'on', dur: 1.6 },
+        { f: 'M556,170 C590,140 590,80 560,40', k: 'virus', n: 4, dur: 2.4, cut: .05 }],
+        off: 'HCV RNA is copied by its replication complex (NS3/4A protease, NS5A, NS5B polymerase) and released.',
+        on: 'Pan-genotypic direct-acting antivirals hit two or three of these proteins: 8–12 weeks cures > 95%.' } },
+    nac: { hepatocyte: { items: [
+        { f: 'M60,160 L148,160', k: 'drug', n: 3, dur: 1.4, only: 'on' },
+        { f: 'M150,240 C190,236 220,224 240,214', k: 'gsh', n: 1, dur: 2, nOn: 4 },
+        { f: 'M250,174 L250,196', k: 'napqi', n: 2, dur: 1.4 },
+        { f: 'M300,214 C360,280 410,380 430,436', k: 'napqi', n: 3, dur: 2.6, cut: .12 }],
+        off: 'In overdose, glutathione runs out and NAPQI binds mitochondrial proteins: hepatocyte necrosis.',
+        on: 'N-acetylcysteine replenishes glutathione so NAPQI is neutralised. Most effective within 8 h, but give it at any time, and in non-acetaminophen ALF.' } },
+    thrb: { hepatocyte: { items: [
+        { f: 'M60,380 C150,380 210,376 236,372', k: 'drug', n: 2, dur: 1.8, only: 'on' }, { pulse: [246, 370, 20], only: 'on', dur: 1.6 },
+        { f: 'M480,40 C480,150 480,250 480,310', k: 'lipid', n: 3, dur: 3.4 },
+        { f: 'M480,394 L460,436', k: 'lipid', n: 1, dur: 2, nOn: 4 }],
+        off: 'Fat accumulates in hepatocytes faster than mitochondria can burn it.',
+        on: 'Resmetirom activates liver THR-β: more fatty-acid β-oxidation and lower LDL; MASH resolved and fibrosis improved in MAESTRO-NASH.' } },
+    ahster: { hepatocyte: { items: [
+        { f: 'M708,30 L708,150', k: 'drug', n: 2, dur: 1.6, only: 'on' },
+        { f: 'M620,40 C640,90 660,130 670,160', k: 'neut', n: 4, dur: 3, nOn: 1 },
+        { f: 'M708,272 L708,300', k: 'cyto', n: 3, dur: 1.4, nOn: 1 }],
+        off: 'Alcohol-associated hepatitis: NF-κB drives IL-8 and TNF, pulling neutrophils into the liver.',
+        on: 'Prednisolone 40 mg/day suppresses NF-κB and neutrophil recruitment. Use when MDF ≥ 32; stop at day 7 if the Lille score is > 0.45.' } }
+  };
+  Object.keys(A2).forEach(function (c) { A[c] = A[c] || {}; for (var sc in A2[c]) A[c][sc] = A2[c][sc]; });
 
   /* ------------------------------------------------------------------ rendering */
   var state = { mode: 'on', paused: false, svg: null, spec: null, cid: null, bar: null };
@@ -441,6 +748,8 @@
   var AMBCAP = {
     gland: 'Acid secretion at rest: histamine, gastrin and acetylcholine drive the proton pump, H⁺ leaves the parietal cell and acid fills the lumen.',
     wall: 'Normal gut-wall activity: chyme moves along the lumen, myenteric nerves fire and contraction waves sweep the muscle, while water and ions cross the epithelium.',
+    hepatocyte: 'Inside the hepatocyte: fat arrives from the sinusoid, and viruses replicate where they can.',
+    eoe: 'In eosinophilic esophagitis, Th2 cytokines make the epithelium release eotaxin-3, which recruits eosinophils from the venule.',
     emesis: 'The vomiting reflex: gut 5-HT and vagal afferents, the chemoreceptor trigger zone, the vestibular system and higher centres all signal the vomiting centre.'
   };
   function ambientSpec(scene) {
@@ -450,7 +759,7 @@
     Object.keys(A).forEach(function (cid) {
       var sp = A[cid][scene]; if (!sp || !sp.items) return;
       sp.items.forEach(function (it) {
-        if (it.only === 'on') return;
+        if (it.only === 'on' || it.noamb) return;
         var key = it.f ? it.f + '|' + it.k : it.wave ? 'w' + it.wave.join(',') : it.pulse ? 'p' + it.pulse.join(',') : null;
         if (!key || seen[key] || it.note) return; seen[key] = 1;
         var c = {}; for (var k in it) c[k] = it[k];
