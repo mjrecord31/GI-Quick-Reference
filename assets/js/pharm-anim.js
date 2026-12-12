@@ -312,6 +312,7 @@
     render(svg, spec, state.mode);
     /* data-anim-local="play": the learner pressed Play here, so the site-wide switch leaves this diagram running */
     if (state.paused) svg.removeAttribute('data-anim-local'); else svg.setAttribute('data-anim-local', 'play');
+    svg.toggleAttribute('data-anim-paused', state.paused);
     try { if (state.paused) { svg.pauseAnimations(); } else svg.unpauseAnimations(); } catch (e) {}
   }
   function render(svg, spec, mode) {
@@ -476,6 +477,7 @@
     if (!inst.spec) return;
     render(svg, inst.spec, 'off');
     if (inst.paused) svg.removeAttribute('data-anim-local'); else svg.setAttribute('data-anim-local', 'play');
+    svg.toggleAttribute('data-anim-paused', inst.paused);
     try { if (inst.paused) svg.pauseAnimations(); else svg.unpauseAnimations(); } catch (e) {}
   }
   function ambBar(inst) {

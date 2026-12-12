@@ -23,6 +23,8 @@
     '.fst .fst-l{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-right:2px}' +
     '.fst button{font:inherit;font-size:13px;font-weight:800;min-width:34px;height:32px;padding:0 9px;border-radius:8px;border:1px solid var(--btnline,var(--line));background:var(--btn,var(--paper));color:var(--btnfg,var(--ink));cursor:pointer}' +
     '.fst button:disabled{opacity:.45;cursor:default}' +
+    '.fst .gi-mpause{gap:5px;margin-left:4px}.fst .gi-mpause svg{width:12px;height:12px;fill:currentColor}' +
+    '@media (max-width:600px){.fst .gi-mpause .lbl{display:none}}' +
     '.fst button[aria-pressed="true"]{background:var(--blue,#1565C0);border-color:var(--blue,#1565C0);color:var(--paper,#fff)}' +
     '.fst .fst-pct{font-size:12px;color:var(--muted);min-width:40px;text-align:center;font-variant-numeric:tabular-nums}' +
     '.fst .fst-a1{font-size:11px}.fst .fst-a2{font-size:15px}' +
@@ -174,10 +176,40 @@
     group.querySelector('.fst-up').disabled = i >= STEPS.length - 1;
     group.querySelector('.fst-hcb').setAttribute('aria-pressed', String(st.hc));
   }
+  /* full screen hides the page's Motion switch, so every animated view keeps a Pause control in reach */
+  var IC_P = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg>';
+  var IC_R = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>';
+  function vis(el) { return !!el && !el.closest('[hidden]') && el.getClientRects().length > 0; }
+  function motion(box, g) {
+    var old = g.querySelector('.fst-mot');
+    var own = box.querySelector('.gi-mpause:not(.fst-mot), .pa-anim-play');
+    if (own && vis(own)) { if (old) old.remove(); return; }
+    /* pharmacology: the diagram's own "Physiology in motion" / "Watch it work" bar sits outside the full-screen box */
+    var app = box.closest('[id$="-app"]'), bar = app && app.querySelector('.pa-anim-bar:not([hidden]) .pa-anim-play');
+    if (bar) {
+      if (!old || !old.classList.contains('fst-proxy')) {
+        if (old) old.remove();
+        old = document.createElement('button'); old.type = 'button'; old.className = 'gi-mpause fst-mot fst-proxy';
+        old.addEventListener('click', function () {
+          var b2 = app.querySelector('.pa-anim-bar:not([hidden]) .pa-anim-play'); if (b2) b2.click();
+          setTimeout(function () { motion(box, g); }, 0);
+        });
+        g.appendChild(old);
+      }
+      var run = bar.getAttribute('aria-pressed') === 'true';
+      old.innerHTML = (run ? IC_P : IC_R) + '<span class="lbl">' + (run ? 'Pause' : 'Play') + '</span>';
+      old.setAttribute('aria-label', run ? 'Pause the animation' : 'Play the animation');
+      old.setAttribute('aria-pressed', String(!run));
+      return;
+    }
+    if (old && old.classList.contains('fst-proxy')) { old.remove(); old = null; }
+    if (!window.GIAnim || !GIAnim.animated(box)) { if (old) old.remove(); return; }
+    if (!old) { old = GIAnim.pauseButton(box); old.classList.add('fst-mot'); g.appendChild(old); }
+  }
   function ensureGroup(box) {
     var sl = slotFor(box); if (!sl) return null;
     var g = sl.parent.querySelector(':scope > .fst');
-    if (g) { g.hidden = false; sync(g); return g; }
+    if (g) { g.hidden = false; sync(g); motion(box, g); return g; }
     g = document.createElement('div'); g.className = 'fst'; g.setAttribute('role', 'group'); g.setAttribute('aria-label', 'Label text size and contrast');
     g.innerHTML = '<span class="fst-l" aria-hidden="true">Text</span>' +
       '<button type="button" class="fst-dn" aria-label="Smaller text"><span class="fst-a1">A</span>−</button>' +
@@ -190,6 +222,7 @@
     g.querySelector('.fst-up').addEventListener('click', function () { step(1); });
     g.querySelector('.fst-hcb').addEventListener('click', function () { st.hc = !st.hc; save(); refreshAll(); });
     sync(g);
+    motion(box, g);
     return g;
   }
 

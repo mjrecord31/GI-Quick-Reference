@@ -290,7 +290,7 @@
 .pa-badge text{fill:#fff!important;font-size:12px;font-weight:800;pointer-events:none}
 .pa-badge .halo{fill:var(--c-med);opacity:0}
 .pa-badge:hover rect,.pa-badge:focus-visible rect{filter:brightness(1.12)}
-.pa-badge.sel .halo{opacity:.22;animation:pa-pulse 1.8s ease-in-out infinite}
+.pa-badge.sel .halo{opacity:.22;animation:pa-pulse 1.8s ease-in-out 3}
 .pa-badge.dim{opacity:.35}
 @keyframes pa-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
 .pa-badge .halo{transform-box:fill-box;transform-origin:center}
