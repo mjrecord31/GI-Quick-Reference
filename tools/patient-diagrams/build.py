@@ -108,6 +108,7 @@ def main(argv):
 def write_data_file(manifest):
     rows = []
     for m in manifest:
+        m = dict(m, thumbnail=m["svg"], thumbnailBlank=m["svg"].replace(".svg", "-blank.svg"))   # cards preview the SVG itself
         rows.append("  {\n" + ",\n".join(
             f"    {k}: {json.dumps(m[k])}" for k in ("id", "title", "category", "description", "thumbnail", "pdf", "thumbnailBlank", "pdfBlank", "svg"))
             + ",\n    tags: [],\n    status: \"ready\"\n  }")
