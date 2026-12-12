@@ -456,3 +456,9 @@ html.pa-fs-lock,html.pa-fs-lock body{overflow:hidden!important}
 .pa-pt.k-bile circle{fill:var(--c-gb)}.pa-pt.k-bact rect{fill:#6d8f3a}.pa-pt.k-lymph circle{fill:var(--c-imm);stroke:#fff;stroke-width:1.5}.pa-pt.k-cyto circle{fill:#e65100}.pa-pt.k-food circle{fill:#b07a3c}
 .pa-trail.k-bile,.pa-trail.k-bact,.pa-trail.k-lymph,.pa-trail.k-cyto,.pa-trail.k-food{stroke:none}
 /* ANIM CSS END */
+
+/* additions: EoE, C. difficile, cholestasis artwork */
+.eos{fill:#d6567a}.tox{fill:#c0392b}.agn{fill:#c9a640}
+.o-gas circle{fill:var(--paper);stroke:var(--muted);stroke-width:1.5}
+.pa-rec.il4r rect,.pa-rec.thr rect{fill:var(--c-imm);fill-opacity:.35;stroke:var(--c-imm)}
+.pa-rec.asbt rect,.pa-rec.mrg rect{fill:var(--c-gb);fill-opacity:.4;stroke:var(--c-gb)}

@@ -93,6 +93,8 @@
     for (var i = 0; i < 38; i++) { if (i * 20 > 620) break; surf += '<rect class="o-epi" x="' + (i * 20) + '" y="98" width="20" height="24"/>'; }
     surf += t(250, 114, 'Mucus–bicarbonate layer · surface epithelium', 'pa-ts');
     o += s('gastric-mucosa', surf, 'Gastric mucosa');
+    /* H. pylori in the mucus layer */
+    o += p('hp', '<g class="o-bact"><rect x="470" y="84" width="22" height="9" rx="4.5"/><rect x="510" y="88" width="22" height="9" rx="4.5"/><rect x="552" y="83" width="22" height="9" rx="4.5"/></g>' + t(460, 74, 'H. pylori under the mucus', 'pa-ts'));
     /* ulcer */
     o += p('ulcer', s('gastric-mucosa', '<path class="o-ulcer" d="M620,98 C640,98 650,140 690,142 C730,144 740,100 760,98 L760,122 C740,150 650,160 620,122 Z"/>' + t(690, 172, 'Ulcer base', 'pa-ts', 'middle'), 'Ulcer base'));
     /* gland */
@@ -135,7 +137,8 @@
     o += '<path class="o-cap" d="M540,500 L760,500 L760,522 L540,522 Z"/>' + dots([[566, 511], [600, 511], [640, 511]], 'gastrin', 4) + t(660, 540, 'Capillary: gastrin', 'pa-ts', 'middle');
     o += s('g-cell', '<rect class="o-gcell" x="690" y="430" width="52" height="34" rx="12"/>' + t(716, 451, 'G', 'pa-tb', 'middle') + t(716, 422, 'Antral G cell', 'pa-ts', 'middle') + arr('M716,464 L716,498'), 'G cell');
     return { vb: '0 0 760 560', title: 'Gastric gland and parietal cell', svg: o,
-      hooks: { 'h-pump': [660, 214, 526, 238], 'h-h2': [312, 492, 394, 456], 'h-lumenacid': [150, 52, 238, 56], 'h-ulcer': [716, 36, 690, 136] } };
+      hooks: { 'h-pump': [660, 214, 526, 238], 'h-h2': [312, 492, 394, 456], 'h-lumenacid': [150, 52, 238, 56], 'h-ulcer': [716, 36, 690, 136],
+        'h-pcab': [700, 304, 480, 280], 'h-miso': [400, 146, 400, 112], 'h-hpabx': [480, 146, 500, 96], 'h-bismuth': [560, 146, 540, 96] } };
   };
 
   /* ===================================================================== GERD */
@@ -162,7 +165,7 @@
     o += s('parietal', p('parietal', '<g class="o-wallcells">' + dots([[626, 380], [628, 400], [624, 420], [618, 440]], 'parcell', 7) + '</g>'), 'Parietal cells');
     o += lead(636, 410, 690, 420) + t(694, 410, 'Parietal', 'pa-ts') + t(694, 424, 'cells (body)', 'pa-ts');
     return { vb: '0 0 790 520', title: 'Reflux at the esophagogastric junction', svg: o,
-      hooks: { 'h-pump': [700, 468, 630, 420], 'h-h2': [600, 500, 620, 438], 'h-raft': [460, 258, 450, 290], 'h-lumenacid': [214, 420, 300, 420] } };
+      hooks: { 'h-pump': [700, 468, 630, 420], 'h-h2': [600, 500, 620, 438], 'h-raft': [460, 258, 450, 290], 'h-lumenacid': [214, 420, 300, 420], 'h-pcab': [740, 360, 632, 396] } };
   };
 
   /* ===================================================================== motility / ENS */
@@ -188,7 +191,7 @@
     o += t(560, 380, 'Ca²⁺ → contraction', 'pa-tb', 'middle');
     o += t(440, 452, 'More ACh at the junction = stronger, coordinated', 'pa-ts') + t(440, 468, 'antral contractions = faster gastric emptying', 'pa-ts');
     return { vb: '0 0 790 500', title: 'Enteric nervous system and gastric emptying', svg: o,
-      hooks: { 'h-d2': [470, 210, 468, 130], 'h-ht4': [600, 150, 536, 128], 'h-motilin': [718, 440, 720, 366] } };
+      hooks: { 'h-d2': [470, 210, 468, 130], 'h-ht4': [600, 150, 536, 128], 'h-motilin': [718, 440, 720, 366], 'h-glp1': [150, 410, 196, 246] } };
   };
 
   /* ===================================================================== emesis circuit */
@@ -222,7 +225,8 @@
     /* receptor legend at the NTS */
     o += p('nk1', '<g>' + rec(290, 244, '', 'nk1', -40) + '</g>');
     return { vb: '0 0 760 560', title: 'Emetic circuitry', svg: o,
-      hooks: { 'h-ht3': [330, 518, 414, 482], 'h-ctz': [470, 260, 428, 222], 'h-vest': [520, 290, 500, 256], 'h-vestm': [600, 300, 580, 220], 'h-nk1': [200, 268, 290, 256] } };
+      hooks: { 'h-ht3': [330, 518, 414, 482], 'h-ctz': [470, 260, 428, 222], 'h-vest': [520, 290, 500, 256], 'h-vestm': [600, 300, 580, 220], 'h-nk1': [200, 268, 290, 256],
+        'h-olz': [600, 100, 420, 200], 'h-dex': [150, 210, 300, 258], 'h-cb1': [210, 330, 300, 282] } };
   };
 
   /* ===================================================================== gut wall + colonocyte */
@@ -233,6 +237,9 @@
     o += p('osm', dots([[160, 64], [176, 78], [192, 62], [170, 96], [196, 92]], 'osm', 5) + t(180, 120, 'Osmotic solute', 'pa-ts', 'middle'));
     o += p('water', dots([[140, 84], [206, 76], [150, 104], [214, 104], [120, 64]], 'h2o', 4));
     o += p('bile', '<g class="o-ba">' + '<path d="M290,62 l10,-6 l10,6 l0,12 l-10,6 l-10,-6 Z"/><path d="M320,86 l10,-6 l10,6 l0,12 l-10,6 l-10,-6 Z"/><path d="M296,96 l10,-6 l10,6 l0,12 l-10,6 l-10,-6 Z"/></g>' + t(318, 124, 'Bile acids', 'pa-ts', 'middle'));
+    o += p('bact', '<g class="o-bact"><rect x="226" y="30" width="22" height="10" rx="5"/><rect x="252" y="44" width="22" height="10" rx="5"/><rect x="230" y="58" width="22" height="10" rx="5"/></g>');
+    o += p('gas', '<g class="o-gas"><circle cx="380" cy="42" r="8"/><circle cx="393" cy="62" r="6"/><circle cx="375" cy="82" r="7"/></g>');
+    o += p('toxin', dots([[214, 116], [246, 112], [276, 118]], 'tox', 5) + t(246, 104, 'Toxins A/B', 'pa-ts', 'middle'));
     var epi = ''; for (var i = 0; i < 13; i++) epi += '<rect class="o-epi-col" x="' + (20 + i * 30) + '" y="130" width="30" height="30"/>';
     o += s('intestinal-mucosa', epi, 'Epithelium');
     o += s('lamina', '<rect class="o-lp" x="20" y="160" width="390" height="80"/>', 'Lamina propria and submucosa');
@@ -246,6 +253,7 @@
     o += p('mu', rec(240, 302, 'μ', 'mu', 0));
     o += p('ht4', rec(340, 302, '', 'ht4', 0) + t(352, 296, '5-HT4', 'pa-rec-t'));
     o += p('aff', '<path class="o-aff" d="M394,140 C400,200 386,260 398,320 C408,380 392,420 398,470"/>' + t(392, 490, 'Visceral afferent:', 'pa-ts', 'end') + t(392, 504, 'pain to spinal cord & brain', 'pa-ts', 'end'));
+    o += p('ht3w', rec(396, 214, '', 'ht3w', 90) + t(388, 236, '5-HT3', 'pa-rec-t', 'end'));
     o += t(32, 420, 'Enteric nervous system: ACh contracts, NO/VIP relax', 'pa-ts');
     /* colonocyte panel */
     o += '<rect class="pa-panel" x="440" y="20" width="370" height="500" rx="18"/>' + t(456, 44, 'Colonocyte: ion & water transport', 'pa-h');
@@ -263,7 +271,10 @@
     o += rec(700, 384, '', 'nak', 180) + t(700, 412, 'Na⁺/K⁺ ATPase', 'pa-ts', 'middle');
     return { vb: '0 0 830 540', title: 'Gut wall, enteric nervous system and colonocyte transport', svg: o,
       hooks: { 'h-fiber': [84, 150, 84, 100], 'h-osm': [176, 150, 178, 92], 'h-bile': [318, 150, 312, 96], 'h-bismuth': [250, 90, 290, 76], 'h-stim': [130, 450, 150, 328],
-        'h-mu': [230, 450, 240, 316], 'h-ht4': [330, 450, 340, 316], 'h-m3': [260, 214, 206, 248], 'h-gcc': [494, 80, 500, 124], 'h-clc2': [700, 70, 662, 124], 'h-nhe3': [762, 66, 748, 124] } };
+        'h-mu': [230, 450, 240, 316], 'h-ht4': [330, 450, 340, 316], 'h-m3': [260, 214, 206, 248], 'h-gcc': [494, 80, 500, 124], 'h-clc2': [700, 70, 662, 124], 'h-nhe3': [762, 66, 748, 124],
+        'h-pam': [230, 450, 240, 316], 'h-soft': [318, 150, 206, 80], 'h-a2': [790, 450, 772, 300], 'h-sst': [84, 150, 110, 140], 'h-glp2': [176, 150, 176, 140],
+        'h-tca': [130, 450, 396, 300], 'h-ht3w': [330, 450, 396, 222], 'h-rifax': [176, 150, 236, 50], 'h-gas': [380, 150, 382, 66],
+        'h-cdiabx': [176, 150, 236, 50], 'h-fmt': [84, 150, 228, 40], 'h-bezlo': [330, 150, 268, 118] } };
   };
 
   /* ===================================================================== hepatic encephalopathy */
@@ -298,13 +309,13 @@
     o += t(30, 30, 'Portal pressure = flow × resistance', 'pa-eq');
     o += t(30, 52, 'HVPG ≥ 10 mmHg: clinically significant · ≥ 12: varices bleed', 'pa-ts');
     return { vb: '0 0 870 500', title: 'Portal circulation', svg: o,
-      hooks: { 'h-nsbb': [250, 160, 160, 110], 'h-carv': [520, 270, 520, 196], 'h-sst': [340, 350, 300, 410] } };
+      hooks: { 'h-nsbb': [250, 160, 160, 110], 'h-carv': [520, 270, 520, 196], 'h-sst': [340, 350, 300, 410], 'h-vaso': [200, 340, 180, 420] } };
   };
 
   /* ===================================================================== nephron (ascites) */
   ART.nephron = function () {
     var o = '', steps = ['Portal hypertension', 'Splanchnic vasodilation (NO)', '↓ Effective arterial volume', 'RAAS · SNS · ADH activated', 'Kidney retains Na⁺ + water', 'Ascites'];
-    steps.forEach(function (st, i) { o += pill(140, 50 + i * 72, 230, st, i === 5 ? 'warn' : 'step') + (i < 5 ? arr('M140,' + (64 + i * 72) + ' L140,' + (106 + i * 72)) : ''); });
+    steps.forEach(function (st, i) { o += p('step' + i, pill(140, 50 + i * 72, 230, st, i === 5 ? 'warn' : 'step')) + (i < 5 ? arr('M140,' + (64 + i * 72) + ' L140,' + (106 + i * 72)) : ''); });
     o += '<circle class="o-glom" cx="380" cy="80" r="30"/>' + t(380, 40, 'Glomerulus', 'pa-ts', 'middle');
     o += '<path class="o-tub" d="M410,84 C470,84 480,130 450,150 C420,170 440,200 470,200 L470,380 C470,420 530,420 530,380 L530,210 C530,180 600,170 620,200 C640,230 660,240 680,230 L700,230 L700,440"/>';
     o += t(436, 180, 'PCT', 'pa-ts', 'end');
@@ -316,7 +327,8 @@
     o += p('aldo', '<path class="o-adrenal" d="M740,120 C760,90 800,96 804,130 C806,150 780,160 760,154 C744,150 736,136 740,120 Z"/>' + t(776, 180, 'Adrenal', 'pa-ts', 'middle') + arr('M770,160 C760,220 740,280 716,320') + t(752, 240, 'Aldosterone', 'pa-ts'));
     o += arr('M690,330 L640,330', 'na') + t(640, 350, 'Na⁺ reabsorbed', 'pa-ts', 'end');
     return { vb: '0 0 820 470', title: 'Sodium retention in cirrhosis', svg: o,
-      hooks: { 'h-loop': [460, 440, 528, 340], 'h-mra': [790, 400, 710, 334] } };
+      hooks: { 'h-loop': [460, 440, 528, 340], 'h-mra': [790, 400, 710, 334], 'h-enac': [610, 430, 694, 340],
+        'h-vaso': [310, 122, 256, 122], 'h-a1': [310, 158, 256, 130], 'h-alb': [310, 200, 256, 194] } };
   };
 
   /* ===================================================================== pancreas → duodenum */
@@ -353,8 +365,21 @@
     o += '<path class="pa-lead" d="M664,240 L702,240"/>';
     o += p('chol', '<path class="o-marker" d="M660,130 l-12,-8 l0,16 Z"/>');
     o += p('chol stone', '<path class="o-marker on2" d="M660,350 l-12,-8 l0,16 Z"/>' + arr('M652,146 C640,220 640,290 652,336', 'udca'));
-    return { vb: '0 0 830 440', title: 'Bile, cholesterol saturation and gallstones', svg: o,
-      hooks: { 'h-udca': [160, 240, 96, 100] } };
+    /* nuclear receptors (hepatocyte) */
+    o += p('fxr', pill(60, 214, 54, 'FXR', 'msg')) + p('ppar', pill(124, 214, 60, 'PPAR', 'msg')) + p('pxr', pill(190, 214, 54, 'PXR', 'msg'));
+    o += t(30, 244, 'Nuclear receptors reshape bile', 'pa-ts');
+    /* itch pathway */
+    o += p('itch', t(30, 318, 'Itch pathway', 'pa-tb') + '<path class="o-aff" d="M30,372 C110,352 190,392 300,366"/>' + t(30, 392, 'Skin sensory nerve', 'pa-ts') +
+      rec(110, 360, '', 'mrg', 0) + t(110, 340, 'MRGPRX4', 'pa-rec-t', 'middle') + rec(230, 378, '', 'mu', 0) + t(230, 410, 'μ-opioid', 'pa-rec-t', 'middle') +
+      pill(150, 438, 210, 'CNS: opioid & serotonin tone', 'msg') + t(170, 334, 'bile acids, LPA (autotaxin)', 'pa-ts'));
+    /* terminal ileum and enterohepatic circulation */
+    o += s('ileum', p('asbt', '<rect class="o-sb" x="30" y="494" width="300" height="44" rx="16"/>' + t(42, 560, 'Terminal ileum', 'pa-tb') + rec(200, 494, '', 'asbt', 0) + t(214, 486, 'ASBT (IBAT)', 'pa-rec-t')) +
+      '<g class="o-ba"><path d="M80,506 l8,-5 l8,5 l0,10 l-8,5 l-8,-5 Z"/><path d="M120,514 l8,-5 l8,5 l0,10 l-8,5 l-8,-5 Z"/></g>', 'Terminal ileum');
+    o += p('ehc', arr('M16,500 C4,420 4,300 26,196', 'bilearr') + t(22, 470, '95% of bile acids return', 'pa-ts') + t(22, 484, 'to the liver', 'pa-ts'));
+    o += arr('M330,516 L380,516') + t(388, 520, 'Not reabsorbed → colon (diarrhea)', 'pa-ts');
+    return { vb: '0 0 830 590', title: 'Bile, enterohepatic circulation and cholestatic itch', svg: o,
+      hooks: { 'h-udca': [300, 236, 96, 100], 'h-fxr': [60, 270, 60, 228], 'h-ppar': [124, 270, 124, 228], 'h-pxr': [190, 270, 190, 228],
+        'h-opant': [300, 330, 236, 372], 'h-ssri': [330, 450, 256, 440], 'h-ibat': [420, 470, 206, 500], 'h-bile': [440, 560, 128, 518] } };
   };
 
   /* ===================================================================== IBD master map */
@@ -422,7 +447,51 @@
     return { vb: '0 0 1200 760', title: 'IBD inflammatory cascade', svg: o,
       views: { master: '0 0 1200 760', mucosal: '0 0 960 470', cytokine: '90 180 680 290', traffic: '780 100 420 660', tnf: '0 476 400 284', jak: '386 476 404 284', biologic: '0 0 1200 760', small: '0 0 1200 760' },
       hooks: { 'h-asa': [100, 54, 140, 94], 'h-gc': [330, 610, 182, 650], 'h-bud': [320, 708, 200, 660], 'h-thio': [470, 410, 514, 318], 'h-mtx': [580, 410, 528, 320],
-        'h-tnf': [200, 540, 108, 558], 'h-a4b7': [1010, 200, 914, 258], 'h-p40': [380, 200, 398, 252], 'h-p19': [460, 420, 404, 358], 'h-jak': [480, 676, 486, 606], 'h-s1p': [1120, 560, 1052, 674] } };
+        'h-tnf': [200, 540, 108, 558], 'h-a4b7': [1010, 200, 914, 258], 'h-p40': [380, 200, 398, 252], 'h-p19': [460, 420, 404, 358], 'h-jak': [480, 676, 486, 606], 'h-s1p': [1120, 560, 1052, 674], 'h-cni': [690, 440, 566, 282] } };
+  };
+
+  /* ===================================================================== hepatocyte (liver drugs) */
+  ART.hepatocyte = function () {
+    var o = '';
+    o += '<rect class="o-cap" x="0" y="0" width="830" height="56"/>' + t(16, 34, 'Sinusoid: portal and arterial blood', 'pa-h');
+    o += s('liver', '<rect class="o-hep" x="110" y="80" width="470" height="390" rx="34"/>' + t(128, 108, 'Hepatocyte', 'pa-h'), 'Hepatocyte');
+    o += '<circle class="o-nucl" cx="220" cy="350" r="62"/>' + t(220, 434, 'Nucleus', 'pa-ts', 'middle');
+    o += p('napqi', pill(250, 160, 200, 'Acetaminophen → NAPQI', 'msg') + arr('M250,174 L250,194') + pill(250, 208, 160, 'Glutathione', 'msg') + t(250, 240, 'GSH neutralizes NAPQI (CYP2E1)', 'pa-ts', 'middle'));
+    o += p('hbv', node(196, 336, 14, '', '') + t(196, 318, 'cccDNA', 'pa-ts', 'middle') + arr('M232,326 C250,312 260,304 268,300') + pill(345, 300, 150, 'pgRNA → RT → DNA', 'msg') +
+      arr('M345,286 C345,220 340,120 346,62') + t(354, 270, 'HBV', 'pa-tb'));
+    o += p('thrb', rec(246, 370, '', 'thr', 0) + t(246, 400, 'THR-β', 'pa-rec-t', 'middle'));
+    o += p('hcv', '<rect class="o-cellbox" x="396" y="116" width="160" height="116" rx="14"/>' + pill(476, 140, 140, 'NS3/4A protease', 'msg') + pill(476, 172, 140, 'NS5A', 'msg') + pill(476, 204, 140, 'NS5B polymerase', 'msg') +
+      t(476, 250, 'HCV replication complex', 'pa-ts', 'middle'));
+    o += p('lipid', '<circle class="o-micelle" cx="480" cy="352" r="42"/>' + t(480, 356, 'Fat droplet', 'pa-ts', 'middle') + pill(440, 446, 210, 'Mitochondria: fat β-oxidation', 'msg'));
+    o += '<rect class="pa-panel" x="600" y="80" width="215" height="390" rx="16"/>';
+    o += p('ahinfl', t(614, 106, 'Alcohol-associated\nhepatitis', 'pa-h') + dots([[640, 160], [664, 176], [690, 156], [720, 178], [650, 196], [700, 200]], 'neut', 7) + t(614, 226, 'Neutrophil infiltrate', 'pa-ts') +
+      pill(708, 256, 186, 'NF-κB → IL-8, TNF', 'msg'));
+    o += t(614, 320, 'Whole-body effects', 'pa-tb') + t(614, 344, 'GLP-1: less appetite and', 'pa-ts') + t(614, 358, 'insulin resistance → less', 'pa-ts') + t(614, 372, 'fat delivered to the liver', 'pa-ts');
+    return { vb: '0 0 830 500', title: 'Drug targets inside the hepatocyte', svg: o,
+      hooks: { 'h-nac': [55, 160, 150, 160], 'h-hbv': [55, 290, 270, 298], 'h-thrb': [55, 380, 238, 372], 'h-hcv': [476, 36, 476, 116],
+        'h-glp1': [480, 486, 480, 460], 'h-ahs': [708, 36, 708, 160] } };
+  };
+
+  /* ===================================================================== eosinophilic esophagitis */
+  ART.eoe = function () {
+    var o = '';
+    o += '<rect class="o-lumen-col" x="0" y="0" width="830" height="70"/>' + t(16, 26, 'Esophageal lumen: food antigens', 'pa-h') + dots([[400, 40], [440, 52], [480, 36], [520, 50], [560, 40]], 'agn', 5);
+    var e = '';
+    for (var r = 0; r < 5; r++) for (var c = 0; c < 19; c++) e += '<rect class="o-epi" x="' + (c * 30 - (r % 2 ? 15 : 0)) + '" y="' + (70 + r * 30) + '" width="30" height="30"/>';
+    o += s('esophagus', '<clipPath id="pa-eoe-clip"><rect x="0" y="70" width="560" height="150"/></clipPath><g clip-path="url(#pa-eoe-clip)">' + e + '</g>', 'Esophageal epithelium');
+    o += p('epi', pill(300, 146, 170, 'Eotaxin-3 (CCL26)', 'msg'));
+    o += p('eos', dots([[100, 110], [180, 180], [440, 110], [500, 186], [60, 196]], 'eos', 8));
+    o += s('lamina', '<rect class="o-lp" x="0" y="220" width="560" height="210"/>' + t(16, 420, 'Lamina propria', 'pa-h'), 'Lamina propria');
+    o += p('th2', tcell(110, 300, 'Th2', 'th1') + dots([[170, 280], [190, 266], [180, 300]], 'il23', 6) + t(200, 262, 'IL-4, IL-13, IL-5', 'pa-ts') + arr('M180,286 C230,250 270,220 296,164'));
+    o += p('il4r', rec(330, 230, '', 'il4r', 0) + t(346, 262, 'IL-4Rα', 'pa-rec-t'));
+    o += '<path class="o-venule" d="M460,236 L460,420 L500,420 L500,236 Z"/>' + t(480, 446, 'Venule', 'pa-ts', 'middle');
+    o += p('eos', dots([[480, 300], [480, 360]], 'eos', 8) + arr('M468,290 C430,260 430,230 446,196'));
+    o += t(16, 240, 'Barrier loss (desmoglein-1, filaggrin ↓)', 'pa-ts');
+    o += '<rect class="pa-panel" x="580" y="80" width="235" height="350" rx="16"/>';
+    o += t(594, 108, 'Chronic inflammation', 'pa-h') + t(594, 140, '• Basal zone hyperplasia', 'pa-ts') + t(594, 162, '• Eosinophils ≥ 15/hpf', 'pa-ts') + t(594, 184, '• Fibrosis (TGF-β)', 'pa-ts') +
+      t(594, 206, '• Rings, furrows, narrow caliber', 'pa-ts') + t(594, 228, '• Strictures, food impaction', 'pa-ts');
+    return { vb: '0 0 830 470', title: 'Type 2 inflammation in eosinophilic esophagitis', svg: o,
+      hooks: { 'h-stc': [200, 36, 200, 96], 'h-pump': [430, 36, 360, 140], 'h-il4r': [330, 452, 332, 246] } };
   };
 
   window.PHARM_ART = ART;

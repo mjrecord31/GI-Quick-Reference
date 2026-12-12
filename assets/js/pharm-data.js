@@ -863,3 +863,636 @@
   /* map module scenes for structures used as explorer views */
   window.PHARM = { modules: MODULES, classes: CLASSES, drugs: DRUGS, structures: S };
 })();
+
+/* =====================================================================================
+   ADDITIONS (December 2026): drugs and classes that were missing from the first edition.
+   Same schema as above; merged into window.PHARM here so the original tables stay intact.
+   ===================================================================================== */
+(function () {
+  'use strict';
+  var P = window.PHARM, C = P.classes, G = P.drugs, M = P.modules, S = P.structures;
+  function mod(id) { return M.filter(function (m) { return m.id === id; })[0]; }
+  function addCls(modId, ids) { var m = mod(modId); ids.forEach(function (c) { if (m.classes.indexOf(c) < 0) m.classes.push(c); }); }
+  function addDrugs(cls, list) { list.forEach(function (d) { G[d[0]] = { name: d[1], cls: cls, note: d[2] }; if (C[cls].drugs.indexOf(d[0]) < 0) C[cls].drugs.push(d[0]); }); }
+  function insertModule(after, m) { var i = M.indexOf(mod(after)); M.splice(i + 1, 0, m); }
+
+  /* ---------------------------------------------------------------- extra drugs in existing classes */
+  addDrugs('ppi', [['dexlansoprazole', 'Dexlansoprazole', 'R-isomer of lansoprazole in a dual delayed-release capsule (two peaks); can be taken without regard to meals.']]);
+  addDrugs('h2ra', [['nizatidine', 'Nizatidine', 'Similar to famotidine; no CYP inhibition; renally cleared. Less widely available.']]);
+  addDrugs('d2pro', [['domperidone', 'Domperidone', 'Peripheral D2 antagonist that barely crosses the blood–brain barrier, so no tardive dyskinesia; but QT prolongation and sudden cardiac death. Not FDA-approved: US access only through an expanded-access (IND) program with ECG monitoring.']]);
+  addDrugs('motilin', [['azithromycin', 'Azithromycin', 'Also a motilin agonist with fewer drug interactions than erythromycin (no strong CYP3A4 inhibition); used off label for gastroparesis.']]);
+  addDrugs('ht4', [['tegaserod', 'Tegaserod', 'Partial 5-HT4 agonist for IBS-C in women under 65; withdrawn twice over ischemic events and withdrawn again from the US market in 2022 (commercial). Less selective than prucalopride.']]);
+  addDrugs('ht3', [
+    ['granisetron', 'Granisetron', 'Oral, IV or 7-day transdermal patch (useful for multi-day chemotherapy or patients who cannot swallow).'],
+    ['palonosetron', 'Palonosetron', 'Second-generation 5-HT3 antagonist: much longer half-life (~40 h) and higher receptor affinity; preferred for chemotherapy nausea. Least QT effect of the class.']]);
+  C.d2ae.name = 'D2 antagonist antiemetics (phenothiazines, butyrophenones)';
+  addDrugs('d2ae', [
+    ['haloperidol', 'Haloperidol', 'Butyrophenone: low-dose (0.5–2 mg) for refractory nausea in palliative care, opioid-induced nausea and cannabinoid hyperemesis. EPS and QT risk.'],
+    ['droperidol', 'Droperidol', 'Butyrophenone used IV for post-operative and ED nausea; boxed warning for QT prolongation (get an ECG).'],
+    ['metoclopramide-ae', 'Metoclopramide (antiemetic)', 'Central D2 blockade at the CTZ plus prokinetic action; see the motility module for tardive dyskinesia risk.']]);
+  addDrugs('h1', [
+    ['meclizine', 'Meclizine', 'H1 antihistamine with anticholinergic action for vertigo and motion sickness; less sedating than promethazine.'],
+    ['dimenhydrinate', 'Dimenhydrinate', 'Diphenhydramine salt for motion sickness; sedating and anticholinergic.'],
+    ['doxylamine', 'Doxylamine–pyridoxine', 'First-line drug for nausea and vomiting of pregnancy (FDA category: no fetal risk shown); delayed-release, taken at bedtime.']]);
+  addDrugs('nk1', [
+    ['fosaprepitant', 'Fosaprepitant', 'IV prodrug of aprepitant, single dose on day 1 of chemotherapy. Moderate CYP3A4 inhibitor (raises dexamethasone levels).'],
+    ['rolapitant', 'Rolapitant', 'Very long half-life (~7 days); no CYP3A4 inhibition but inhibits CYP2D6.']]);
+  addDrugs('osmotic', [['magcitrate', 'Magnesium citrate', 'Saline osmotic laxative (works in 30 min–6 h); used for bowel preparation. Avoid in CKD (hypermagnesemia).']]);
+  addDrugs('mra', [['eplerenone', 'Eplerenone', 'Selective MRA without antiandrogenic effects: use when spironolactone causes painful gynecomastia. Less studied in cirrhotic ascites.']]);
+  addDrugs('loop', [
+    ['bumetanide', 'Bumetanide', 'About 40× more potent than furosemide (1 mg ≈ 40 mg furosemide) with more reliable oral absorption.'],
+    ['torsemide', 'Torsemide', 'Long-acting loop diuretic with ~80–100% oral bioavailability; once-daily dosing.']]);
+  addDrugs('asa', [['mesalamine-rectal', 'Mesalamine suppository / enema', 'Topical 5-ASA: suppository (1 g) for proctitis, enema for left-sided colitis. Rectal mesalamine is more effective than rectal steroids and adds to oral 5-ASA.']]);
+  addDrugs('budes', [['budesonide-foam', 'Budesonide rectal foam', 'Topical steroid for distal UC (to ~40 cm) with low systemic effect; second choice after rectal mesalamine.']]);
+  addDrugs('tnf', [['infliximab-sc', 'Infliximab SC (CT-P13)', 'Subcutaneous infliximab biosimilar for maintenance after IV induction (every 2 weeks). Biosimilars of infliximab and adalimumab are interchangeable in practice and lower cost.']]);
+  addDrugs('sst', [['lanreotide', 'Lanreotide', 'Long-acting somatostatin analog (monthly deep SC) used for neuroendocrine tumors and refractory angioectasia bleeding.']]);
+  C.sst.uses = C.sst.uses.concat(['Recurrent angioectasia (small-bowel vascular malformation) bleeding (off label)', 'Refractory secretory diarrhea, high-output ostomy, dumping syndrome']);
+  C.heLact.drugs.push('lactitol');
+  G.lactitol = { name: 'Lactitol', cls: 'heLact', note: 'Non-absorbable disaccharide alternative to lactulose (Europe; approved in the US for chronic constipation). Similar efficacy for HE, better taste.' };
+  C.rifax.uses = C.rifax.uses.concat(['IBS with diarrhea (550 mg three times daily for 14 days; can be repeated)', 'Small intestinal bacterial overgrowth (off label)', 'Travelers\' diarrhea (non-invasive E. coli)']);
+
+  /* ---------------------------------------------------------------- new classes */
+  var N = {};
+  /* ===== acid / H. pylori ===== */
+  N.pcab = { name: 'Potassium-competitive acid blocker', short: 'P-CAB', sys: 'acid', scene: 'gland', hook: 'h-pcab', hl: ['pump', 'acid', 'parietal'],
+    loc: 'parietal', chain: ['Vonoprazan', 'Parietal cell (secretory canaliculus)', 'K⁺-binding site of the H⁺/K⁺ ATPase (reversible, competitive)', 'Fast, potent, long acid suppression independent of meals', 'Erosive esophagitis healing; H. pylori dual and triple therapy'],
+    target: 'H⁺/K⁺ ATPase: reversible, K⁺-competitive inhibition',
+    mech: 'Vonoprazan is a stable base that concentrates in the acidic canaliculus and blocks K⁺ from binding the pump. Unlike PPIs it needs no acid activation and inhibits resting as well as active pumps.',
+    phys: 'Full effect from the first dose, intragastric pH > 4 for most of 24 h, and little meal dependence or CYP2C19 variability.',
+    uses: ['Healing and maintenance of erosive esophagitis (especially LA grade C/D)', 'Heartburn in non-erosive reflux disease', 'H. pylori eradication: vonoprazan–amoxicillin dual therapy or vonoprazan triple therapy'],
+    pearl: 'Higher pH makes amoxicillin and clarithromycin more stable and more active, which is why vonoprazan-based H. pylori regimens outperform PPI-based ones.',
+    board: 'P-CABs and PPIs share a target (H⁺/K⁺ ATPase) but not a mechanism: PPIs bind covalently and need activation by acid; P-CABs compete with K⁺ and work immediately.',
+    ae: ['Diarrhea, abdominal distension', 'Hypergastrinemia (more than PPIs)', 'Class concerns shared with PPIs (C. difficile, enteric infections)', 'CYP3A4 interactions (it is metabolized by CYP3A4)'],
+    q: { q: 'Why does vonoprazan not need to be taken before a meal?', a: 'It does not require acid activation and blocks resting as well as active pumps by competing with K⁺.' },
+    pitfall: 'Do not assume all acid suppressors are interchangeable for H. pylori testing: stop vonoprazan, like PPIs, 2 weeks before a breath or stool antigen test.',
+    drugs: [] };
+  N.miso = { name: 'Prostaglandin E1 analog', short: 'PG', sys: 'acid', scene: 'gland', hook: 'h-miso', hl: ['ulcer'],
+    loc: 'mucosa', chain: ['Misoprostol', 'Gastric mucosa (surface cells and parietal cells)', 'Prostaglandin EP receptors', 'More mucus, bicarbonate and blood flow; less acid', 'Prevents NSAID-induced ulcers'],
+    target: 'Prostaglandin E (EP3 on parietal cells; EP receptors on surface epithelium)',
+    mech: 'Replaces the prostaglandins that NSAIDs deplete through COX-1 inhibition. EP3 activation on parietal cells lowers cAMP and acid secretion; surface effects restore mucus, bicarbonate and mucosal blood flow.',
+    phys: 'Restores mucosal defense rather than only lowering acid, so it prevents gastric and duodenal NSAID ulcers.',
+    uses: ['Prevention of NSAID-induced gastric ulcers in high-risk patients', 'Obstetric and gynecologic uses (labor induction, medical abortion, postpartum hemorrhage)'],
+    pearl: 'Full dose (200 µg four times daily) works but causes diarrhea in many patients; a PPI is usually preferred for NSAID ulcer prevention.',
+    board: 'Contraindicated in pregnancy (uterine contractions, abortion). Women of child-bearing age need contraception and a negative pregnancy test.',
+    ae: ['Diarrhea and cramps (dose-related)', 'Uterine contractions, abortion, birth defects', 'Uterine bleeding'],
+    q: { q: 'How does misoprostol prevent NSAID ulcers?', a: 'It replaces the prostaglandins depleted by COX-1 inhibition, restoring mucus, bicarbonate and blood flow and reducing acid secretion.' },
+    pitfall: 'Never give to a pregnant patient; counsel on contraception.',
+    drugs: [] };
+  N.hpabx = { name: 'H. pylori antibiotics', short: 'Hp Abx', sys: 'hp', scene: 'gland', hook: 'h-hpabx', hl: ['hp'],
+    loc: 'mucosa', chain: ['Amoxicillin + clarithromycin, metronidazole, tetracycline, levofloxacin or rifabutin', 'Gastric mucus layer and epithelial surface', 'H. pylori cell wall, ribosome, DNA and RNA polymerase', 'Eradication of the infection', 'Ulcer healing and prevention, MALT lymphoma regression, lower gastric cancer risk'],
+    target: 'H. pylori: penicillin-binding proteins (amoxicillin), 23S rRNA (clarithromycin), DNA (metronidazole), 30S ribosome (tetracycline), DNA gyrase (levofloxacin), RNA polymerase (rifabutin)',
+    mech: 'H. pylori lives under the mucus on the epithelium, protected by urease, which buffers acid. Antibiotics are most active when gastric pH is high, so every regimen combines two or three antibiotics with a PPI or vonoprazan for 14 days.',
+    phys: 'Eradication lets peptic ulcers heal and stop recurring and halts progression of gastritis toward atrophy and intestinal metaplasia.',
+    uses: ['First line (ACG 2024): bismuth quadruple therapy (PPI, bismuth, tetracycline, metronidazole) for 14 days', 'Alternatives: rifabutin triple (Talicia), vonoprazan–amoxicillin dual, vonoprazan–amoxicillin–clarithromycin (only if clarithromycin susceptibility is known)', 'Salvage: choose by prior exposure and susceptibility testing; levofloxacin triple if susceptible'],
+    pearl: 'Ask about any previous macrolide or quinolone exposure: resistance is driven by prior use, and clarithromycin triple therapy should not be given empirically in the US.',
+    board: 'Always confirm eradication with a urea breath test, stool antigen or biopsy at least 4 weeks after antibiotics and 2 weeks after stopping acid suppression.',
+    ae: ['Metronidazole: metallic taste, disulfiram-like reaction with alcohol, neuropathy', 'Tetracycline: avoid in pregnancy and children; photosensitivity', 'Clarithromycin: QT prolongation, CYP3A4 interactions', 'Amoxicillin: rash, allergy', 'Rifabutin: orange urine, myelosuppression, drug interactions', 'C. difficile infection'],
+    q: { q: 'A patient with penicillin allergy needs H. pylori treatment. Which regimen avoids amoxicillin?', a: 'Bismuth quadruple therapy (PPI, bismuth, tetracycline, metronidazole); consider penicillin-allergy testing, since most labeled allergies are not real.' },
+    pitfall: 'Testing too soon or while on a PPI gives false-negative results; time the test of cure correctly.',
+    drugs: [] };
+  /* ===== motility, emesis ===== */
+  N.glp1 = { name: 'GLP-1 receptor agonists', short: 'GLP-1', sys: 'motility', scene: 'motility', hook: 'h-glp1', hl: ['empty'],
+    loc: 'stomach', chain: ['Semaglutide / liraglutide / tirzepatide (GLP-1/GIP)', 'Brainstem satiety centers, vagal afferents, pancreatic β cells and stomach', 'GLP-1 receptor (agonist)', 'Slower gastric emptying, less appetite, more glucose-dependent insulin', 'Type 2 diabetes, obesity, MASH (semaglutide)'],
+    target: 'GLP-1 receptor (tirzepatide also GIP receptor)',
+    mech: 'Long-acting analogs of the incretin GLP-1 act on the hypothalamus and brainstem to reduce appetite, on vagal pathways to slow gastric emptying, and on β cells to raise glucose-dependent insulin release.',
+    phys: 'Delayed gastric emptying (strongest early and after dose increases), early satiety, weight loss of 15–20%, less hepatic fat and inflammation.',
+    uses: ['Type 2 diabetes', 'Obesity', 'MASH with F2–F3 fibrosis (semaglutide, FDA 2025)', 'Cardiovascular and kidney risk reduction'],
+    pearl: 'Nausea, vomiting and constipation are the commonest effects; titrate slowly and eat smaller meals. They can unmask or mimic gastroparesis.',
+    board: 'Retained food at endoscopy: multisociety guidance suggests a liquid diet for 24 h before sedated procedures rather than routinely stopping the drug; consider holding a weekly dose in high-risk patients.',
+    ae: ['Nausea, vomiting, diarrhea, constipation', 'Retained gastric contents and aspiration risk at sedation', 'Gallstones (rapid weight loss)', 'Pancreatitis (association)', 'Contraindicated with personal or family history of medullary thyroid cancer or MEN2'],
+    q: { q: 'Why might a patient on semaglutide have food in the stomach after an overnight fast?', a: 'GLP-1 receptor agonists slow gastric emptying through vagal and central pathways.' },
+    pitfall: 'Ask about weekly injections before endoscopy and sedation.',
+    drugs: [] };
+  N.mara = { name: 'Atypical antipsychotic antiemetic', short: 'OLZ', sys: 'emesis', scene: 'emesis', hook: 'h-olz', hl: ['ctz', 'd2', 'ht3'],
+    loc: 'ctz', chain: ['Olanzapine', 'Chemoreceptor trigger zone and vomiting center', 'D2, 5-HT2C, 5-HT3, H1 and muscarinic receptors (antagonist)', 'Blocks several emetic inputs at once', 'Chemotherapy-induced nausea (acute and delayed); refractory nausea in palliative care'],
+    target: 'Multiple receptors: dopamine D2, serotonin 5-HT2C/5-HT3, histamine H1, muscarinic',
+    mech: 'One drug blocks several of the neurotransmitters that drive the vomiting reflex, which is why it works for delayed and breakthrough nausea where single-receptor drugs fail.',
+    phys: 'Less nausea (not only vomiting) during the delayed phase of chemotherapy; sedation helps sleep.',
+    uses: ['Highly emetogenic chemotherapy: 4-drug regimen with NK1 antagonist, 5-HT3 antagonist and dexamethasone', 'Breakthrough chemotherapy nausea', 'Palliative care nausea'],
+    pearl: '5 mg at bedtime works as well as 10 mg with less sedation.',
+    board: 'Olanzapine added to standard triple therapy improved nausea control for highly emetogenic chemotherapy (NCCN and ASCO recommend the 4-drug regimen).',
+    ae: ['Sedation', 'Weight gain, hyperglycemia (with long-term use)', 'Orthostatic hypotension', 'Anticholinergic effects', 'Rare EPS'],
+    q: { q: 'Why is olanzapine effective for delayed chemotherapy nausea?', a: 'It blocks several emetic receptors at once (D2, 5-HT2C, 5-HT3, H1, muscarinic).' },
+    pitfall: 'Avoid combining with IV benzodiazepines in older patients (oversedation, respiratory depression).',
+    drugs: [] };
+  N.cortem = { name: 'Corticosteroid antiemetic', short: 'Dex', sys: 'emesis', scene: 'emesis', hook: 'h-dex', hl: ['nts', 'ec'],
+    loc: 'nts', chain: ['Dexamethasone', 'Brainstem and gut (mechanism not fully known)', 'Glucocorticoid receptor', 'Less prostaglandin and serotonin release; enhances other antiemetics', 'Chemotherapy and post-operative nausea'],
+    target: 'Glucocorticoid receptor',
+    mech: 'Probably reduces prostaglandin synthesis and serotonin release in the gut and acts centrally on the vomiting network. It adds to 5-HT3 and NK1 antagonists rather than working alone.',
+    phys: 'Better control of acute and especially delayed chemotherapy nausea; fewer post-operative vomiting episodes.',
+    uses: ['Chemotherapy-induced nausea (combination regimens)', 'Post-operative nausea prophylaxis (4–8 mg at induction)', 'Nausea from raised intracranial pressure or bowel obstruction in palliative care'],
+    pearl: 'NK1 antagonists (aprepitant, fosaprepitant) raise dexamethasone levels: lower the oral dexamethasone dose when combining.',
+    board: 'Dexamethasone is the corticosteroid of choice because it has almost no mineralocorticoid effect.',
+    ae: ['Hyperglycemia', 'Insomnia, mood change', 'Perineal burning with fast IV push', 'Infection risk with repeated courses'],
+    q: { q: 'Which drug interaction raises dexamethasone exposure in antiemetic regimens?', a: 'CYP3A4 inhibition by aprepitant or fosaprepitant.' },
+    pitfall: 'Watch glucose in diabetes, especially on multi-day schedules.',
+    drugs: [] };
+  N.cb1 = { name: 'Cannabinoid receptor agonists', short: 'CB1', sys: 'emesis', scene: 'emesis', hook: 'h-cb1', hl: ['nts'],
+    loc: 'nts', chain: ['Dronabinol / nabilone', 'Dorsal vagal complex (NTS) and higher centers', 'CB1 receptor (agonist)', 'Inhibits emetic neurotransmission; stimulates appetite', 'Refractory chemotherapy nausea; AIDS anorexia'],
+    target: 'Cannabinoid CB1 receptor',
+    mech: 'Synthetic THC (dronabinol) or a THC analog (nabilone) activates presynaptic CB1 receptors in the brainstem and reduces release of emetic transmitters.',
+    phys: 'Less nausea and vomiting, more appetite; psychoactive effects limit dosing.',
+    uses: ['Chemotherapy nausea not controlled by standard drugs', 'Anorexia with weight loss in AIDS (dronabinol)'],
+    pearl: 'Chronic heavy cannabis use causes the opposite: cannabinoid hyperemesis syndrome (cyclic vomiting relieved by hot showers). Treatment is stopping cannabis; haloperidol and topical capsaicin help acutely.',
+    board: 'Cannabinoid hyperemesis syndrome is a paradoxical effect of chronic CB1 stimulation; standard antiemetics often fail.',
+    ae: ['Dizziness, euphoria or dysphoria', 'Somnolence', 'Tachycardia, orthostatic hypotension', 'Misuse potential'],
+    q: { q: 'A daily cannabis user has cyclic vomiting relieved by hot showers. Diagnosis and treatment?', a: 'Cannabinoid hyperemesis syndrome; cannabis cessation (haloperidol or topical capsaicin for acute episodes).' },
+    pitfall: 'Do not escalate cannabinoids in a patient whose vomiting may be cannabinoid hyperemesis.',
+    drugs: [] };
+  /* ===== constipation, diarrhea, IBS ===== */
+  N.pamora = { name: 'Peripherally acting μ-opioid antagonists', short: 'PAMORA', sys: 'constip', scene: 'wall', hook: 'h-pam', hl: ['mu', 'mp', 'muscle'],
+    loc: 'ens', chain: ['Methylnaltrexone / naloxegol / naldemedine', 'Enteric neurons (myenteric and submucosal plexus)', 'μ-opioid receptor in the gut (antagonist; does not cross the blood–brain barrier)', 'Restores propulsion and secretion blocked by opioids', 'Opioid-induced constipation without losing analgesia'],
+    target: 'Peripheral μ-opioid receptors',
+    mech: 'Opioids act on enteric μ receptors to stop peristalsis and fluid secretion. PAMORAs are charged or PEGylated so they stay outside the brain and reverse only the gut effect.',
+    phys: 'Faster transit and more spontaneous bowel movements (methylnaltrexone SC often works within 30–60 minutes).',
+    uses: ['Opioid-induced constipation after laxatives fail (cancer and non-cancer pain)', 'Methylnaltrexone SC in palliative care'],
+    pearl: 'Stop other maintenance laxatives when starting, then add back if needed; abdominal cramping is common at first.',
+    board: 'Contraindicated in known or suspected mechanical bowel obstruction (perforation risk). Loperamide is the reverse idea: a peripheral μ agonist used to slow the gut.',
+    ae: ['Abdominal pain, cramping, flatulence', 'Diarrhea', 'GI perforation (rare; avoid with obstruction or diseases of the bowel wall)', 'Opioid withdrawal symptoms in patients with a leaky blood–brain barrier'],
+    q: { q: 'Why does naloxegol not reverse opioid analgesia?', a: 'It is a PEGylated naloxone derivative that is a P-glycoprotein substrate and does not cross the blood–brain barrier.' },
+    pitfall: 'Rule out obstruction before the first dose.',
+    drugs: [] };
+  N.soft = { name: 'Stool softener (surfactant)', short: 'Soft', sys: 'constip', scene: 'wall', hook: 'h-soft', hl: ['water', 'lumen'],
+    loc: 'colon', chain: ['Docusate', 'Colonic lumen (stool)', 'Stool surface tension (detergent)', 'Water and fat mix into stool', 'Little benefit for constipation in trials'],
+    target: 'Stool surface tension (no receptor)',
+    mech: 'An anionic surfactant that lowers surface tension so water can penetrate hard stool.',
+    phys: 'In theory softer stool; randomized trials show no meaningful benefit over placebo.',
+    uses: ['Often prescribed to avoid straining (post-MI, post-operative, hemorrhoids), but evidence is weak'],
+    pearl: 'Deprescribe: docusate adds pill burden without benefit. Use polyethylene glycol or senna instead.',
+    board: 'In hospital, docusate is one of the commonest low-value prescriptions; PEG and stimulant laxatives are evidence-based.',
+    ae: ['Cramping, diarrhea', 'Can increase absorption of mineral oil'],
+    q: { q: 'Is docusate effective for chronic constipation?', a: 'No; trials show no meaningful benefit over placebo.' },
+    pitfall: 'Do not rely on docusate alone for opioid-induced constipation.',
+    drugs: [] };
+  N.alpha2 = { name: 'α2-adrenergic agonist', short: 'α2', sys: 'diarrhea', scene: 'wall', hook: 'h-a2', hl: ['na', 'water'],
+    loc: 'colonocyte', chain: ['Clonidine', 'Enterocytes and enteric neurons', 'α2-adrenergic receptor (agonist)', 'More Na⁺ and water absorption, less secretion, slower transit', 'Diabetic diarrhea, high-output ostomy, opioid withdrawal diarrhea'],
+    target: 'α2-adrenergic receptors in the gut',
+    mech: 'Diabetic autonomic neuropathy removes the sympathetic (α2) drive that normally promotes absorption. Clonidine replaces it, increasing NaCl absorption and slowing motility.',
+    phys: 'Less stool water and frequency.',
+    uses: ['Diabetic diarrhea (autonomic neuropathy)', 'High-output ileostomy or short bowel (adjunct)', 'Opioid withdrawal symptoms'],
+    pearl: 'A transdermal patch gives steady levels; check orthostatic blood pressure because these patients often have autonomic neuropathy.',
+    board: 'Diabetic diarrhea is often nocturnal and may have fecal incontinence; also check for SIBO, celiac disease, metformin and pancreatic insufficiency.',
+    ae: ['Hypotension, orthostasis', 'Sedation, dry mouth', 'Rebound hypertension if stopped suddenly'],
+    q: { q: 'How does clonidine reduce diabetic diarrhea?', a: 'It stimulates enterocyte α2 receptors to increase salt and water absorption and slows transit.' },
+    pitfall: 'Taper rather than stop abruptly.',
+    drugs: [] };
+  N.glp2 = { name: 'GLP-2 analog', short: 'GLP-2', sys: 'diarrhea', scene: 'wall', hook: 'h-glp2', hl: ['lumen'],
+    loc: 'mucosa', chain: ['Teduglutide', 'Small-bowel mucosa', 'GLP-2 receptor (agonist)', 'Villus growth and deeper crypts → more absorptive surface', 'Less parenteral support in short bowel syndrome'],
+    target: 'Glucagon-like peptide-2 receptor',
+    mech: 'GLP-2 is released by L cells and is trophic for the intestinal mucosa. Teduglutide, a DPP-4-resistant analog, increases villus height, crypt depth and blood flow and slows gastric emptying.',
+    phys: 'Greater intestinal absorption of fluid and nutrients; many patients reduce or stop parenteral nutrition.',
+    uses: ['Short bowel syndrome dependent on parenteral support (adults and children)'],
+    pearl: 'Colonoscopy is required before starting and periodically after (it can promote growth of polyps).',
+    board: 'GLP-2 is the trophic incretin (gut growth); GLP-1 is the metabolic incretin (insulin, satiety).',
+    ae: ['Abdominal pain, distension', 'Stoma enlargement', 'Colorectal polyps or neoplasia growth', 'Bowel obstruction', 'Fluid overload as absorption improves', 'Gallbladder and pancreatic disease'],
+    q: { q: 'Why is a colonoscopy needed before teduglutide?', a: 'It is a mucosal growth factor and may accelerate growth of polyps or cancer.' },
+    pitfall: 'Reduce parenteral fluids as absorption improves to avoid overload.',
+    drugs: [] };
+  N.mixop = { name: 'Mixed opioid receptor modulator', short: 'μκ/δ', sys: 'ibs', scene: 'wall', hook: 'h-mu', hl: ['mu', 'mp', 'aff'],
+    loc: 'ens', chain: ['Eluxadoline', 'Enteric neurons', 'μ and κ opioid receptors (agonist), δ receptor (antagonist)', 'Slower transit and less pain without as much constipation', 'IBS with diarrhea'],
+    target: 'Enteric opioid receptors (μ, κ agonist; δ antagonist)',
+    mech: 'μ agonism slows transit and secretion; κ agonism reduces visceral pain; δ antagonism blunts the constipating effect of unopposed μ agonism. Minimal systemic absorption.',
+    phys: 'Firmer stools, less urgency and abdominal pain.',
+    uses: ['IBS-D in adults'],
+    pearl: 'Contraindicated without a gallbladder: sphincter of Oddi spasm causes pancreatitis.',
+    board: 'Avoid with prior cholecystectomy, alcohol use of more than 3 drinks a day, pancreatitis, severe liver impairment or biliary obstruction.',
+    ae: ['Constipation', 'Nausea, abdominal pain', 'Pancreatitis and sphincter of Oddi spasm'],
+    q: { q: 'Which history makes eluxadoline contraindicated?', a: 'Cholecystectomy (risk of sphincter of Oddi spasm and pancreatitis).' },
+    pitfall: 'Always ask about the gallbladder before prescribing.',
+    drugs: [] };
+  N.ht3ibs = { name: '5-HT3 antagonist for IBS-D', short: '5-HT3', sys: 'ibs', scene: 'wall', hook: 'h-ht3w', hl: ['aff', 'ht3w'],
+    loc: 'ens', chain: ['Alosetron (also ondansetron off label)', 'Enteric and visceral afferent neurons', '5-HT3 receptor (antagonist)', 'Slower colonic transit, less secretion and less visceral pain', 'Severe IBS with diarrhea'],
+    target: 'Serotonin 5-HT3 receptor (ligand-gated ion channel)',
+    mech: 'Serotonin from enterochromaffin cells activates 5-HT3 receptors on enteric and afferent neurons to drive secretion, propulsion and pain signaling. Blocking them slows the colon and dulls visceral sensation.',
+    phys: 'Fewer, firmer stools and less urgency.',
+    uses: ['Severe IBS-D in women not responding to other therapy (alosetron, restricted program)', 'Ondansetron is used off label for IBS-D'],
+    pearl: 'Start alosetron at 0.5 mg twice daily and stop at once if constipation or rectal bleeding develops.',
+    board: 'Alosetron carries a boxed warning for ischemic colitis and serious complications of constipation.',
+    ae: ['Constipation (can be severe)', 'Ischemic colitis', 'Abdominal discomfort'],
+    q: { q: 'What serious adverse effect led to restrictions on alosetron?', a: 'Ischemic colitis and severe constipation complications.' },
+    pitfall: 'Do not use in constipation-predominant or mixed IBS.',
+    drugs: [] };
+  N.tca = { name: 'Gut–brain neuromodulators (tricyclics)', short: 'TCA', sys: 'ibs', scene: 'wall', hook: 'h-tca', hl: ['aff'],
+    loc: 'aff', chain: ['Amitriptyline / nortriptyline / desipramine', 'Spinal cord and brain (descending pain pathways); enteric neurons', 'Serotonin and norepinephrine reuptake; muscarinic and H1 receptors', 'Less visceral pain perception; slower transit (anticholinergic)', 'IBS pain, functional dyspepsia, gastroparesis symptoms'],
+    target: 'SERT and NET (reuptake inhibition); muscarinic M receptors',
+    mech: 'Low doses strengthen descending inhibitory pain pathways (more norepinephrine and serotonin), reducing visceral hypersensitivity. Anticholinergic effects slow transit.',
+    phys: 'Less abdominal pain and better global symptoms, independent of any mood effect at these low doses.',
+    uses: ['IBS with pain (especially IBS-D)', 'Functional dyspepsia (amitriptyline)', 'Gastroparesis-like nausea and fullness (nortriptyline evidence mixed)', 'Centrally mediated abdominal pain'],
+    pearl: 'Start at 10–25 mg at bedtime and explain that it is used as a pain modulator, not for depression; benefit takes 4–8 weeks.',
+    board: 'Tricyclics constipate (anticholinergic), so prefer them in IBS-D; SSRIs can help IBS-C and anxiety but have less effect on pain.',
+    ae: ['Dry mouth, constipation, urinary retention', 'Sedation, weight gain', 'QT prolongation, arrhythmia in overdose', 'Orthostatic hypotension'],
+    q: { q: 'Which IBS subtype is best suited to a tricyclic antidepressant?', a: 'IBS with diarrhea and pain (TCAs are constipating).' },
+    pitfall: 'Secondary amines (nortriptyline, desipramine) have fewer anticholinergic effects in older patients.',
+    drugs: [] };
+  N.pepmint = { name: 'Peppermint oil (smooth-muscle relaxant)', short: 'Mint', sys: 'ibs', scene: 'wall', hook: 'h-m3', hl: ['muscle'],
+    loc: 'muscle', chain: ['Peppermint oil (enteric-coated)', 'Intestinal smooth muscle', 'L-type calcium channels (blocked by menthol); TRPM8', 'Smooth-muscle relaxation; less visceral sensitivity', 'IBS pain and bloating'],
+    target: 'Smooth-muscle L-type Ca²⁺ channels',
+    mech: 'Menthol blocks calcium entry into smooth muscle and activates TRPM8 channels on sensory nerves, relaxing spasm and reducing pain.',
+    phys: 'Less cramping and global IBS symptoms.',
+    uses: ['IBS symptoms, especially pain and spasm (ACG 2021: conditional recommendation)'],
+    pearl: 'Use enteric-coated or small-intestinal-release capsules to avoid heartburn.',
+    board: 'Peppermint relaxes the LES too, so it can worsen reflux.',
+    ae: ['Heartburn', 'Nausea', 'Perianal burning'],
+    q: { q: 'Why can peppermint oil worsen GERD?', a: 'It relaxes smooth muscle including the lower esophageal sphincter.' },
+    pitfall: 'Avoid in active reflux unless enteric coated.',
+    drugs: [] };
+  N.antifoam = { name: 'Antifoaming agent', short: 'Foam', sys: 'ibs', scene: 'wall', hook: 'h-gas', hl: ['gas'],
+    loc: 'colon', chain: ['Simethicone', 'Gut lumen', 'Surface tension of gas bubbles', 'Small bubbles coalesce and pass more easily', 'Gas and bloating; better endoscopic views'],
+    target: 'Gas-bubble surface tension (no receptor)',
+    mech: 'An inert silicone polymer that lowers surface tension so foamy bubbles merge into larger pockets that are belched or passed.',
+    phys: 'Modest symptom relief at best; its clearest benefit is removing bubbles during endoscopy and capsule studies.',
+    uses: ['Bloating and gas (limited evidence)', 'Added to bowel preparation or flushed through the scope to improve visualization'],
+    pearl: 'Bubbles hide small lesions: simethicone in the bowel preparation improves adenoma detection in some studies.',
+    board: 'Not absorbed, so safe in pregnancy and infancy; does not treat the cause of bloating (consider SIBO, constipation, pelvic floor dysfunction).',
+    ae: ['None significant', 'Can deposit in endoscope channels if not cleaned properly'],
+    q: { q: 'What is the most useful clinical role of simethicone?', a: 'Removing bubbles to improve mucosal views during endoscopy.' },
+    pitfall: 'Do not let it substitute for evaluating persistent bloating.',
+    drugs: [] };
+  /* ===== C. difficile ===== */
+  N.cdiabx = { name: 'C. difficile antibiotics', short: 'CDI Abx', sys: 'cdi', scene: 'wall', hook: 'h-cdiabx', hl: ['bact', 'lumen'],
+    loc: 'colon', chain: ['Fidaxomicin / oral vancomycin', 'Colonic lumen', 'C. difficile RNA polymerase (fidaxomicin) or cell wall synthesis (vancomycin)', 'Kills vegetative C. difficile; fidaxomicin spares more of the normal flora', 'Cure of C. difficile infection; fewer recurrences with fidaxomicin'],
+    target: 'C. difficile RNA polymerase (fidaxomicin, narrow spectrum); peptidoglycan synthesis (vancomycin)',
+    mech: 'Both stay in the gut lumen after oral dosing. Fidaxomicin is narrow spectrum and also suppresses toxin and spore production; vancomycin is broader and disrupts more of the protective microbiota.',
+    phys: 'Diarrhea resolves; recurrence depends on how quickly protective flora (and secondary bile acids) recover.',
+    uses: ['Initial CDI: fidaxomicin 200 mg twice daily or vancomycin 125 mg four times daily for 10 days', 'Recurrence: fidaxomicin (standard or extended pulsed) or vancomycin taper and pulse', 'Fulminant CDI: vancomycin 500 mg four times daily orally or by tube ± rectal vancomycin, plus IV metronidazole'],
+    pearl: 'IV vancomycin does not reach the colon; oral vancomycin is not absorbed. Metronidazole is now only for fulminant disease (IV) or when nothing else is available.',
+    board: 'Severe CDI: WBC ≥ 15,000/µL or creatinine > 1.5 mg/dL. Fulminant: hypotension, shock, ileus or megacolon.',
+    ae: ['Nausea, abdominal pain', 'Vancomycin-resistant Enterococcus selection (oral vancomycin)', 'Cost (fidaxomicin)'],
+    q: { q: 'Why does IV vancomycin not treat C. difficile colitis?', a: 'It is not excreted into the colonic lumen; oral vancomycin is required.' },
+    pitfall: 'Stop the inciting antibiotic and acid suppression when possible; do not test formed stool or test for cure.',
+    drugs: [] };
+  N.bezlo = { name: 'Anti-toxin B antibody', short: 'Anti-TcdB', sys: 'cdi', scene: 'wall', hook: 'h-bezlo', hl: ['toxin'],
+    loc: 'colon', chain: ['Bezlotoxumab (discontinued 2025)', 'Colonic mucosa', 'C. difficile toxin B (neutralizing antibody)', 'Toxin cannot bind and damage colonocytes', 'Fewer recurrences in high-risk patients'],
+    target: 'C. difficile toxin B (TcdB)',
+    mech: 'A single IV infusion of a monoclonal antibody given with standard antibiotics neutralizes toxin B during the weeks when the microbiota is recovering.',
+    phys: 'Reduced recurrence (MODIFY trials: ~17% vs 28%) without killing bacteria.',
+    uses: ['Previously: prevention of recurrence in high-risk patients (age ≥ 65, immunocompromise, severe CDI, prior recurrence)'],
+    pearl: 'Production stopped in January 2025 for commercial reasons; recurrence prevention now relies on fidaxomicin and microbiome therapies.',
+    board: 'Toxins A and B glucosylate Rho GTPases, disrupting the cytoskeleton and tight junctions → colitis and pseudomembranes.',
+    ae: ['Infusion reactions', 'Heart failure exacerbation (use with caution in HF)'],
+    q: { q: 'What did bezlotoxumab target?', a: 'C. difficile toxin B.' },
+    pitfall: 'Historical entry: check current availability.',
+    drugs: [] };
+  N.fmt = { name: 'Microbiome restoration therapies', short: 'Microbiome', sys: 'cdi', scene: 'wall', hook: 'h-fmt', hl: ['bact'],
+    loc: 'colon', chain: ['Fecal microbiota (live-jslm, rectal) / fecal microbiota spores (live-brpk, oral) / FMT', 'Colonic lumen', 'Restored commensal community (Firmicutes and Bacteroidetes)', 'Colonization resistance returns: competition for nutrients and conversion of primary to secondary bile acids', 'Prevents recurrent C. difficile infection'],
+    target: 'The colonic microbiota (ecological replacement)',
+    mech: 'Primary bile acids help C. difficile spores germinate; secondary bile acids made by healthy flora inhibit them. Restoring the flora restores this and other forms of colonization resistance.',
+    phys: 'Recurrence falls from about 40% to 10–15% after a full antibiotic course.',
+    uses: ['Prevention of recurrence after the 2nd or later episode (given after antibiotics)', 'FMT by colonoscopy for multiply recurrent or fulminant CDI at specialist centers'],
+    pearl: 'Give after a course of CDI antibiotics, with a short washout (and bowel prep for oral spore products).',
+    board: 'Donor screening matters: transmission of multidrug-resistant organisms through FMT led to FDA safety alerts.',
+    ae: ['Bloating, abdominal pain, diarrhea', 'Theoretical transmission of infection (donor-derived)'],
+    q: { q: 'How do healthy gut bacteria protect against C. difficile?', a: 'Nutrient competition and conversion of primary bile acids (which trigger spore germination) into inhibitory secondary bile acids.' },
+    pitfall: 'Use caution in severe immunosuppression; discuss with infectious diseases.',
+    drugs: [] };
+  /* ===== cholestasis & itch ===== */
+  N.ppar = { name: 'PPAR agonists (second-line PBC)', short: 'PPAR', sys: 'chol', scene: 'biliary', hook: 'h-ppar', hl: ['ppar', 'chol'],
+    loc: 'hepatocyte', chain: ['Seladelpar / elafibranor / bezafibrate / fenofibrate', 'Hepatocyte and cholangiocyte nuclei', 'PPAR-δ (seladelpar), PPAR-α/δ (elafibranor), pan-PPAR (bezafibrate), PPAR-α (fenofibrate)', 'Less bile acid synthesis (CYP7A1), more phospholipid in bile, less inflammation', 'Lower ALP in PBC; less cholestatic itch'],
+    target: 'Peroxisome proliferator-activated receptors (nuclear receptors)',
+    mech: 'PPAR activation represses bile acid synthesis, increases phospholipid export (MDR3/ABCB4) so bile is less toxic to cholangiocytes, and dampens inflammatory signaling.',
+    phys: 'ALP and bilirubin fall in PBC; itch improves (seladelpar and bezafibrate trials).',
+    uses: ['PBC with inadequate response or intolerance to UDCA (seladelpar 10 mg, elafibranor 80 mg daily)', 'Cholestatic pruritus in PBC and PSC (bezafibrate 400 mg; FITCH trial)', 'Fenofibrate off label in PBC'],
+    pearl: 'Second-line therapy is added to ursodiol, not substituted for it.',
+    board: 'Fibrates and PPAR agonists are avoided in decompensated cirrhosis; obeticholic acid (FXR) was withdrawn, leaving PPAR agonists as the main second-line option.',
+    ae: ['Myalgia, CK rise', 'Creatinine rise (fibrates)', 'Abdominal pain, nausea', 'Fractures (elafibranor signal)', 'Hepatotoxicity (monitor liver tests)'],
+    q: { q: 'Which second-line PBC drug class improved both ALP and pruritus in phase 3 trials?', a: 'PPAR agonists (seladelpar in RESPONSE; bezafibrate in FITCH for itch).' },
+    pitfall: 'Check creatinine and CK; avoid with statins at high doses if myalgia develops.',
+    drugs: [] };
+  N.fxr = { name: 'FXR agonist', short: 'FXR', sys: 'chol', scene: 'biliary', hook: 'h-fxr', hl: ['fxr'],
+    loc: 'hepatocyte', chain: ['Obeticholic acid (withdrawn)', 'Hepatocyte and ileal enterocyte', 'Farnesoid X receptor (agonist)', 'Less bile acid synthesis (via SHP and FGF19), more bile acid export', 'Lowered ALP in PBC (benefit on outcomes never confirmed)'],
+    target: 'Farnesoid X receptor',
+    mech: 'A semi-synthetic chenodeoxycholic acid analog ~100× more potent at FXR. FXR suppresses CYP7A1 (bile acid synthesis) and induces the bile salt export pump.',
+    phys: 'Smaller, less toxic bile acid pool; ALP fell, but pruritus worsened in a dose-dependent way.',
+    uses: ['Formerly: second-line PBC therapy (withdrawn from the market)'],
+    pearl: 'Taught as the prototype of nuclear-receptor therapy for cholestasis; pruritus and hepatic decompensation in cirrhosis limited its use.',
+    board: 'FDA warnings described hepatic decompensation and failure in patients with cirrhosis, sometimes at incorrect (daily instead of weekly) doses.',
+    ae: ['Pruritus (dose-dependent)', 'Hepatic decompensation in advanced cirrhosis', 'Lower HDL cholesterol'],
+    q: { q: 'Why did obeticholic acid often worsen itch?', a: 'FXR agonism causes dose-dependent pruritus, probably through IL-31 and other pruritogens.' },
+    pitfall: 'Historical entry: no longer marketed.',
+    drugs: [] };
+  N.ibat = { name: 'Ileal bile acid transporter (IBAT) inhibitors', short: 'IBAT', sys: 'chol', scene: 'biliary', hook: 'h-ibat', hl: ['asbt', 'ehc', 'itch'],
+    loc: 'ileum', chain: ['Linerixibat / odevixibat / maralixibat', 'Terminal ileum', 'Apical sodium-dependent bile acid transporter (ASBT/IBAT)', 'Bile acids are lost in stool instead of recycled → smaller pool, fewer pruritogens', 'Cholestatic pruritus (PBC, PFIC, Alagille)'],
+    target: 'ASBT (SLC10A2), the ileal bile acid uptake transporter',
+    mech: 'About 95% of bile acids are reclaimed in the terminal ileum and returned to the liver. Blocking that uptake interrupts the enterohepatic circulation and lowers serum bile acids.',
+    phys: 'Serum bile acids and itch fall; more bile acids reach the colon (diarrhea).',
+    uses: ['Moderate to severe pruritus in PBC (linerixibat 40 mg twice daily; recommended by the 2026 AGA/AASLD guideline)', 'Pruritus in PFIC and Alagille syndrome (odevixibat, maralixibat)'],
+    pearl: 'Diarrhea is expected (61% in GLISTEN): it is the same mechanism as bile acid diarrhea after ileal resection.',
+    board: 'IBAT inhibitors mimic an ileal resection; bile acid sequestrants act one step later by binding bile acids in the lumen.',
+    ae: ['Diarrhea, abdominal pain', 'Fat-soluble vitamin deficiency (monitor A, D, E, K)', 'Liver test rises'],
+    q: { q: 'Why do IBAT inhibitors cause diarrhea?', a: 'Unabsorbed bile acids reach the colon and stimulate chloride and water secretion.' },
+    pitfall: 'Not useful when the bile flow to the gut is blocked (complete biliary obstruction).',
+    drugs: [] };
+  N.pxr = { name: 'PXR agonist (enzyme inducer) for itch', short: 'Rif', sys: 'chol', scene: 'biliary', hook: 'h-pxr', hl: ['pxr'],
+    loc: 'hepatocyte', chain: ['Rifampin', 'Hepatocyte', 'Pregnane X receptor (agonist)', 'Induces CYP3A4 and export pumps that detoxify and remove pruritogens; lowers autotaxin', 'Second-line treatment of cholestatic pruritus'],
+    target: 'Pregnane X receptor (PXR)',
+    mech: 'PXR activation induces hydroxylation (CYP3A4), conjugation and export (MRP2) of bile acids and other pruritogens and reduces autotaxin expression.',
+    phys: 'Itch improves within days in about half of patients.',
+    uses: ['Cholestatic pruritus not controlled by cholestyramine (150–300 mg/day, up to 600 mg)'],
+    pearl: 'Check liver tests at 2, 6 and 12 weeks: rifampin hepatitis occurs in about 5–10% of cholestatic patients.',
+    board: 'Rifampin is one of the strongest CYP3A4 inducers: it lowers levels of warfarin, DOACs, tacrolimus, oral contraceptives and many antiretrovirals.',
+    ae: ['Hepatotoxicity', 'Orange urine, tears and sweat', 'Major drug interactions (induction)', 'Hemolysis, thrombocytopenia (rare)'],
+    q: { q: 'Through which nuclear receptor does rifampin relieve cholestatic itch?', a: 'The pregnane X receptor (PXR).' },
+    pitfall: 'Review every co-medication for induction interactions.',
+    drugs: [] };
+  N.opant = { name: 'Opioid antagonist for itch', short: 'Ntx', sys: 'chol', scene: 'biliary', hook: 'h-opant', hl: ['itch'],
+    loc: 'cns', chain: ['Naltrexone', 'Brain and spinal cord', 'μ-opioid receptor (antagonist)', 'Blocks the raised endogenous opioid tone of cholestasis that drives itch', 'Third-line treatment of cholestatic pruritus'],
+    target: 'Central μ-opioid receptors',
+    mech: 'Cholestasis increases endogenous opioid signaling, which centrally promotes itch. Blocking μ receptors reduces itch perception.',
+    phys: 'Itch improves in many patients but an opioid-withdrawal-like reaction can occur at the start.',
+    uses: ['Cholestatic pruritus after resins and rifampin (start 12.5 mg, increase to 50 mg daily)'],
+    pearl: 'Start low and go slow (or start with an IV naloxone infusion in hospital) to avoid the withdrawal-like reaction.',
+    board: 'Opioid antagonists block opioid analgesics; plan pain control beforehand.',
+    ae: ['Opioid withdrawal-like reaction (anxiety, abdominal pain, tachycardia)', 'Hepatotoxicity at high doses', 'Sleep disturbance'],
+    q: { q: 'Why can naltrexone cause withdrawal symptoms in a cholestatic patient who takes no opioids?', a: 'Cholestasis raises endogenous opioid tone; sudden blockade causes a withdrawal-like reaction.' },
+    pitfall: 'Avoid in patients who need opioid analgesia; caution in decompensated cirrhosis.',
+    drugs: [] };
+  N.ssri = { name: 'SSRI for itch', short: 'SSRI', sys: 'chol', scene: 'biliary', hook: 'h-ssri', hl: ['itch'],
+    loc: 'cns', chain: ['Sertraline', 'Brain', 'Serotonin transporter (SERT)', 'Modulates central itch processing', 'Fourth-line treatment of cholestatic pruritus'],
+    target: 'Serotonin reuptake transporter',
+    mech: 'The mechanism in itch is uncertain; altered central serotonin signaling reduces itch perception.',
+    phys: 'Modest reduction in itch; also treats associated low mood and poor sleep.',
+    uses: ['Cholestatic pruritus refractory to resins, rifampin and naltrexone (75–100 mg daily)'],
+    pearl: 'Takes several weeks; useful when itch has led to depression or sleep loss.',
+    board: 'Ladder for cholestatic itch: resin → rifampin → naltrexone → sertraline; disease-specific options (fibrates, IBAT inhibitors) slot in early for PBC and PSC.',
+    ae: ['Nausea, diarrhea', 'Insomnia or somnolence', 'Hyponatremia (SIADH)', 'Bleeding risk with anticoagulants'],
+    q: { q: 'Where does sertraline sit on the cholestatic itch ladder?', a: 'Fourth line, after bile acid sequestrants, rifampin and naltrexone.' },
+    pitfall: 'Check sodium in older or cirrhotic patients.',
+    drugs: [] };
+  /* ===== cirrhosis: HRS and volume ===== */
+  N.vaso = { name: 'Vasopressin analogs (V1 agonists)', short: 'V1', sys: 'hrs', scene: 'nephron', hook: 'h-vaso', hl: ['step1', 'splanch', 'pv'],
+    loc: 'splanchnic', chain: ['Terlipressin / vasopressin', 'Splanchnic arterioles', 'Vasopressin V1 receptor (agonist)', 'Splanchnic vasoconstriction → higher effective arterial volume and renal perfusion; lower portal inflow', 'Hepatorenal syndrome–AKI; acute variceal bleeding'],
+    target: 'Vasopressin V1a receptor on vascular smooth muscle',
+    mech: 'Terlipressin is a prodrug of lysine-vasopressin with V1 selectivity. Constricting the dilated splanchnic bed shifts blood back to the central circulation, reversing the renal vasoconstriction of HRS, and lowers portal pressure.',
+    phys: 'Mean arterial pressure rises, creatinine falls (HRS reversal ~30–40% with albumin), portal flow falls.',
+    uses: ['HRS–AKI with albumin (terlipressin, CONFIRM trial)', 'Acute variceal bleeding (terlipressin outside the US; octreotide in the US)', 'Vasopressin infusion in ICU shock'],
+    pearl: 'Hold terlipressin if oxygen saturation is < 90% or the patient is volume overloaded: respiratory failure was the main serious harm in CONFIRM.',
+    board: 'Do not start terlipressin when creatinine is ≥ 5 mg/dL or ACLF grade 3 (little benefit, more harm).',
+    ae: ['Respiratory failure and pulmonary edema (especially with albumin overload)', 'Ischemia: abdominal pain, digital or skin ischemia, myocardial ischemia', 'Diarrhea', 'Hyponatremia (vasopressin)'],
+    q: { q: 'How does a vasoconstrictor improve kidney function in hepatorenal syndrome?', a: 'It constricts the dilated splanchnic bed, raising effective arterial volume and reducing renal vasoconstriction.' },
+    pitfall: 'Assess volume and oxygenation daily; reduce albumin when lungs are wet.',
+    drugs: [] };
+  N.albumin = { name: 'Albumin (volume expansion)', short: 'Alb', sys: 'hrs', scene: 'nephron', hook: 'h-alb', hl: ['step2'],
+    loc: 'blood', chain: ['Human albumin 20–25%', 'Plasma', 'Oncotic pressure; binds toxins, bilirubin and drugs', 'Expands effective arterial volume; anti-inflammatory and antioxidant effects', 'Prevents paracentesis-induced circulatory dysfunction, HRS after SBP; treats HRS with vasoconstrictors'],
+    target: 'Plasma oncotic pressure (no receptor)',
+    mech: 'Albumin holds fluid in the vessels and is also a scavenger of endotoxin, reactive oxygen species and cytokines, which matters in cirrhosis with infection.',
+    phys: 'Prevents the fall in effective arterial volume and the renal vasoconstriction that follow large-volume paracentesis or SBP.',
+    uses: ['Large-volume paracentesis > 5 L: 6–8 g per liter removed', 'SBP: 1.5 g/kg on day 1 and 1 g/kg on day 3 (high-risk patients)', 'AKI in cirrhosis: 1 g/kg/day for 2 days as a challenge', 'HRS–AKI: with terlipressin or norepinephrine'],
+    pearl: 'Albumin is not for routine correction of a low serum albumin (ATTIRE trial: no benefit, more pulmonary edema).',
+    board: 'Albumin with antibiotics in SBP cut renal failure and death (Sort et al. 1999).',
+    ae: ['Volume overload, pulmonary edema', 'Allergic reactions (rare)', 'Cost'],
+    q: { q: 'How much albumin is given after a 7-liter paracentesis?', a: '6–8 g per liter removed: about 42–56 g.' },
+    pitfall: 'Watch for pulmonary edema, especially when combined with terlipressin.',
+    drugs: [] };
+  N.alpha1 = { name: 'α1-adrenergic agonist', short: 'α1', sys: 'hrs', scene: 'nephron', hook: 'h-a1', hl: ['step1', 'step2'],
+    loc: 'splanchnic', chain: ['Midodrine (+ octreotide); norepinephrine IV', 'Arterioles (systemic and splanchnic)', 'α1-adrenergic receptor (agonist)', 'Vasoconstriction → higher mean arterial pressure and renal perfusion', 'HRS when terlipressin is not available; refractory ascites (midodrine)'],
+    target: 'α1-adrenergic receptors on vascular smooth muscle',
+    mech: 'Midodrine is an oral prodrug (desglymidodrine). Raising systemic vascular resistance counters the arterial vasodilation of cirrhosis.',
+    phys: 'Higher mean arterial pressure, urine output and sodium excretion.',
+    uses: ['HRS–AKI: midodrine + octreotide + albumin (least effective); norepinephrine + albumin in ICU (similar to terlipressin)', 'Refractory ascites and hypotension (midodrine 7.5 mg three times daily, off label)', 'Orthostatic hypotension'],
+    pearl: 'Target a mean arterial pressure rise of at least 10–15 mmHg when using midodrine for HRS.',
+    board: 'Norepinephrine is as effective as terlipressin for HRS but needs a central line and ICU care.',
+    ae: ['Supine hypertension', 'Piloerection, scalp tingling, urinary retention (midodrine)', 'Bradycardia', 'Ischemia (norepinephrine)'],
+    q: { q: 'Which HRS vasoconstrictor regimen is used outside the ICU when terlipressin is unavailable?', a: 'Midodrine with octreotide and albumin.' },
+    pitfall: 'Give the last midodrine dose before late afternoon to avoid supine hypertension at night.',
+    drugs: [] };
+  N.enac = { name: 'ENaC blocker (potassium-sparing diuretic)', short: 'ENaC', sys: 'ascites', scene: 'nephron', hook: 'h-enac', hl: ['enac', 'cd'],
+    loc: 'kidney', chain: ['Amiloride', 'Collecting duct principal cell', 'Epithelial sodium channel (ENaC) (blocker)', 'Less Na⁺ reabsorption and K⁺ loss', 'Ascites when spironolactone is not tolerated'],
+    target: 'Epithelial sodium channel (ENaC)',
+    mech: 'Blocks the channel through which aldosterone drives sodium reabsorption, so its effect does not depend on aldosterone levels.',
+    phys: 'Natriuresis (weaker than spironolactone in cirrhosis) with potassium retention.',
+    uses: ['Alternative to spironolactone for ascites (gynecomastia)', 'Lithium-induced nephrogenic diabetes insipidus', 'Liddle syndrome'],
+    pearl: 'Less effective than spironolactone in cirrhotic ascites; use when an MRA cannot be tolerated.',
+    board: 'Liddle syndrome (gain-of-function ENaC) responds to amiloride or triamterene but not to spironolactone.',
+    ae: ['Hyperkalemia', 'Hyponatremia', 'Nausea'],
+    q: { q: 'Why does amiloride work in Liddle syndrome but spironolactone does not?', a: 'Liddle syndrome is an overactive ENaC independent of aldosterone; amiloride blocks the channel directly.' },
+    pitfall: 'Avoid with potassium supplements, ACE inhibitors or CKD.',
+    drugs: [] };
+  /* ===== liver disease therapies ===== */
+  N.nac = { name: 'Glutathione precursor', short: 'NAC', sys: 'liverrx', scene: 'hepatocyte', hook: 'h-nac', hl: ['napqi'],
+    loc: 'hepatocyte', chain: ['N-acetylcysteine', 'Hepatocyte', 'Glutathione stores (cysteine donor); direct NAPQI binding', 'Detoxifies NAPQI; improves microcirculation and oxygen delivery', 'Acetaminophen overdose; early non-acetaminophen acute liver failure'],
+    target: 'Glutathione synthesis (supplies cysteine)',
+    mech: 'Acetaminophen in overdose saturates conjugation and is oxidized by CYP2E1 to NAPQI, which is detoxified by glutathione. When glutathione runs out, NAPQI binds mitochondrial proteins and kills hepatocytes. NAC replenishes glutathione.',
+    phys: 'Prevents hepatocyte necrosis if given within 8–10 h; still reduces mortality when given later.',
+    uses: ['Acetaminophen overdose (use the Rumack–Matthew nomogram for a single acute ingestion; treat empirically if timing is unknown)', 'Non-acetaminophen acute liver failure with grade 1–2 encephalopathy (improved transplant-free survival)'],
+    pearl: 'If in doubt, start NAC: it is safe, and delays cost livers.',
+    board: 'Alcohol use, fasting and CYP2E1 inducers (isoniazid) lower the toxic threshold of acetaminophen.',
+    ae: ['Anaphylactoid reactions with IV loading (flushing, bronchospasm): pause and restart slower', 'Nausea and vomiting (oral; foul smell)'],
+    q: { q: 'What is the toxic metabolite of acetaminophen and what neutralizes it?', a: 'NAPQI; glutathione, which NAC replenishes.' },
+    pitfall: 'Treatment is based on the level 4 h or more after ingestion; an earlier level is not interpretable.',
+    drugs: [] };
+  N.hbvna = { name: 'HBV nucleos(t)ide analogs', short: 'NA', sys: 'liverrx', scene: 'hepatocyte', hook: 'h-hbv', hl: ['hbv'],
+    loc: 'hepatocyte', chain: ['Tenofovir (TDF/TAF) / entecavir', 'Infected hepatocyte (cytoplasmic nucleocapsid)', 'HBV polymerase (reverse transcriptase)', 'Blocks synthesis of new viral DNA → HBV DNA undetectable', 'Less inflammation, fibrosis, cirrhosis and HCC'],
+    target: 'HBV DNA polymerase (reverse transcriptase activity)',
+    mech: 'HBV copies its genome through an RNA intermediate (pregenomic RNA) that is reverse-transcribed into DNA. Nucleos(t)ide analogs are chain terminators of that step. The nuclear cccDNA template persists, so treatment is usually long term.',
+    phys: 'Viral suppression, normalized ALT, fibrosis regression and lower (not zero) HCC risk.',
+    uses: ['Chronic hepatitis B meeting treatment criteria', 'Prophylaxis of HBV reactivation during chemotherapy, rituximab and some biologics', 'Pregnancy with high viral load (tenofovir DF in the third trimester)'],
+    pearl: 'Tenofovir alafenamide (TAF) has less kidney and bone toxicity than tenofovir disoproxil (TDF).',
+    board: 'Entecavir is not preferred after lamivudine resistance (cross-resistance). Stopping therapy can cause a severe hepatitis flare.',
+    ae: ['TDF: proximal tubulopathy, bone loss', 'Lactic acidosis (rare, decompensated cirrhosis)', 'Flares on stopping'],
+    q: { q: 'Why does nucleos(t)ide therapy rarely cure hepatitis B?', a: 'It does not eliminate nuclear cccDNA, the template for viral transcription.' },
+    pitfall: 'Check HIV status before starting: monotherapy in undiagnosed HIV selects resistance.',
+    drugs: [] };
+  N.hcvdaa = { name: 'HCV direct-acting antivirals', short: 'DAA', sys: 'liverrx', scene: 'hepatocyte', hook: 'h-hcv', hl: ['hcv'],
+    loc: 'hepatocyte', chain: ['Sofosbuvir–velpatasvir / glecaprevir–pibrentasvir', 'Infected hepatocyte (replication complex on ER membranes)', 'NS5B polymerase (-buvir), NS5A (-asvir), NS3/4A protease (-previr)', 'Viral replication stops; infected cells are cleared', 'Cure (SVR12) in > 95%'],
+    target: 'HCV non-structural proteins: NS3/4A protease, NS5A, NS5B polymerase',
+    mech: 'HCV is an RNA virus with no DNA reservoir, so blocking replication for 8–12 weeks clears it. Combining two targets prevents resistance.',
+    phys: 'Sustained virologic response (undetectable RNA 12 weeks after treatment) = cure; inflammation settles and fibrosis can regress.',
+    uses: ['All adults with chronic HCV: sofosbuvir–velpatasvir 12 weeks or glecaprevir–pibrentasvir 8 weeks (simplified treatment)', 'Salvage: sofosbuvir–velpatasvir–voxilaprevir'],
+    pearl: 'Protease inhibitors (-previr) are contraindicated in decompensated cirrhosis; use sofosbuvir–velpatasvir (± ribavirin).',
+    board: 'Check HBsAg before treatment: HBV can reactivate when HCV is cleared. Amiodarone with sofosbuvir can cause severe bradycardia.',
+    ae: ['Headache, fatigue', 'Bradycardia with amiodarone (sofosbuvir)', 'HBV reactivation', 'Acid suppressants reduce velpatasvir absorption'],
+    q: { q: 'Why can HCV be cured but HBV usually not?', a: 'HCV has no DNA reservoir; HBV keeps cccDNA in the nucleus.' },
+    pitfall: 'Review PPIs and other interacting drugs; cirrhotic patients still need HCC surveillance after cure.',
+    drugs: [] };
+  N.thrb = { name: 'Thyroid hormone receptor-β agonist', short: 'THR-β', sys: 'liverrx', scene: 'hepatocyte', hook: 'h-thrb', hl: ['thrb', 'lipid'],
+    loc: 'hepatocyte', chain: ['Resmetirom', 'Hepatocyte nucleus', 'Thyroid hormone receptor-β (liver-selective agonist)', 'More mitochondrial fat oxidation, less lipotoxicity and LDL cholesterol', 'MASH with F2–F3 fibrosis'],
+    target: 'Thyroid hormone receptor-β (THR-β)',
+    mech: 'THR-β is the main thyroid hormone receptor in the liver. Liver-targeted activation increases fatty acid β-oxidation and mitochondrial biogenesis while avoiding THR-α effects on heart and bone.',
+    phys: 'Liver fat falls, MASH resolves in about a quarter to a third of patients, and fibrosis improves by ≥ 1 stage in about a quarter (MAESTRO-NASH).',
+    uses: ['Non-cirrhotic MASH with moderate to advanced fibrosis (F2–F3), with lifestyle change'],
+    pearl: 'Dose by weight: 80 mg daily if < 100 kg, 100 mg if ≥ 100 kg. Statin doses may need adjustment (interaction).',
+    board: 'Resmetirom (2024) was the first approved MASH drug; semaglutide followed in 2025.',
+    ae: ['Diarrhea, nausea (early)', 'Pruritus', 'Gallbladder events', 'Interaction with statins (CYP2C8 and OATP)', 'Avoid in decompensated cirrhosis'],
+    q: { q: 'Why is liver selectivity for THR-β important?', a: 'It gives hepatic fat-burning effects without THR-α effects on the heart (arrhythmia) and bone.' },
+    pitfall: 'Monitor liver tests; stop if decompensation occurs.',
+    drugs: [] };
+  N.ahster = { name: 'Corticosteroids for alcohol-associated hepatitis', short: 'Pred', sys: 'liverrx', scene: 'hepatocyte', hook: 'h-ahs', hl: ['ahinfl'],
+    loc: 'liver', chain: ['Prednisolone 40 mg/day', 'Liver (inflammatory infiltrate)', 'Glucocorticoid receptor', 'Less neutrophil-driven inflammation and cytokine release', 'Lower 28-day mortality in severe alcohol-associated hepatitis'],
+    target: 'Glucocorticoid receptor (NF-κB suppression)',
+    mech: 'Suppresses the innate immune and neutrophilic inflammation that drives hepatocyte injury in severe alcohol-associated hepatitis.',
+    phys: 'Short-term survival improves (STOPAH: 28-day benefit, not at 90 days).',
+    uses: ['Severe alcohol-associated hepatitis: Maddrey ≥ 32 or MELD > 20, without active infection, GI bleeding or kidney failure'],
+    pearl: 'Use prednisolone, not prednisone (needs hepatic activation). Calculate the Lille score on day 7: ≥ 0.45 means non-response, so stop.',
+    board: 'NAC added to prednisolone may improve 1-month survival; pentoxifylline does not help.',
+    ae: ['Infection (screen before and during)', 'Hyperglycemia', 'GI bleeding', 'Delirium'],
+    q: { q: 'What does a day-7 Lille score ≥ 0.45 mean?', a: 'Non-response to corticosteroids; stop them.' },
+    pitfall: 'Look for infection first (blood, urine, ascites cultures, chest imaging).',
+    drugs: [] };
+  /* ===== EoE ===== */
+  N.stc = { name: 'Swallowed topical corticosteroids', short: 'STC', sys: 'eoe', scene: 'eoe', hook: 'h-stc', hl: ['epi', 'eos'],
+    loc: 'esophagus', chain: ['Budesonide oral suspension or orodispersible tablet / fluticasone (swallowed)', 'Esophageal squamous epithelium', 'Glucocorticoid receptor', 'Less eotaxin-3 and Th2 cytokines → fewer eosinophils; barrier repair', 'Histologic and symptomatic remission of EoE'],
+    target: 'Glucocorticoid receptor in epithelial and immune cells',
+    mech: 'Coating the esophagus delivers steroid to the epithelium with high first-pass metabolism, so systemic exposure stays low.',
+    phys: 'Eosinophil counts fall below 15/hpf in most patients; dysphagia and food impaction improve; fibrosis can slow.',
+    uses: ['Induction and maintenance of EoE remission (budesonide oral suspension 2 mg twice daily, FDA 2024)', 'Fluticasone from an inhaler, swallowed not inhaled'],
+    pearl: 'Nothing by mouth for 30–60 minutes after a dose so the drug stays on the mucosa.',
+    board: 'Commonest adverse effect is esophageal candidiasis (usually mild); adrenal suppression is rare but check in children on long-term therapy.',
+    ae: ['Esophageal or oral candidiasis', 'Adrenal suppression (rare)', 'Dysphonia (inhaler technique)'],
+    q: { q: 'How should swallowed fluticasone be taken?', a: 'Puff into the mouth without a spacer, swallow (do not inhale), and avoid food and drink for 30–60 minutes.' },
+    pitfall: 'Relapse is the rule after stopping: plan maintenance therapy.',
+    drugs: [] };
+  N.il4r = { name: 'Anti-IL-4Rα antibody', short: 'IL-4Rα', sys: 'eoe', scene: 'eoe', hook: 'h-il4r', hl: ['il4r', 'th2', 'eos'],
+    loc: 'esophagus', chain: ['Dupilumab', 'Esophageal epithelium and Th2 cells', 'IL-4 receptor α (shared by IL-4 and IL-13 receptors)', 'Blocks IL-4 and IL-13 signaling → less eotaxin-3, eosinophil recruitment and remodeling', 'EoE (age ≥ 1 year, ≥ 15 kg)'],
+    target: 'IL-4Rα subunit (blocks both IL-4 and IL-13)',
+    mech: 'IL-13 from Th2 cells drives epithelial eotaxin-3 production, barrier dysfunction (loss of desmoglein-1 and filaggrin) and fibrosis. Blocking IL-4Rα shuts off both IL-4 and IL-13 signaling.',
+    phys: 'Histologic remission in about 60%, better dysphagia scores, and less remodeling (Dellon 2022).',
+    uses: ['EoE not responding to or not suitable for PPI or topical steroids', 'Patients with coexisting atopic dermatitis or asthma'],
+    pearl: '300 mg SC weekly in adults (weight-based in children).',
+    board: 'EoE is a type 2 (Th2) disease: IL-4, IL-5 and IL-13. Anti-IL-5 drugs lowered eosinophils without consistent symptom benefit.',
+    ae: ['Injection-site reactions', 'Conjunctivitis', 'Arthralgia', 'Transient eosinophilia', 'Helminth infections (treat before starting)'],
+    q: { q: 'Which two cytokines does dupilumab block, and how?', a: 'IL-4 and IL-13, by binding the shared IL-4Rα subunit.' },
+    pitfall: 'Avoid live vaccines during treatment.',
+    drugs: [] };
+  /* ===== IBD: calcineurin inhibitors ===== */
+  N.cni = { name: 'Calcineurin inhibitors', short: 'CNI', sys: 'ibd', scene: 'ibd', hook: 'h-cni', hl: ['tcell', 'prolif', 'th1'], ibd: 'conventional',
+    loc: 'lamina', chain: ['Cyclosporine (IV) / tacrolimus (oral)', 'Activated T cells (lamina propria)', 'Calcineurin (via cyclophilin or FKBP12)', 'No NFAT activation → no IL-2 → T-cell activation stops within days', 'Rescue therapy for acute severe UC'],
+    target: 'Calcineurin phosphatase (NFAT pathway)',
+    mech: 'Cyclosporine binds cyclophilin and tacrolimus binds FKBP12; each complex inhibits calcineurin, so NFAT cannot enter the nucleus to switch on IL-2 and other cytokine genes.',
+    phys: 'Rapid (days) control of T-cell-driven inflammation; used as a bridge to slower maintenance therapy.',
+    uses: ['Acute severe UC not responding to IV steroids by day 3–5 (cyclosporine 2 mg/kg/day IV; equal to infliximab rescue)', 'Bridge to thiopurine or vedolizumab maintenance', 'Tacrolimus for refractory UC (off label)', 'Transplant immunosuppression'],
+    pearl: 'Check cholesterol and magnesium before cyclosporine: low levels raise the risk of seizures.',
+    board: 'In acute severe UC, cyclosporine and infliximab rescue have similar colectomy rates (CONSTRUCT, CYSIF); choose by maintenance plan, kidney function and experience.',
+    ae: ['Nephrotoxicity, hypertension', 'Seizures (low cholesterol or magnesium), tremor', 'Hypomagnesemia, hyperkalemia', 'Opportunistic infection (Pneumocystis prophylaxis)', 'Hirsutism, gingival hyperplasia (cyclosporine); diabetes (tacrolimus)'],
+    q: { q: 'What do cyclosporine and tacrolimus ultimately block?', a: 'Calcineurin-dependent NFAT activation and IL-2 transcription in T cells.' },
+    pitfall: 'Trough-level monitoring and many CYP3A4 interactions (azoles, macrolides, rifampin).',
+    cmp: { target: 'Calcineurin → NFAT → IL-2', pathway: 'T-cell activation', molecule: 'Small molecule', route: 'IV (cyclosporine) or oral', admin: 'CsA 2 mg/kg/day IV (trough 150–250 ng/mL), then oral for 3–6 months as a bridge', cd: 'Limited role', uc: 'Rescue for acute severe UC', onset: 'Days', monitor: 'Trough levels, creatinine, BP, Mg, cholesterol, K', ae: 'Nephrotoxicity, seizures, infection, hypertension' },
+    drugs: [] };
+  /* ===== no module: bleeding ===== */
+  N.antifib = { name: 'Antifibrinolytic', short: 'TXA', sys: 'bleed', scene: null, hook: null, hl: [],
+    loc: 'blood', chain: ['Tranexamic acid', 'Blood clots', 'Plasminogen lysine-binding sites (blocks fibrinolysis)', 'Clots are not broken down', 'No benefit in acute GI bleeding; useful in trauma and postpartum hemorrhage'],
+    target: 'Plasminogen (lysine analog)',
+    mech: 'A lysine analog that stops plasminogen binding fibrin, preventing clot breakdown.',
+    phys: 'Stabilizes clot; does not lower GI bleeding mortality.',
+    uses: ['Trauma (CRASH-2) and postpartum hemorrhage', 'Heavy menstrual bleeding', 'Not recommended for GI bleeding (HALT-IT)'],
+    pearl: 'HALT-IT (12,000 patients) showed no reduction in death from GI bleeding and more venous thromboembolism and seizures.',
+    board: 'Teaching point: a plausible mechanism is not enough; TXA is avoided in acute upper and lower GI bleeding.',
+    ae: ['Venous thromboembolism', 'Seizures (high doses)', 'Visual disturbance'],
+    q: { q: 'Does tranexamic acid reduce mortality in acute GI bleeding?', a: 'No (HALT-IT); it increased venous thromboembolism.' },
+    pitfall: 'Do not add TXA to routine GI bleeding protocols.',
+    drugs: [] };
+  Object.keys(N).forEach(function (k) { C[k] = N[k]; });
+
+  /* ---------------------------------------------------------------- drugs of the new classes */
+  addDrugs('pcab', [['vonoprazan', 'Vonoprazan', '20 mg daily for erosive esophagitis healing (10 mg maintenance); 20 mg twice daily in H. pylori regimens. FDA-approved 2023–2024.']]);
+  addDrugs('miso', [['misoprostol', 'Misoprostol', '200 µg four times daily (100 µg if diarrhea) with NSAIDs; combination tablet with diclofenac exists.']]);
+  addDrugs('hpabx', [
+    ['amoxicillin', 'Amoxicillin', 'Resistance is rare; 1 g twice daily in triple, three times daily in vonoprazan dual therapy.'],
+    ['clarithromycin', 'Clarithromycin', 'Resistance > 15% in most of the US: use only when susceptibility is known. CYP3A4 inhibitor; QT.'],
+    ['metronidazole', 'Metronidazole', 'In vitro resistance is common but high doses (500 mg three to four times daily) in bismuth quadruple therapy overcome much of it.'],
+    ['tetracycline', 'Tetracycline', '500 mg four times daily in bismuth quadruple; doxycycline is less effective. Avoid in pregnancy.'],
+    ['levofloxacin', 'Levofloxacin', 'Salvage only after susceptibility testing; quinolone resistance is high. Tendinopathy, QT, aortic risk.'],
+    ['rifabutin', 'Rifabutin', 'Rifabutin–amoxicillin–omeprazole fixed combination (Talicia) for 14 days; resistance is rare.']]);
+  C.bismuth.uses = C.bismuth.uses.concat(['H. pylori bismuth quadruple therapy (with PPI, tetracycline and metronidazole)']);
+  addDrugs('glp1', [
+    ['semaglutide', 'Semaglutide', 'Weekly SC or daily oral; approved for MASH with F2–F3 fibrosis (2025) as well as diabetes and obesity.'],
+    ['liraglutide', 'Liraglutide', 'Daily SC; shorter acting, so gastric-emptying effect wanes faster.'],
+    ['tirzepatide', 'Tirzepatide', 'Dual GIP/GLP-1 agonist; greatest weight loss; same GI effects.']]);
+  addDrugs('mara', [['olanzapine', 'Olanzapine', '5–10 mg at bedtime on days 1–4 of highly emetogenic chemotherapy.']]);
+  addDrugs('cortem', [['dexamethasone', 'Dexamethasone', '8–12 mg on day 1 of chemotherapy (lower with NK1 antagonists), 4–8 mg for post-operative nausea.']]);
+  addDrugs('cb1', [
+    ['dronabinol', 'Dronabinol', 'Synthetic delta-9-THC; Schedule III.'],
+    ['nabilone', 'Nabilone', 'Synthetic THC analog; Schedule II.']]);
+  addDrugs('pamora', [
+    ['methylnaltrexone', 'Methylnaltrexone', 'SC injection (also oral); quaternary amine that cannot cross the blood–brain barrier. Often works within an hour.'],
+    ['naloxegol', 'Naloxegol', 'Oral, PEGylated naloxone; CYP3A4 substrate (avoid strong inhibitors).'],
+    ['naldemedine', 'Naldemedine', 'Oral, once daily; P-glycoprotein substrate.']]);
+  addDrugs('soft', [['docusate', 'Docusate', 'Low-value: little evidence of benefit.']]);
+  addDrugs('alpha2', [['clonidine', 'Clonidine', '0.1–0.3 mg twice daily orally or as a weekly patch.']]);
+  addDrugs('glp2', [['teduglutide', 'Teduglutide', '0.05 mg/kg SC daily. Apraglutide and glepaglutide are longer-acting analogs in development.']]);
+  addDrugs('mixop', [['eluxadoline', 'Eluxadoline', '100 mg twice daily (75 mg if poorly tolerated or with mild–moderate liver impairment). Contraindicated without a gallbladder. Schedule IV.']]);
+  addDrugs('ht3ibs', [['alosetron', 'Alosetron', '0.5–1 mg twice daily; prescribed under a risk-management program for women with severe IBS-D.']]);
+  addDrugs('tca', [
+    ['amitriptyline', 'Amitriptyline', 'Tertiary amine: most anticholinergic and sedating. 10–50 mg at bedtime.'],
+    ['nortriptyline', 'Nortriptyline', 'Secondary amine: fewer anticholinergic effects; preferred in older adults.'],
+    ['desipramine', 'Desipramine', 'Secondary amine; least sedating of the three.']]);
+  addDrugs('pepmint', [['peppermint', 'Peppermint oil', 'Enteric-coated 180–225 mg up to three times daily before meals.']]);
+  addDrugs('antifoam', [['simethicone', 'Simethicone', '40–125 mg after meals; also added to bowel preparation.']]);
+  addDrugs('cdiabx', [
+    ['fidaxomicin', 'Fidaxomicin', 'Preferred for initial and recurrent CDI (ACG 2021, IDSA 2021): lower recurrence than vancomycin.'],
+    ['vancomycin-po', 'Vancomycin (oral)', '125 mg four times daily for 10 days; taper and pulse for recurrence; 500 mg four times daily for fulminant CDI.'],
+    ['metronidazole-cdi', 'Metronidazole (for CDI)', 'Oral only for a first non-severe episode when other drugs are unavailable; IV as an adjunct in fulminant CDI.']]);
+  addDrugs('bezlo', [['bezlotoxumab', 'Bezlotoxumab', '10 mg/kg IV once during antibiotic therapy. Discontinued in 2025.']]);
+  addDrugs('fmt', [
+    ['rebyota', 'Fecal microbiota, live-jslm (Rebyota)', 'Single rectal dose 24–72 h after finishing CDI antibiotics.'],
+    ['vowst', 'Fecal microbiota spores, live-brpk (Vowst)', 'Oral capsules for 3 days after antibiotics and a magnesium citrate bowel cleanse.'],
+    ['fmt-colonoscopy', 'Fecal microbiota transplantation (FMT)', 'Screened donor stool by colonoscopy; used for multiply recurrent CDI and in some fulminant cases.']]);
+  addDrugs('ppar', [
+    ['seladelpar', 'Seladelpar', 'Selective PPAR-δ agonist, 10 mg daily; reduced ALP and itch (RESPONSE). Accelerated approval 2024.'],
+    ['elafibranor', 'Elafibranor', 'PPAR-α/δ agonist, 80 mg daily (ELATIVE). Accelerated approval 2024.'],
+    ['bezafibrate', 'Bezafibrate', 'Pan-PPAR fibrate, 400 mg daily; not available in the US. Improves ALP (BEZURSO) and itch (FITCH).'],
+    ['fenofibrate', 'Fenofibrate', 'PPAR-α fibrate used off label in PBC in the US; avoid in decompensated cirrhosis.']]);
+  addDrugs('fxr', [['obeticholic', 'Obeticholic acid', 'Withdrawn from the market (2025). Was dosed weekly, not daily, in cirrhosis.']]);
+  addDrugs('ibat', [
+    ['linerixibat', 'Linerixibat', '40 mg twice daily for moderate to severe PBC itch (GLISTEN).'],
+    ['odevixibat', 'Odevixibat', 'For pruritus in PFIC and Alagille syndrome.'],
+    ['maralixibat', 'Maralixibat', 'For cholestatic pruritus in Alagille syndrome and PFIC.']]);
+  addDrugs('pxr', [['rifampin', 'Rifampin', '150–300 mg daily, up to 600 mg; check liver tests at 2, 6 and 12 weeks.']]);
+  addDrugs('opant', [['naltrexone', 'Naltrexone', 'Start 12.5 mg daily, increase to 50 mg; nalmefene is an alternative.']]);
+  addDrugs('ssri', [['sertraline', 'Sertraline', '75–100 mg daily.']]);
+  addDrugs('vaso', [
+    ['terlipressin', 'Terlipressin', '1 mg IV every 4–6 h or continuous infusion (2 mg/day, increased if creatinine does not fall), with albumin. FDA-approved for HRS 2022.'],
+    ['vasopressin', 'Vasopressin', 'Non-selective (V1, V2); used for shock; formerly for variceal bleeding (ischemia, needs nitroglycerin).']]);
+  addDrugs('albumin', [['albumin', 'Albumin 25%', '1 g/kg (maximum 100 g) per day for 2 days in AKI; 20–40 g/day with terlipressin.']]);
+  addDrugs('alpha1', [
+    ['midodrine', 'Midodrine', 'Start 7.5 mg three times daily, titrate to 15 mg; with octreotide 100–200 µg SC three times daily for HRS.'],
+    ['norepinephrine', 'Norepinephrine', 'IV infusion 0.5–3 mg/h in ICU for HRS–AKI with albumin.']]);
+  addDrugs('enac', [['amiloride', 'Amiloride', '10–40 mg daily; weaker than spironolactone in cirrhosis.']]);
+  addDrugs('nac', [['acetylcysteine', 'N-acetylcysteine', 'IV 21-hour regimen (150 mg/kg load, then 50 mg/kg over 4 h, then 100 mg/kg over 16 h) or 2-bag regimen; continue until INR and transaminases improve.']]);
+  addDrugs('hbvna', [
+    ['tenofovir', 'Tenofovir (TDF or TAF)', 'First-line; high barrier to resistance. TAF for kidney or bone disease.'],
+    ['entecavir', 'Entecavir', 'First-line in treatment-naive patients; take on an empty stomach; dose-adjust for kidney function.']]);
+  addDrugs('hcvdaa', [
+    ['sofvel', 'Sofosbuvir–velpatasvir', 'Pangenotypic; 12 weeks; safe in decompensated cirrhosis (with ribavirin).'],
+    ['glepib', 'Glecaprevir–pibrentasvir', 'Pangenotypic; 8 weeks for most; contraindicated in decompensated cirrhosis (protease inhibitor).'],
+    ['sofvelvox', 'Sofosbuvir–velpatasvir–voxilaprevir', 'Salvage after DAA failure.']]);
+  addDrugs('thrb', [['resmetirom', 'Resmetirom', '80 mg (< 100 kg) or 100 mg (≥ 100 kg) daily. Accelerated approval 2024.']]);
+  C.thrb.drugs.push('semaglutide');
+  addDrugs('ahster', [['prednisolone-ah', 'Prednisolone (alcohol-associated hepatitis)', '40 mg daily for 28 days if Lille score < 0.45 on day 7.']]);
+  addDrugs('stc', [
+    ['budesonide-eoe', 'Budesonide oral suspension / orodispersible', '2 mg twice daily for 12 weeks (Eohilia, US); orodispersible tablet 1 mg twice daily (Jorveza, Europe).'],
+    ['fluticasone-eoe', 'Fluticasone (swallowed)', '440–880 µg twice daily from a metered-dose inhaler, swallowed.']]);
+  addDrugs('il4r', [['dupilumab', 'Dupilumab', '300 mg SC weekly (adults and adolescents ≥ 40 kg).']]);
+  addDrugs('cni', [
+    ['cyclosporine', 'Cyclosporine', '2 mg/kg/day IV for acute severe UC, then oral 4–5 mg/kg/day as a bridge for 3–6 months.'],
+    ['tacrolimus', 'Tacrolimus', 'Oral, trough 10–15 ng/mL for induction in refractory UC (off label).']]);
+  addDrugs('antifib', [['tranexamic', 'Tranexamic acid', 'Not recommended in GI bleeding (HALT-IT).']]);
+
+  /* ---------------------------------------------------------------- module membership */
+  addCls('acid', ['pcab', 'miso']);
+  addCls('gerd', ['pcab']);
+  addCls('motility', ['glp1']);
+  addCls('emesis', ['mara', 'cortem', 'cb1']);
+  addCls('constip', ['pamora', 'soft']);
+  addCls('diarrhea', ['alpha2', 'sst', 'glp2']);
+  addCls('ibs', ['tca', 'pepmint', 'mixop', 'ht3ibs', 'rifax', 'antifoam']);
+  addCls('portal', ['vaso']);
+  addCls('ascites', ['enac', 'albumin']);
+  insertModule('acid', { id: 'hp', title: 'H. pylori & peptic ulcer', kicker: 'Stomach: infection & mucosal defense', scene: 'gland',
+    intro: 'H. pylori lives in the mucus layer, buffering acid with urease. Eradication needs two or three antibiotics plus strong acid suppression for 14 days; NSAID ulcers are prevented by restoring prostaglandins or suppressing acid.',
+    classes: ['hpabx', 'bismuth', 'ppi', 'pcab', 'miso'] });
+  insertModule('ibs', { id: 'cdi', title: 'C. difficile infection', kicker: 'Colon: microbiome', scene: 'wall',
+    intro: 'Antibiotics deplete the commensal flora that normally resist C. difficile (nutrient competition, secondary bile acids). Treatment kills the organism without further damaging the flora, then restores the flora to prevent recurrence.',
+    classes: ['cdiabx', 'fmt', 'bezlo'] });
+  insertModule('ascites', { id: 'hrs', title: 'Hepatorenal syndrome', kicker: 'Kidney in cirrhosis', scene: 'nephron',
+    intro: 'HRS–AKI is functional renal vasoconstriction caused by extreme splanchnic vasodilation and low effective arterial volume. Treatment reverses the circulation: vasoconstrict the splanchnic bed and expand the plasma volume.',
+    classes: ['vaso', 'albumin', 'alpha1'] });
+  insertModule('biliary', { id: 'chol', title: 'Cholestatic liver disease & itch', kicker: 'Bile acids, nuclear receptors & pruritus', scene: 'biliary',
+    intro: 'Cholestatic drugs act at three levels: nuclear receptors in the hepatocyte that reshape bile (PPAR, FXR, PXR), the enterohepatic circulation in the ileum (IBAT inhibitors, resins), and the itch pathway itself (opioid and serotonin modulators).',
+    classes: ['udca', 'ppar', 'ibat', 'bas', 'pxr', 'opant', 'ssri', 'fxr'] });
+  insertModule('chol', { id: 'liverrx', title: 'Liver disease therapies', kicker: 'Hepatocyte', scene: 'hepatocyte',
+    intro: 'Most liver-specific drugs act inside the hepatocyte: antivirals block HBV and HCV replication, N-acetylcysteine restores glutathione, resmetirom and GLP-1 agonists reduce fat-driven injury, and steroids calm the inflammation of severe alcohol-associated hepatitis.',
+    classes: ['hbvna', 'hcvdaa', 'nac', 'thrb', 'glp1', 'ahster'] });
+  insertModule('gerd', { id: 'eoe', title: 'Eosinophilic esophagitis', kicker: 'Esophagus: type 2 inflammation', scene: 'eoe',
+    intro: 'Food antigens cross a leaky epithelium and trigger a Th2 response. IL-13 makes the epithelium secrete eotaxin-3, which recruits eosinophils; chronic inflammation leads to fibrosis and strictures. Therapies target the epithelium (PPI, topical steroids) or the cytokines (dupilumab).',
+    classes: ['ppi', 'stc', 'il4r'] });
+})();

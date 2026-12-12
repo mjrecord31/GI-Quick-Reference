@@ -24,7 +24,8 @@
   function clsOf(drugId) { return C[G[drugId].cls]; }
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   var SYS = { acid: 'var(--c-sto)', gerd: 'var(--c-eso)', motility: 'var(--c-ner)', emesis: 'var(--c-ner)', constip: 'var(--c-col)', diarrhea: 'var(--c-col)', ibs: 'var(--c-col)',
-    he: 'var(--c-liv)', portal: 'var(--c-liv)', ascites: 'var(--c-liv)', pancreas: 'var(--c-pan)', biliary: 'var(--c-gb)', ibd: 'var(--c-imm)' };
+    he: 'var(--c-liv)', portal: 'var(--c-liv)', ascites: 'var(--c-liv)', pancreas: 'var(--c-pan)', biliary: 'var(--c-gb)', ibd: 'var(--c-imm)',
+    hp: 'var(--c-sto)', eoe: 'var(--c-eso)', cdi: 'var(--c-col)', hrs: 'var(--c-liv)', chol: 'var(--c-gb)', liverrx: 'var(--c-liv)' };
 
   /* shared marker defs, once per page */
   document.body.insertAdjacentHTML('afterbegin', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' +
@@ -208,7 +209,7 @@
     { id: 'traffic', name: 'Lymphocyte trafficking' }, { id: 'tnf', name: 'TNF pathway' }, { id: 'jak', name: 'JAK–STAT' },
     { id: 'biologic', name: 'Biologic target map' }, { id: 'small', name: 'Small-molecule target map' }
   ];
-  var VIEWCLS = { cytokine: ['il1223', 'il23', 'tnf', 'thio', 'mtx'], traffic: ['integrin', 's1p'], tnf: ['tnf', 'steroid', 'budes'], jak: ['jak'], mucosal: ['asa', 'tnf', 'il1223', 'il23', 'steroid'] };
+  var VIEWCLS = { cytokine: ['il1223', 'il23', 'tnf', 'thio', 'mtx', 'cni'], traffic: ['integrin', 's1p'], tnf: ['tnf', 'steroid', 'budes'], jak: ['jak'], mucosal: ['asa', 'tnf', 'il1223', 'il23', 'steroid'] };
   var IBDCLS = Object.keys(C).filter(function (k) { return C[k].ibd; });
   var ib = { view: 'master', filter: 'all', cls: 'tnf', drug: null, inflamed: true, svg: null };
   var KIND = { biologic: 'Biologic', small: 'Small molecule', conventional: 'Conventional' };
@@ -351,7 +352,10 @@
       if (scroll) $('#pa-ibd').scrollIntoView({ behavior: 'smooth', block: 'start' });
     } else {
       var m = moduleFor(cid);
-      if (!m) { /* e.g. SBP antibiotics: liver maps */ if (scroll) $('#pa-liver').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+      if (!m) {
+        if (cid === 'sbpabx') { if (scroll) $('#pa-liver').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+        studyDrug(d); if (scroll) $('#pa-study').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; /* e.g. tranexamic acid: no artwork */
+      }
       atlasModule(m, cid, d);
       if (scroll) $('#pa-atlas').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
