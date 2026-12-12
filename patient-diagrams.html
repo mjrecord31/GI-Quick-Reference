@@ -577,7 +577,7 @@ main tbody td.lab-h *{visibility:hidden}
 <div class="navlabel">On this page</div>
 <nav id="nav" aria-label="Sections on this page"><div class="navtopic"><div class="subnav" id="pd-sidenav">
 <a href="#pd-library">Diagram library</a>
-<a href="#pl-cat-upper-gi">Upper GI</a><a href="#pl-cat-hepatobiliary">Hepatobiliary</a><a href="#pl-cat-pancreas">Pancreas</a><a href="#pl-cat-small-bowel">Small Bowel</a><a href="#pl-cat-colon">Colon</a><a href="#pl-cat-rectum-and-pelvic-floor">Rectum and Pelvic Floor</a><a href="#pl-cat-lines-drains-and-tubes">Lines, Drains and Tubes</a><a href="#pl-cat-ostomies">Ostomies</a>
+<a href="#pl-cat-upper-gi">Upper GI</a><a href="#pl-cat-hepatobiliary">Hepatobiliary</a><a href="#pl-cat-pancreas">Pancreas</a><a href="#pl-cat-small-bowel">Small Bowel</a><a href="#pl-cat-colon">Colon</a><a href="#pl-cat-rectum-and-pelvic-floor">Rectum and Pelvic Floor</a><a href="#pl-cat-lines-drains-and-tubes">Lines, Drains and Tubes</a><a href="#pl-cat-ostomies">Ostomies</a><a href="#pl-cat-surgery-esophagus-and-reflux">Surgery: Esophagus and Reflux</a><a href="#pl-cat-surgery-stomach">Surgery: Stomach</a><a href="#pl-cat-surgery-weight-loss">Surgery: Weight Loss</a><a href="#pl-cat-surgery-pancreas">Surgery: Pancreas</a><a href="#pl-cat-surgery-liver-and-bile-ducts">Surgery: Liver and Bile Ducts</a><a href="#pl-cat-surgery-colon-and-rectum">Surgery: Colon and Rectum</a><a href="#pl-cat-surgery-liver-and-blood-flow">Surgery: Liver and Blood Flow</a><a href="#pl-cat-transplant">Transplant</a><a href="#pl-cat-endoscopic-procedures">Endoscopic Procedures</a>
 <a href="#pd-roadmap">Roadmap</a>
 </div></div></nav>
 <div class="navlabel">Status</div><div style="font-size:12px;opacity:.78;padding:0 10px">Educational illustrations. Simplified, not to scale.</div>
@@ -592,7 +592,7 @@ main tbody td.lab-h *{visibility:hidden}
 <section class="hero" id="pd-top">
 <div class="kicker">Patient education library</div>
 <h1>Patient Education Diagrams</h1>
-<p>Printable blank GI anatomy templates for patient counseling and bedside teaching.</p>
+<p>Printable blank GI anatomy templates for patient counseling and bedside teaching, including the anatomy after every operation in the Surgical anatomy section.</p>
 <p class="pd-sub">Click any diagram to open it here, choose which labels to keep, and print that version. The Labels switch on each card gives the fully labeled or fully blank PDF.</p>
 <div class="callout warn pd-disclaimer" role="note"><div>These diagrams are intended for educational use and patient communication. They are simplified anatomical illustrations and are not intended to replace formal medical imaging or procedural documentation.</div></div>
 </section>
@@ -900,7 +900,7 @@ function reveal(id) {
     root: root,
     items: patientDiagrams,
     namespace: 'gi-diagrams',
-    categories: ['Upper GI', 'Hepatobiliary', 'Pancreas', 'Small Bowel', 'Colon', 'Rectum and Pelvic Floor', 'Lines, Drains and Tubes', 'Ostomies'],
+    categories: ['Upper GI', 'Hepatobiliary', 'Pancreas', 'Small Bowel', 'Colon', 'Rectum and Pelvic Floor', 'Lines, Drains and Tubes', 'Ostomies', 'Surgery: Esophagus and Reflux', 'Surgery: Stomach', 'Surgery: Weight Loss', 'Surgery: Pancreas', 'Surgery: Liver and Bile Ducts', 'Surgery: Colon and Rectum', 'Surgery: Liver and Blood Flow', 'Transplant', 'Endoscopic Procedures'],
     labels: { item: 'diagram', items: 'diagrams' },
     thumbAction: 'labels'          // click a thumbnail to open it in the label viewer
   });

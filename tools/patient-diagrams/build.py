@@ -4,6 +4,7 @@ Build the Patient Education Diagram files from diagrams.py.
     python3 tools/patient-diagrams/build.py               # SVG + PDF + PNG for every drawn diagram
     python3 tools/patient-diagrams/build.py colon-anatomy # just one
     python3 tools/patient-diagrams/build.py --write-data  # also (re)write the website data file
+    python3 tools/patient-diagrams/build.py --surgeries   # only the anatomy-after-surgery set (surgeries.py)
 
 Output (relative to the repo root):
     assets/patient-diagrams/svg/<id>.svg          line drawing (also the base layer for the future Draw Online canvas)
@@ -26,8 +27,9 @@ OUT = os.path.join(ROOT, "assets", "patient-diagrams")
 sys.path.insert(0, HERE)
 from diagrams import DIAGRAMS as _ANATOMY, render_diagram, BLANK_VIEWBOX  # noqa: E402
 from devices import DEVICES  # noqa: E402
+from surgeries import SURGERIES  # noqa: E402
 
-DIAGRAMS = _ANATOMY + DEVICES   # anatomy templates, then lines/drains/tubes and ostomies
+DIAGRAMS = _ANATOMY + DEVICES + SURGERIES   # anatomy templates, lines/drains/tubes and ostomies, then anatomy after surgery
 
 FONT = "Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif"
 
@@ -60,6 +62,8 @@ body{{font-family:{FONT};color:#111;display:flex;flex-direction:column;height:7.
 def main(argv):
     write_data = "--write-data" in argv
     only = [a for a in argv if not a.startswith("--")]
+    if "--surgeries" in argv:
+        only += [row[0] for row in SURGERIES]
     for sub in ("svg", "pdf", "thumbnails", "metadata"):
         os.makedirs(os.path.join(OUT, sub), exist_ok=True)
     jobs, manifest = [], []
