@@ -584,6 +584,31 @@ div.flow.flow-stack>.arrow{flex:none;height:18px;transform:rotate(90deg)!importa
 .vz-full.anat-figure .vz-t:not(.vz-zoomed)>svg{max-height:none}
 @media(max-width:700px),(orientation:portrait){.vz-full.anat-figure .vz-t{height:auto;min-height:0}.vz-full.anat-figure .vz-t:not(.vz-zoomed)>svg{height:auto!important}.vz-full.anat-figure .vz-t.vz-zoomed{height:calc(100dvh - 170px)}}
 .vz-full .vz-bar .anat-fsw .sw-track{width:34px;height:20px}.vz-full .vz-bar .anat-fsw .sw-knob{width:14px;height:14px}.vz-full .vz-bar .anat-fsw[aria-checked="true"] .sw-knob{left:17px}
+/* side-by-side full screen (reference + selected) */
+.anat-fs2bar{display:none}
+.anat-stage.anat-fs2{position:fixed!important;inset:0!important;z-index:2147483000!important;margin:0!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr) auto;gap:8px 12px;background:var(--paper)!important;padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))!important;overflow:hidden;max-width:none!important;width:auto!important}
+.anat-fs2 .anat-fs2bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;grid-column:1 / -1;padding:2px 0 6px;border-bottom:1px solid var(--line)}
+.anat-fs2bar .anat-fs2ttl{font-size:15px;margin-right:4px}
+.anat-fs2bar .anat-fs2pick,.anat-fs2bar .anat-fs2sw{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.anat-fs2bar .anat-switch{font-size:13px;padding:2px}
+.anat-fs2bar .anat-switch .sw-track{width:34px;height:20px}.anat-fs2bar .anat-switch .sw-knob{width:14px;height:14px}.anat-fs2bar .anat-switch[aria-checked="true"] .sw-knob{left:17px}
+.anat-fs2bar>button:not(.anat-switch){font:inherit;font-size:13px;font-weight:700;height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--btnline);background:var(--btn);color:var(--btnfg);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.anat-fs2bar>button svg{width:15px;height:15px;flex:none}
+.anat-fs2bar .anat-fs2one{margin-left:auto}
+.anat-fs2bar .fst{margin-right:0}
+.anat-fs2 .anat-figure{display:flex;flex-direction:column;min-height:0;min-width:0;margin:0;overflow:hidden}
+.anat-fs2 .anat-figure[hidden]{display:none}
+.anat-fs2 .vz-t{flex:1 1 auto;min-height:0;max-height:none!important;overflow:auto!important;display:flex;align-items:flex-start;justify-content:flex-start}
+.anat-fs2 .vz-t>svg{margin:auto!important;flex:none!important}
+.anat-fs2 .vz-bar{margin:2px 0 4px}
+.anat-fs2 .vz-hint,.anat-fs2 .anat-scrollhint,.anat-fs2 .anat-fslegend,.anat-fs2 .vz-bar button[aria-label="Full screen"],.anat-fs2 .vz-bar button[aria-label="Exit full screen"]{display:none!important}
+.anat-fs2 figcaption{flex:none;max-height:16vh;overflow:auto;font-size:13px;padding-top:4px}
+.anat-fs2 figcaption .anat-effects,.anat-fs2 figcaption .anat-notes{display:none!important}
+.anat-fs2>.anat-legend{grid-column:1 / -1;max-height:14vh;overflow:auto;margin:0;padding:6px 10px}
+.anat-fs2>.anat-legend h4{display:none}
+.anat-fs2>.anat-legend ul{display:flex!important;flex-wrap:wrap;gap:4px 16px;font-size:12px}
+.anat-fs2>.anat-legend li.dim{display:none}
+@media(max-width:760px),(orientation:portrait){.anat-stage.anat-fs2{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr) minmax(0,1fr) auto;gap:4px}.anat-fs2 figcaption{display:none}.anat-fs2 .anat-panel-tag{margin:0}.anat-fs2bar{gap:4px 10px!important}.anat-fs2bar .anat-fs2ttl{display:none}.anat-fs2bar .anat-fs2one{margin-left:0}.anat-fs2>.anat-legend{max-height:9vh;padding:4px 8px}.anat-fs2 .vz-bar{margin:0 0 2px}}
 svg text.lab-hid,svg .lab-hid-ln{visibility:hidden}
 .vz-t svg text{cursor:pointer}
 svg .lab-ph{fill:transparent;stroke:none;opacity:0;cursor:default}
@@ -1396,7 +1421,8 @@ if(location.hash)reveal(decodeURIComponent(location.hash.slice(1)),true);
     function render(){t.style.setProperty('--vz',sc);t.classList.toggle('vz-zoomed',sc>1.001);t.classList.toggle('vz-small',sc<0.999);
       pct.textContent=Math.round(sc*100)+'%';bo.disabled=sc<=MIN+1e-3;bi.disabled=sc>=MAX-1e-3;bf.disabled=Math.abs(sc-1)<1e-3;applySize();}
     // full screen: 100% = the drawing fitted to the screen, and zoom scales that fitted size (in px)
-    let fit=null;
+    let fit=null,sized=false;
+    const inFs=()=>openFig===fig||!!t.closest('.anat-fs2');
     function fitSize(){const svg=t.querySelector(':scope>svg');if(!svg)return;const vb=svg.viewBox&&svg.viewBox.baseVal;
       const ar=vb&&vb.width&&vb.height?vb.width/vb.height:1.5;const z=t.classList.contains('vz-zoomed'),sm=t.classList.contains('vz-small');
       t.classList.remove('vz-zoomed','vz-small');const d0=svg.style.display;svg.style.display='none';
@@ -1404,15 +1430,25 @@ if(location.hash)reveal(decodeURIComponent(location.hash.slice(1)),true);
       svg.style.display=d0;t.classList.toggle('vz-zoomed',z);t.classList.toggle('vz-small',sm);
       let w=W,h=W/ar;if(H>=120&&h>H){h=H;w=H*ar;}fit={w:Math.max(80,Math.floor(w)),h:Math.max(60,Math.floor(h))};}
     function applySize(){const svg=t.querySelector(':scope>svg');if(!svg)return;const S=svg.style;
-      if(openFig===fig&&fit){S.setProperty('width',fit.w*sc+'px','important');S.setProperty('height',fit.h*sc+'px','important');['min-width','max-width','max-height'].forEach(p=>S.setProperty(p,p==='min-width'?'0':'none','important'));}
-      else ['width','height','min-width','max-width','max-height'].forEach(p=>S.removeProperty(p));}
-    window.addEventListener('resize',()=>{if(openFig!==fig)return;const k=fit?fit.w:0;fitSize();if(fit&&k&&sc>1){t.scrollLeft*=fit.w/k;t.scrollTop*=fit.w/k;}render();});
+      if(inFs()&&fit){sized=true;S.setProperty('width',fit.w*sc+'px','important');S.setProperty('height',fit.h*sc+'px','important');['min-width','max-width','max-height'].forEach(p=>S.setProperty(p,p==='min-width'?'0':'none','important'));}
+      else if(sized){sized=false;['width','height','min-width','max-width','max-height'].forEach(p=>S.removeProperty(p));}}
+    // refit whenever the space changes while full screen (resize, entering or leaving side-by-side full screen)
+    let lastWH='';
+    function refit(){if(!inFs()){fit=null;lastWH='';if(sized)render();return;}
+      const wh=t.clientWidth+'x'+t.clientHeight;if(wh===lastWH&&fit&&sized)return;lastWH=wh;
+      const k=fit?fit.w:0;fitSize();if(fit&&k&&sc>1){t.scrollLeft*=fit.w/k;t.scrollTop*=fit.w/k;}render();}
+    window.addEventListener('resize',refit);
+    if(window.ResizeObserver)new ResizeObserver(()=>requestAnimationFrame(refit)).observe(t);
+    t.__vzRefit=()=>{lastWH='';refit();};
     // zoom keeping the point under (cx,cy) fixed; default = centre of the visible area
     function zoomAt(ns,cx,cy){ns=Math.max(MIN,Math.min(MAX,ns));if(Math.abs(ns-1)<0.04)ns=1;
+      if(inFs()&&!fit)fitSize();
       const r=t.getBoundingClientRect();if(cx==null){cx=r.left+t.clientWidth/2;cy=r.top+t.clientHeight/2;}
-      const ox=cx-r.left,oy=cy-r.top,px=t.scrollLeft+ox,py=t.scrollTop+oy,k=ns/sc;
-      sc=ns;render();t.scrollLeft=px*k-ox;t.scrollTop=py*k-oy;}
-    function open(){if(openFig)openFig.__vzClose();openFig=fig;fig.classList.add('vz-full');root.classList.add('vz-lock');
+      const svg=t.querySelector(':scope>svg'),a=svg.getBoundingClientRect(),cl=v=>Math.max(0,Math.min(1,v));
+      const fx=a.width?cl((cx-a.left)/a.width):.5,fy=a.height?cl((cy-a.top)/a.height):.5;
+      sc=ns;render();const b=svg.getBoundingClientRect();
+      t.scrollLeft+=b.left-(cx-fx*b.width);t.scrollTop+=b.top-(cy-fy*b.height);}
+    function open(){if(openFig)openFig.__vzClose();if(fig.__vzOpenHook&&fig.__vzOpenHook())return;openFig=fig;fig.classList.add('vz-full');root.classList.add('vz-lock');
       bx.innerHTML=IC.exit+'<span>Exit full screen</span>';bx.setAttribute('aria-label','Exit full screen');bx.title='Exit full screen (Esc)';
       try{if(fig.requestFullscreen&&document.fullscreenEnabled)fig.requestFullscreen().catch(()=>{});}catch(e){}
       fitSize();render();bx.focus();}
@@ -1420,7 +1456,7 @@ if(location.hash)reveal(decodeURIComponent(location.hash.slice(1)),true);
       bx.innerHTML=IC.full+'<span>Full screen</span>';bx.setAttribute('aria-label','Full screen');bx.title='Full screen';
       try{if(document.fullscreenElement===fig)document.exitFullscreen().catch(()=>{});}catch(e){}
       render();fig.scrollIntoView({block:'nearest'});}
-    fig.__vzClose=close;
+    fig.__vzClose=close;fig.__vzOpen=open;
     // pointers: mouse drag to pan when zoomed; two-finger pinch to zoom
     const pts=new Map();let d=null,moved=false,pinch=null;
     t.addEventListener('pointerdown',e=>{
@@ -1864,6 +1900,56 @@ navLinks.forEach(a=>{const el=document.getElementById(a.getAttribute('href').sli
     sync();
     const mo=new MutationObserver(sync);
     ['anat-tog-p','anat-tog-c'].forEach(id=>mo.observe($(id),{attributes:true,attributeFilter:['aria-checked']}));
+  })(0);
+  // ---------- side-by-side full screen: reference and selected diagrams fill the screen together ----------
+  (function sideBySideFullScreen(tries){
+    const stage=$('anat-stage'),figs=[REF.fig,MAIN.fig];
+    if(!figs.every(f=>f.querySelector('.vz-bar'))){if(tries<80)setTimeout(()=>sideBySideFullScreen(tries+1),50);return;}
+    const html=document.documentElement,pick=document.querySelector('.anat-refpick'),pickHome=pick&&pick.parentNode,pickNext=pick&&pick.nextSibling;
+    const IC_EXIT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+    const IC_ONE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/></svg>';
+    // header, shown only in side-by-side full screen
+    const head=document.createElement('div');head.className='anat-fs2bar';head.setAttribute('role','toolbar');head.setAttribute('aria-label','Side-by-side full screen controls');
+    head.innerHTML='<b class="anat-fs2ttl">Side by side</b><span class="anat-fs2pick"></span><span class="anat-fs2sw"></span>'+
+      '<button type="button" class="anat-fs2one">'+IC_ONE+'<span>Single view</span></button><button type="button" class="anat-fs2exit">'+IC_EXIT+'<span>Exit full screen</span></button>';
+    stage.insertBefore(head,stage.firstChild);
+    const swBox=head.querySelector('.anat-fs2sw'),mini=[];
+    [['anat-tog-p','sw-p','Physiology','Absorption & physiology'],['anat-tog-c','sw-c','Complications','Complications & risks']].forEach(([id,cls,text,full])=>{
+      const main=$(id),b=document.createElement('button');b.type='button';b.className='anat-switch '+cls;b.setAttribute('role','switch');b.setAttribute('aria-label',full);
+      b.innerHTML='<span class="sw-track"><span class="sw-knob"></span></span><span>'+text+'</span>';b.addEventListener('click',()=>main.click());b.__main=main;mini.push(b);swBox.appendChild(b);});
+    const sync=()=>mini.forEach(b=>b.setAttribute('aria-checked',b.__main.getAttribute('aria-checked')||'false'));sync();
+    const mo=new MutationObserver(sync);['anat-tog-p','anat-tog-c'].forEach(id=>mo.observe($(id),{attributes:true,attributeFilter:['aria-checked']}));
+    // a "Side by side" switch inside the single-figure full screen toolbar
+    figs.forEach(fig=>{const bar=fig.querySelector('.vz-bar');if(bar.querySelector('.anat-fsside'))return;
+      const b=document.createElement('button');b.type='button';b.className='anat-switch anat-fsw anat-fsside';b.setAttribute('role','switch');b.setAttribute('aria-checked','false');
+      b.setAttribute('aria-label','Side by side with the reference');b.innerHTML='<span class="sw-track"><span class="sw-knob"></span></span><span>Side by side</span>';
+      b.addEventListener('click',()=>{if(fig.__vzClose)fig.__vzClose();setSide(true);open2();});
+      const sw=bar.querySelectorAll('.anat-fsw:not(.anat-fsside)');bar.insertBefore(b,sw.length?sw[0]:bar.firstChild);
+      // pressing a figure's Full screen while the page is in side-by-side mode opens both together
+      fig.__vzOpenHook=()=>{if(state.mode!=='side')return false;open2();return true;};});
+    function setSide(v){const want=v?'side':'single';if(state.mode!==want){state.mode=want;save();render();}}
+    let on=false,native=false;
+    function refitAll(){figs.forEach(f=>{const t=f.querySelector('.vz-t');if(t&&t.__vzRefit)t.__vzRefit();});}
+    function open2(){if(on)return;on=true;stage.classList.add('anat-fs2');html.classList.add('vz-lock');
+      if(pick)head.querySelector('.anat-fs2pick').appendChild(pick);
+      try{if(stage.requestFullscreen&&document.fullscreenEnabled){const go=()=>stage.requestFullscreen().then(()=>{native=true;}).catch(()=>{});
+        if(document.fullscreenElement)document.exitFullscreen().then(go).catch(go);else go();}}catch(e){}
+      requestAnimationFrame(()=>{refitAll();head.querySelector('.anat-fs2exit').focus();});}
+    function close2(toSingle){if(!on)return;on=false;stage.classList.remove('anat-fs2');html.classList.remove('vz-lock');
+      if(pick&&pickHome)pickHome.insertBefore(pick,pickNext);
+      const wasNative=native;native=false;
+      // leave the stage's browser full screen first, so the single view does not nest inside it
+      const exitNative=()=>{try{if(document.fullscreenElement===stage)return document.exitFullscreen();}catch(e){}return Promise.resolve();};
+      if(toSingle){setSide(false);const go=()=>setTimeout(()=>{if(MAIN.fig.__vzOpen&&!MAIN.fig.classList.contains('vz-full'))MAIN.fig.__vzOpen();},30);
+        if(wasNative)exitNative().then(go,go);else go();}
+      else{if(wasNative)exitNative().catch(()=>{});stage.scrollIntoView({block:'nearest'});}
+      requestAnimationFrame(refitAll);}
+    head.querySelector('.anat-fs2exit').addEventListener('click',()=>close2(false));
+    head.querySelector('.anat-fs2one').addEventListener('click',()=>close2(true));
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&on)close2(false);});
+    document.addEventListener('fullscreenchange',()=>{if(on&&native&&document.fullscreenElement!==stage)close2(false);});
+    // if side by side is turned off some other way while open, fall back to the single full screen
+    new MutationObserver(()=>{if(on&&!stage.classList.contains('side'))close2(true);}).observe(stage,{attributes:true,attributeFilter:['class']});
   })(0);
   const tb=$('anat-tbody');
   DATA.views.forEach(v=>{const tr=document.createElement('tr');tr.dataset.view=v.id;tr.dataset.cat=v.category;

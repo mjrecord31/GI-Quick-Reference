@@ -2,7 +2,7 @@
   Full-screen text controls (all pages)
   =====================================
   When any figure enters full screen (shell figures: .vz-full; pharmacology atlas apps: .pa-app.pa-fs;
-  visual pathway players: .vp-player.vp-fs)
+  visual pathway players: .vp-player.vp-fs; surgical anatomy side by side: .anat-stage.anat-fs2)
   a small "Text" group is added to that figure's toolbar:
     A−  /  size %  /  A+    scales every SVG label in the figure (60%–250%) and the step description
     Contrast               bolder labels, a halo behind labels that sit on the page background,
@@ -19,7 +19,7 @@
 
   var css = document.createElement('style');
   css.textContent =
-    '.fst{display:inline-flex;align-items:center;gap:4px;margin-right:auto;flex-wrap:nowrap}' +
+    '.fst{display:inline-flex;align-items:center;gap:4px;margin-right:auto;flex-wrap:nowrap}.fst[hidden]{display:none!important}' +
     '.fst .fst-l{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-right:2px}' +
     '.fst button{font:inherit;font-size:13px;font-weight:800;min-width:34px;height:32px;padding:0 9px;border-radius:8px;border:1px solid var(--btnline,var(--line));background:var(--btn,var(--paper));color:var(--btnfg,var(--ink));cursor:pointer}' +
     '.fst button:disabled{opacity:.45;cursor:default}' +
@@ -164,6 +164,9 @@
   /* ---------- toolbar group ---------- */
   /* where the group goes: pharmacology = beside the zoom bar inside the (wrapping) caption row; shell = start of .vz-bar */
   function slotFor(box) {
+    /* surgical anatomy side-by-side full screen: the shared header bar */
+    var hb = box.querySelector(':scope > .anat-fs2bar');
+    if (hb) return { parent: hb, before: hb.querySelector('.anat-fs2one') };
     var fsb = box.querySelector('.pa-fsbtn');
     if (fsb) { var zb = fsb.parentNode; return { parent: zb.parentNode, before: zb }; }
     var vb = box.querySelector('.vz-bar');
@@ -345,7 +348,7 @@
 
   /* ---------- tracking which containers are full screen ---------- */
   var active = [];   /* {box, mo} */
-  function isFull(el) { var c = el.classList; return c.contains('vz-full') || (c.contains('pa-app') && c.contains('pa-fs')) || (c.contains('vp-player') && c.contains('vp-fs')); }
+  function isFull(el) { var c = el.classList; return c.contains('vz-full') || (c.contains('pa-app') && c.contains('pa-fs')) || (c.contains('vp-player') && c.contains('vp-fs')) || (c.contains('anat-stage') && c.contains('anat-fs2')); }
   function refreshAll() { active.forEach(function (a) { var g = ensureGroup(a.box); if (g) sync(g); applyTo(a.box); }); }
   function enter(box) {
     if (active.some(function (a) { return a.box === box; })) return;
@@ -374,7 +377,7 @@
   }
   function check(el) { if (isFull(el)) enter(el); else if (active.some(function (a) { return a.box === el; })) leave(el); }
   new MutationObserver(function (list) {
-    list.forEach(function (m) { if (m.target.nodeType === 1 && (m.target.classList.contains('vz-full') || m.target.classList.contains('pa-app') || m.target.classList.contains('vp-player') || active.some(function (a) { return a.box === m.target; }))) check(m.target); });
+    list.forEach(function (m) { if (m.target.nodeType === 1 && (m.target.classList.contains('vz-full') || m.target.classList.contains('pa-app') || m.target.classList.contains('vp-player') || m.target.classList.contains('anat-stage') || active.some(function (a) { return a.box === m.target; }))) check(m.target); });
   }).observe(document.body, { attributes: true, attributeFilter: ['class'], subtree: true });
   /* theme changes alter colours: recompute the contrast classes */
   new MutationObserver(function () { if (active.length) refreshAll(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
