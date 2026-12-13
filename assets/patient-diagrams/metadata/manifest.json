@@ -1036,6 +1036,17 @@
       "thumbnailBlank": "assets/patient-diagrams/thumbnails/surg-ostomy-blank.png"
     },
     {
+      "id": "surg-ace",
+      "title": "Bowel Flush Channel (Malone ACE)",
+      "category": "Surgery: Colon and Rectum",
+      "description": "The appendix is made into a small channel to the skin so the colon can be flushed from above each day.",
+      "svg": "assets/patient-diagrams/svg/surg-ace.svg",
+      "pdf": "assets/patient-diagrams/pdf/surg-ace.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/surg-ace.png",
+      "pdfBlank": "assets/patient-diagrams/pdf/surg-ace-blank.pdf",
+      "thumbnailBlank": "assets/patient-diagrams/thumbnails/surg-ace-blank.png"
+    },
+    {
       "id": "surg-hartmann",
       "title": "Hartmann's Procedure",
       "category": "Surgery: Colon and Rectum",
@@ -1179,6 +1190,28 @@
       "thumbnailBlank": "assets/patient-diagrams/thumbnails/surg-ldt-blank.png"
     },
     {
+      "id": "surg-ngj",
+      "title": "Two-Channel Nose Tube (Nasogastric-Jejunal)",
+      "category": "Lines, Drains and Tubes",
+      "description": "One tube through the nose: one channel drains the stomach, the other feeds the small bowel.",
+      "svg": "assets/patient-diagrams/svg/surg-ngj.svg",
+      "pdf": "assets/patient-diagrams/pdf/surg-ngj.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/surg-ngj.png",
+      "pdfBlank": "assets/patient-diagrams/pdf/surg-ngj-blank.pdf",
+      "thumbnailBlank": "assets/patient-diagrams/thumbnails/surg-ngj-blank.png"
+    },
+    {
+      "id": "surg-pteg",
+      "title": "Feeding or Drainage Tube Through the Neck (PTEG)",
+      "category": "Lines, Drains and Tubes",
+      "description": "A tube that enters the food pipe through the neck and runs down into the stomach, without going through the belly.",
+      "svg": "assets/patient-diagrams/svg/surg-pteg.svg",
+      "pdf": "assets/patient-diagrams/pdf/surg-pteg.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/surg-pteg.png",
+      "pdfBlank": "assets/patient-diagrams/pdf/surg-pteg-blank.pdf",
+      "thumbnailBlank": "assets/patient-diagrams/thumbnails/surg-pteg-blank.png"
+    },
+    {
       "id": "surg-irg",
       "title": "Radiologic Gastrostomy (Feeding Tube)",
       "category": "Lines, Drains and Tubes",
@@ -1201,6 +1234,28 @@
       "thumbnailBlank": "assets/patient-diagrams/thumbnails/surg-surgg-blank.png"
     },
     {
+      "id": "surg-lapg",
+      "title": "Laparoscopic Gastrostomy (Feeding Tube)",
+      "category": "Lines, Drains and Tubes",
+      "description": "A feeding tube placed into the stomach with keyhole surgery, with the stomach stitched to the belly wall.",
+      "svg": "assets/patient-diagrams/svg/surg-lapg.svg",
+      "pdf": "assets/patient-diagrams/pdf/surg-lapg.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/surg-lapg.png",
+      "pdfBlank": "assets/patient-diagrams/pdf/surg-lapg-blank.pdf",
+      "thumbnailBlank": "assets/patient-diagrams/thumbnails/surg-lapg-blank.png"
+    },
+    {
+      "id": "surg-ventg",
+      "title": "Venting Gastrostomy (Drainage Tube)",
+      "category": "Lines, Drains and Tubes",
+      "description": "A tube into the stomach that drains fluid to a bag when the bowel is blocked, to ease nausea and vomiting.",
+      "svg": "assets/patient-diagrams/svg/surg-ventg.svg",
+      "pdf": "assets/patient-diagrams/pdf/surg-ventg.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/surg-ventg.png",
+      "pdfBlank": "assets/patient-diagrams/pdf/surg-ventg-blank.pdf",
+      "thumbnailBlank": "assets/patient-diagrams/thumbnails/surg-ventg-blank.png"
+    },
+    {
       "id": "surg-dpej",
       "title": "Jejunostomy Tube by Scope (DPEJ)",
       "category": "Lines, Drains and Tubes",
@@ -1210,6 +1265,17 @@
       "thumbnail": "assets/patient-diagrams/thumbnails/surg-dpej.png",
       "pdfBlank": "assets/patient-diagrams/pdf/surg-dpej-blank.pdf",
       "thumbnailBlank": "assets/patient-diagrams/thumbnails/surg-dpej-blank.png"
+    },
+    {
+      "id": "surg-eusj",
+      "title": "Feeding Tube Through a Stomach-to-Bowel Stent",
+      "category": "Lines, Drains and Tubes",
+      "description": "A stomach feeding tube with a long end that passes through a stent into the small bowel.",
+      "svg": "assets/patient-diagrams/svg/surg-eusj.svg",
+      "pdf": "assets/patient-diagrams/pdf/surg-eusj.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/surg-eusj.png",
+      "pdfBlank": "assets/patient-diagrams/pdf/surg-eusj-blank.pdf",
+      "thumbnailBlank": "assets/patient-diagrams/thumbnails/surg-eusj-blank.png"
     },
     {
       "id": "surg-surgj",

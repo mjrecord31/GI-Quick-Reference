@@ -35,9 +35,14 @@ FREQ = {
     'tips': 3, 'dsrs': 1, 'mesocaval': 1, 'brto': 2, 'hepatectomy': 3, 'ldt': 3,
     # feeding tubes
     'ng': 4, 'nj': 3, 'gtube': 4, 'irg': 3, 'surgg': 2, 'pegj': 3, 'dpej': 2, 'surgj': 2, 'rygbg': 2,
+    'btube': 3, 'irgj': 3, 'ventg': 2, 'ngj': 2, 'lapg': 2, 'pteg': 1, 'eusj': 1, 'ace': 1,
 }
 
 NOTES = {
+    'ventg': 'Mostly palliative care and gynecologic or GI oncology.',
+    'pteg': 'Mainly used in Japan; few Western centers.',
+    'eusj': 'Emerging, expert centers only.',
+    'ace': 'Mostly children (spina bifida, anorectal malformations); some adults.',
     'b1': 'Still a standard reconstruction after distal gastrectomy for cancer in East Asia; in Western practice now met mainly in older patients after ulcer surgery.',
     'b2': 'Common in older patients who had ulcer surgery decades ago and after distal gastrectomy for cancer; rarely done new for ulcers.',
     'vagpyl': 'A historic ulcer operation; met mainly in older patients. Pyloroplasty alone is used for gastroparesis.',

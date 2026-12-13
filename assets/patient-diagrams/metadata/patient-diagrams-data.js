@@ -1486,6 +1486,84 @@ const patientDiagrams = [
     svg: "assets/patient-diagrams/svg/surg-rygbg.svg",
     tags: ["gastrostomy", "RYGB", "feeding tube", "surgery", "after surgery", "anatomy after surgery"],
     status: "ready"
+  },
+  {
+    id: "surg-ventg",
+    title: "Venting Gastrostomy (Drainage Tube)",
+    category: "Lines, Drains and Tubes",
+    description: "A tube into the stomach that drains fluid to a bag when the bowel is blocked, to ease nausea and vomiting.",
+    thumbnail: "assets/patient-diagrams/svg/surg-ventg.svg",
+    pdf: "assets/patient-diagrams/pdf/surg-ventg.pdf",
+    thumbnailBlank: "assets/patient-diagrams/svg/surg-ventg-blank.svg",
+    pdfBlank: "assets/patient-diagrams/pdf/surg-ventg-blank.pdf",
+    svg: "assets/patient-diagrams/svg/surg-ventg.svg",
+    tags: ["venting G-tube", "decompression", "bowel obstruction", "palliative", "procedure", "anatomy after procedure"],
+    status: "ready"
+  },
+  {
+    id: "surg-ngj",
+    title: "Two-Channel Nose Tube (Nasogastric-Jejunal)",
+    category: "Lines, Drains and Tubes",
+    description: "One tube through the nose: one channel drains the stomach, the other feeds the small bowel.",
+    thumbnail: "assets/patient-diagrams/svg/surg-ngj.svg",
+    pdf: "assets/patient-diagrams/pdf/surg-ngj.pdf",
+    thumbnailBlank: "assets/patient-diagrams/svg/surg-ngj-blank.svg",
+    pdfBlank: "assets/patient-diagrams/pdf/surg-ngj-blank.pdf",
+    svg: "assets/patient-diagrams/svg/surg-ngj.svg",
+    tags: ["NGJ", "nasojejunal", "pancreatitis", "feeding tube", "procedure", "anatomy after procedure"],
+    status: "ready"
+  },
+  {
+    id: "surg-lapg",
+    title: "Laparoscopic Gastrostomy (Feeding Tube)",
+    category: "Lines, Drains and Tubes",
+    description: "A feeding tube placed into the stomach with keyhole surgery, with the stomach stitched to the belly wall.",
+    thumbnail: "assets/patient-diagrams/svg/surg-lapg.svg",
+    pdf: "assets/patient-diagrams/pdf/surg-lapg.pdf",
+    thumbnailBlank: "assets/patient-diagrams/svg/surg-lapg-blank.svg",
+    pdfBlank: "assets/patient-diagrams/pdf/surg-lapg-blank.pdf",
+    svg: "assets/patient-diagrams/svg/surg-lapg.svg",
+    tags: ["G-tube", "laparoscopic", "feeding tube", "procedure", "anatomy after procedure"],
+    status: "ready"
+  },
+  {
+    id: "surg-pteg",
+    title: "Feeding or Drainage Tube Through the Neck (PTEG)",
+    category: "Lines, Drains and Tubes",
+    description: "A tube that enters the food pipe through the neck and runs down into the stomach, without going through the belly.",
+    thumbnail: "assets/patient-diagrams/svg/surg-pteg.svg",
+    pdf: "assets/patient-diagrams/pdf/surg-pteg.pdf",
+    thumbnailBlank: "assets/patient-diagrams/svg/surg-pteg-blank.svg",
+    pdfBlank: "assets/patient-diagrams/pdf/surg-pteg-blank.pdf",
+    svg: "assets/patient-diagrams/svg/surg-pteg.svg",
+    tags: ["PTEG", "transesophageal", "drainage", "feeding tube", "procedure", "anatomy after procedure"],
+    status: "ready"
+  },
+  {
+    id: "surg-eusj",
+    title: "Feeding Tube Through a Stomach-to-Bowel Stent",
+    category: "Lines, Drains and Tubes",
+    description: "A stomach feeding tube with a long end that passes through a stent into the small bowel.",
+    thumbnail: "assets/patient-diagrams/svg/surg-eusj.svg",
+    pdf: "assets/patient-diagrams/pdf/surg-eusj.pdf",
+    thumbnailBlank: "assets/patient-diagrams/svg/surg-eusj-blank.svg",
+    pdfBlank: "assets/patient-diagrams/pdf/surg-eusj-blank.pdf",
+    svg: "assets/patient-diagrams/svg/surg-eusj.svg",
+    tags: ["EUS", "LAMS", "J-tube", "PEG-J", "feeding tube", "procedure", "anatomy after procedure"],
+    status: "ready"
+  },
+  {
+    id: "surg-ace",
+    title: "Bowel Flush Channel (Malone ACE)",
+    category: "Surgery: Colon and Rectum",
+    description: "The appendix is made into a small channel to the skin so the colon can be flushed from above each day.",
+    thumbnail: "assets/patient-diagrams/svg/surg-ace.svg",
+    pdf: "assets/patient-diagrams/pdf/surg-ace.pdf",
+    thumbnailBlank: "assets/patient-diagrams/svg/surg-ace-blank.svg",
+    pdfBlank: "assets/patient-diagrams/pdf/surg-ace-blank.pdf",
+    svg: "assets/patient-diagrams/svg/surg-ace.svg",
+    tags: ["ACE", "Malone", "appendicostomy", "cecostomy", "constipation", "incontinence", "surgery", "after surgery", "anatomy after surgery"],
+    status: "ready"
   }
 ];
 

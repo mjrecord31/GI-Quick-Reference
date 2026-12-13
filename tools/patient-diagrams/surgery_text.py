@@ -21,9 +21,9 @@ CATEGORY = {
     "feeding": "Lines, Drains and Tubes",
 }
 
-# already in the library: NG tube, nasoenteric tube, PEG, GJ tube, esophageal stent,
+# already in the library: NG tube, nasoenteric tube, PEG, GJ tube (irgj), button (btube), esophageal stent,
 # cholecystostomy tube, biliary drain, TIPS
-SKIP = {"ng", "nj", "gtube", "pegj", "esostent", "pcchole", "ptbd", "tips"}
+SKIP = {"ng", "nj", "gtube", "pegj", "btube", "irgj", "esostent", "pcchole", "ptbd", "tips"}
 
 J = "Join (connection)"   # suffix used in several labels
 
@@ -189,6 +189,17 @@ LABELS = {
     "Catheter (tunneled)": "Thin feeding tube",
     "Transhepatic drain": "Drain", "Drain tip": "Drain tip",
 
+    "Jejunal limb": "Tube end in the\nsmall bowel", "Gastric port": "Stomach opening\nof the tube",
+    "Large-bore tube": "Drainage tube", "To drainage bag": "Goes to a\ndrainage bag", "Tumor deposits": "Cancer blocking\nthe bowel",
+    "Dual-lumen tube": "Two-channel tube\n(through the nose)", "Gastric suction holes": "Holes that drain\nthe stomach",
+    "Jejunal feeding tip": "Feeding end in the\nsmall bowel", "Laparoscope port": "Small cut for\nthe camera",
+    "Working port": "Small cut for\ninstruments", "Neck entry site": "Tube enters at\nthe neck",
+    "Tube in esophagus": "Tube runs down\nthe food pipe", "Tip in stomach": "Tube end in\nthe stomach",
+    "Limb through stent": "Tube passes through\nthe stent", "Appendix channel": "Appendix made into\na channel",
+    "Catheterizable stoma": "Small opening for\nthe flush tube", "Appendix valve": "Valve stops leaks",
+    "eusj:EUS-GE stent (LAMS)": "Stent joining stomach\nand small bowel",
+    "pteg:Esophagus": "Esophagus (food pipe)",
+
     # ---- per-diagram wording
     "ipaa:Afferent limb": "Small bowel leading\nto the pouch",
     "ipaa:Small bowel": "Small bowel",
@@ -215,7 +226,7 @@ TEXTS = {
     "Kock continent pouch": "Kock (continent) pouch",
     "Antimesenteric side (up)": "", "Mesentery below, kept away from the anastomosis": "",
     "Short bowel (jejunocolic)": "Short bowel", "STEP: alternating transverse staple lines": "STEP lengthening",
-    "Bianchi: split lengthwise, joined end-to-end": "Bianchi lengthening", "→": "", "from nose": "",
+    "Bianchi: split lengthwise, joined end-to-end": "Bianchi lengthening", "→": "", "from nose": "", "left neck": "",
 }
 
 PROCS = {
@@ -304,4 +315,10 @@ PROCS = {
     "dpej": ("Jejunostomy Tube by Scope (DPEJ)", "A feeding tube placed with a scope straight into the small bowel.", ["J-tube", "DPEJ", "feeding tube"]),
     "surgj": ("Surgical Jejunostomy (Feeding Tube)", "A thin feeding tube placed into the small bowel during surgery.", ["J-tube", "feeding jejunostomy", "Witzel"]),
     "rygbg": ("Feeding Tube After Gastric Bypass", "A feeding tube placed into the bypassed part of the stomach after a gastric bypass.", ["gastrostomy", "RYGB", "feeding tube"]),
+    "ventg": ("Venting Gastrostomy (Drainage Tube)", "A tube into the stomach that drains fluid to a bag when the bowel is blocked, to ease nausea and vomiting.", ["venting G-tube", "decompression", "bowel obstruction", "palliative"]),
+    "ngj": ("Two-Channel Nose Tube (Nasogastric-Jejunal)", "One tube through the nose: one channel drains the stomach, the other feeds the small bowel.", ["NGJ", "nasojejunal", "pancreatitis", "feeding tube"]),
+    "lapg": ("Laparoscopic Gastrostomy (Feeding Tube)", "A feeding tube placed into the stomach with keyhole surgery, with the stomach stitched to the belly wall.", ["G-tube", "laparoscopic", "feeding tube"]),
+    "pteg": ("Feeding or Drainage Tube Through the Neck (PTEG)", "A tube that enters the food pipe through the neck and runs down into the stomach, without going through the belly.", ["PTEG", "transesophageal", "drainage", "feeding tube"]),
+    "eusj": ("Feeding Tube Through a Stomach-to-Bowel Stent", "A stomach feeding tube with a long end that passes through a stent into the small bowel.", ["EUS", "LAMS", "J-tube", "PEG-J", "feeding tube"]),
+    "ace": ("Bowel Flush Channel (Malone ACE)", "The appendix is made into a small channel to the skin so the colon can be flushed from above each day.", ["ACE", "Malone", "appendicostomy", "cecostomy", "constipation", "incontinence"]),
 }
