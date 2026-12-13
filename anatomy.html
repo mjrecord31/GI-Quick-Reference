@@ -322,6 +322,8 @@ tr.discontinued td{background:var(--rowalt);color:var(--muted);font-style:italic
 .anat-tip-k{font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:800;color:var(--muted)}
 .anat-tip b{display:block;font-size:13.5px;margin-bottom:2px}.anat-tip p{margin:0;color:var(--body2)}
 @media(prefers-reduced-motion:no-preference){.anat-tip{animation:anatTip .12s ease-out}@keyframes anatTip{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}}
+/* the site Motion switch pauses CSS animations, which would freeze this fade-in at opacity 0: show the popup without it */
+html.gi-anim-off .anat-tip{animation:none!important}
 .anat-svg.diff .anat-layer.same{opacity:.16}
 .anat-svg.diff .anat-label.same{opacity:.45}
 .anat-svg .anat-outline{stroke:var(--blue);stroke-width:2.5;stroke-dasharray:6 4;stroke-linecap:round;stroke-linejoin:round;opacity:.95}
@@ -1719,7 +1721,7 @@ navLinks.forEach(a=>{const el=document.getElementById(a.getAttribute('href').sli
   // The tip lives inside the figure, so it also shows in full screen (browser full screen only paints
   // what is inside the full-screen element).
   const tip=document.createElement('div');tip.className='anat-tip';tip.setAttribute('role','tooltip');tip.id='anat-tip';tip.hidden=true;
-  let tipFor=null,tipHide=null,tipShow=null;
+  let tipFor=null,tipHide=null,tipShow=null,tipPress=false;
   function placeTip(m){
     const fig=m.closest('.anat-figure')||document.body;if(tip.parentNode!==fig)fig.appendChild(tip);
     const r=m.getBoundingClientRect(),vw=innerWidth,vh=innerHeight;tip.style.left='0px';tip.style.top='0px';
@@ -1744,10 +1746,15 @@ navLinks.forEach(a=>{const el=document.getElementById(a.getAttribute('href').sli
       clearTimeout(tipShow);tipHide=setTimeout(hideTip,180);});
     s.addEventListener('click',ev=>{const m=ev.target.closest('.anat-mark');if(!m)return;ev.stopPropagation();showTip(m,true);});
     s.addEventListener('focusin',ev=>{const m=ev.target.closest('.anat-mark');if(m)showTip(m);});
-    s.addEventListener('focusout',ev=>{if(ev.target.closest('.anat-mark'))hideTip();});
+    s.addEventListener('focusout',ev=>{if(tipPress)return;if(ev.target.closest('.anat-mark'))hideTip();});   // pressing the popup itself moves focus: keep it
     s.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!tip.hidden){hideTip();ev.stopPropagation();}});
     s.closest('.anat-scroll').addEventListener('scroll',hideTip,{passive:true});});
-  tip.addEventListener('pointerenter',()=>clearTimeout(tipHide));tip.addEventListener('pointerleave',()=>{tipHide=setTimeout(hideTip,180);});
+  tip.addEventListener('pointerdown',()=>{tipPress=true;setTimeout(()=>{tipPress=false;},800);});
+  tip.addEventListener('pointerenter',ev=>{if(ev.pointerType!=='touch')clearTimeout(tipHide);});
+  tip.addEventListener('pointerleave',ev=>{if(ev.pointerType==='touch')return;tipHide=setTimeout(hideTip,180);});
+  // a tap or click on the popup: if it covers another marker, open that marker; otherwise close the popup
+  tip.addEventListener('click',ev=>{tip.style.pointerEvents='none';const under=document.elementFromPoint(ev.clientX,ev.clientY);tip.style.pointerEvents='';
+    const m=under&&under.closest&&under.closest('.anat-mark');if(m&&m!==tipFor)showTip(m,true);else hideTip();});
   document.addEventListener('pointerdown',ev=>{if(!tip.hidden&&!tip.contains(ev.target)&&!(ev.target.closest&&ev.target.closest('.anat-mark')))hideTip();},true);
   window.addEventListener('scroll',hideTip,{passive:true});window.addEventListener('resize',hideTip);
   function highlight(c,target,on){c.gL.querySelectorAll('.anat-layer').forEach(g=>g.classList.toggle('hl',on&&g.dataset.id===target));}
