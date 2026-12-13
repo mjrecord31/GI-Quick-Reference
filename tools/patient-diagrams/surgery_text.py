@@ -21,9 +21,9 @@ CATEGORY = {
     "feeding": "Lines, Drains and Tubes",
 }
 
-# already in the library: NG tube, nasoenteric tube, PEG, GJ tube (irgj), button (btube), esophageal stent,
+# already in the library: NG tube, nasoenteric tube, PEG, GJ tube, esophageal stent,
 # cholecystostomy tube, biliary drain, TIPS
-SKIP = {"ng", "nj", "gtube", "pegj", "btube", "irgj", "esostent", "pcchole", "ptbd", "tips"}
+SKIP = {"ng", "nj", "gtube", "pegj", "esostent", "pcchole", "ptbd", "tips"}
 
 J = "Join (connection)"   # suffix used in several labels
 
@@ -197,6 +197,9 @@ LABELS = {
     "Tube in esophagus": "Tube runs down\nthe food pipe", "Tip in stomach": "Tube end in\nthe stomach",
     "Limb through stent": "Tube passes through\nthe stent", "Appendix channel": "Appendix made into\na channel",
     "Catheterizable stoma": "Small opening for\nthe flush tube", "Appendix valve": "Valve stops leaks",
+    "Button stem": "Short stem through\nthe belly wall", "Low-profile head": "Flat button on\nthe skin",
+    "Gastric port (venting)": "Stomach opening\nof the tube",
+    "irgj:Jejunal limb": "Long end of the tube\nin the small bowel",
     "eusj:EUS-GE stent (LAMS)": "Stent joining stomach\nand small bowel",
     "pteg:Esophagus": "Esophagus (food pipe)",
 
@@ -315,6 +318,8 @@ PROCS = {
     "dpej": ("Jejunostomy Tube by Scope (DPEJ)", "A feeding tube placed with a scope straight into the small bowel.", ["J-tube", "DPEJ", "feeding tube"]),
     "surgj": ("Surgical Jejunostomy (Feeding Tube)", "A thin feeding tube placed into the small bowel during surgery.", ["J-tube", "feeding jejunostomy", "Witzel"]),
     "rygbg": ("Feeding Tube After Gastric Bypass", "A feeding tube placed into the bypassed part of the stomach after a gastric bypass.", ["gastrostomy", "RYGB", "feeding tube"]),
+    "btube": ("Button Feeding Tube: Where It Sits", "A short, flat feeding tube held inside the stomach by a water-filled balloon, with a small button on the skin.", ["button", "low-profile", "G-tube", "MIC-KEY", "balloon", "feeding tube"]),
+    "irgj": ("GJ Tube by X-ray: Path Through the Bowel", "A tube placed through the belly into the stomach, with a long end that runs through the duodenum into the small bowel for feeding.", ["GJ tube", "gastrojejunostomy", "IR", "J-tube", "feeding tube"]),
     "ventg": ("Venting Gastrostomy (Drainage Tube)", "A tube into the stomach that drains fluid to a bag when the bowel is blocked, to ease nausea and vomiting.", ["venting G-tube", "decompression", "bowel obstruction", "palliative"]),
     "ngj": ("Two-Channel Nose Tube (Nasogastric-Jejunal)", "One tube through the nose: one channel drains the stomach, the other feeds the small bowel.", ["NGJ", "nasojejunal", "pancreatitis", "feeding tube"]),
     "lapg": ("Laparoscopic Gastrostomy (Feeding Tube)", "A feeding tube placed into the stomach with keyhole surgery, with the stomach stitched to the belly wall.", ["G-tube", "laparoscopic", "feeding tube"]),

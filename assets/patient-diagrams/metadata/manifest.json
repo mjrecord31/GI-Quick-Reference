@@ -1223,6 +1223,17 @@
       "thumbnailBlank": "assets/patient-diagrams/thumbnails/surg-irg-blank.png"
     },
     {
+      "id": "surg-btube",
+      "title": "Button Feeding Tube: Where It Sits",
+      "category": "Lines, Drains and Tubes",
+      "description": "A short, flat feeding tube held inside the stomach by a water-filled balloon, with a small button on the skin.",
+      "svg": "assets/patient-diagrams/svg/surg-btube.svg",
+      "pdf": "assets/patient-diagrams/pdf/surg-btube.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/surg-btube.png",
+      "pdfBlank": "assets/patient-diagrams/pdf/surg-btube-blank.pdf",
+      "thumbnailBlank": "assets/patient-diagrams/thumbnails/surg-btube-blank.png"
+    },
+    {
       "id": "surg-surgg",
       "title": "Surgical Gastrostomy (Feeding Tube)",
       "category": "Lines, Drains and Tubes",
@@ -1243,6 +1254,17 @@
       "thumbnail": "assets/patient-diagrams/thumbnails/surg-lapg.png",
       "pdfBlank": "assets/patient-diagrams/pdf/surg-lapg-blank.pdf",
       "thumbnailBlank": "assets/patient-diagrams/thumbnails/surg-lapg-blank.png"
+    },
+    {
+      "id": "surg-irgj",
+      "title": "GJ Tube by X-ray: Path Through the Bowel",
+      "category": "Lines, Drains and Tubes",
+      "description": "A tube placed through the belly into the stomach, with a long end that runs through the duodenum into the small bowel for feeding.",
+      "svg": "assets/patient-diagrams/svg/surg-irgj.svg",
+      "pdf": "assets/patient-diagrams/pdf/surg-irgj.pdf",
+      "thumbnail": "assets/patient-diagrams/thumbnails/surg-irgj.png",
+      "pdfBlank": "assets/patient-diagrams/pdf/surg-irgj-blank.pdf",
+      "thumbnailBlank": "assets/patient-diagrams/thumbnails/surg-irgj-blank.png"
     },
     {
       "id": "surg-ventg",

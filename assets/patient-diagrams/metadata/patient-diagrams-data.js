@@ -1488,6 +1488,32 @@ const patientDiagrams = [
     status: "ready"
   },
   {
+    id: "surg-btube",
+    title: "Button Feeding Tube: Where It Sits",
+    category: "Lines, Drains and Tubes",
+    description: "A short, flat feeding tube held inside the stomach by a water-filled balloon, with a small button on the skin.",
+    thumbnail: "assets/patient-diagrams/svg/surg-btube.svg",
+    pdf: "assets/patient-diagrams/pdf/surg-btube.pdf",
+    thumbnailBlank: "assets/patient-diagrams/svg/surg-btube-blank.svg",
+    pdfBlank: "assets/patient-diagrams/pdf/surg-btube-blank.pdf",
+    svg: "assets/patient-diagrams/svg/surg-btube.svg",
+    tags: ["button", "low-profile", "G-tube", "MIC-KEY", "balloon", "feeding tube", "procedure", "anatomy after procedure"],
+    status: "ready"
+  },
+  {
+    id: "surg-irgj",
+    title: "GJ Tube by X-ray: Path Through the Bowel",
+    category: "Lines, Drains and Tubes",
+    description: "A tube placed through the belly into the stomach, with a long end that runs through the duodenum into the small bowel for feeding.",
+    thumbnail: "assets/patient-diagrams/svg/surg-irgj.svg",
+    pdf: "assets/patient-diagrams/pdf/surg-irgj.pdf",
+    thumbnailBlank: "assets/patient-diagrams/svg/surg-irgj-blank.svg",
+    pdfBlank: "assets/patient-diagrams/pdf/surg-irgj-blank.pdf",
+    svg: "assets/patient-diagrams/svg/surg-irgj.svg",
+    tags: ["GJ tube", "gastrojejunostomy", "IR", "J-tube", "feeding tube", "procedure", "anatomy after procedure"],
+    status: "ready"
+  },
+  {
     id: "surg-ventg",
     title: "Venting Gastrostomy (Drainage Tube)",
     category: "Lines, Drains and Tubes",
