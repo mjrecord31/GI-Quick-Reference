@@ -2670,7 +2670,7 @@ function side(stg,step,mode,normalStage){
  let now=step.t||'';
  if(mode==='normal'&&!normalStage&&m.sec!=='normal')now=(step.nt||m.normText||'Normal reference anatomy and physiology for comparison.')+' <span class="vp-hint">(Switch to Disease or Side-by-side to see this stage.)</span>';
  q('.vp-now').innerHTML=now;
- q('.vp-steps').innerHTML=stg.steps.map((s,i)=>`<li><button type="button" data-i="${i}" class="${cur.seen.has(cur.si+':'+i)?'seen':''}" aria-current="${i===cur.pi}">${s.short?E(s.short):E((s.t||'').replace(/<[^>]+>/g,'').slice(0,90))+((s.t||'').length>90?'…':'')}</button></li>`).join('');
+ q('.vp-steps').innerHTML=stg.steps.map((s,i)=>`<li><button type="button" data-i="${i}" class="${cur.seen.has(cur.si+':'+i)?'seen':''}" aria-current="${i===cur.pi}">${s.short?E(s.short):(()=>{const q=document.createElement('textarea');q.innerHTML=(s.t||'').replace(/<[^>]+>/g,'');const x=q.value;return E(x.slice(0,90))+(x.length>90?'…':'')})()}</button></li>`).join('');
  let cmp='';
  if(mode==='sbs'){if(stg.k==='tx'&&stg.wo)cmp=`<b>Without therapy:</b> ${stg.wo}`;else{const c=step.cmp||stg.cmp||m.cmp;if(c)cmp=`<b>Compare:</b> ${c}`;}if(!cmp&&!(stg.k==='img'))cmp='<b>Compare:</b> orange glow marks structures and processes that differ from normal.';}
  if(mode==='morph'&&!cmp)cmp='<b>All-in-one:</b> the normal diagram transforms into the disease, one change at a time. Orange glow marks each change as it appears. Press <b>▶ Transform</b> to replay, or drag the bar to scrub.';const ce=q('.vp-cmp');ce.innerHTML=cmp;ce.hidden=!cmp;
