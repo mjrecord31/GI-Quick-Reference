@@ -50,11 +50,19 @@
     var a = svg.__art, layer = $('.pa-badges', svg), out = '';
     var used = {};
     classIds.forEach(function (cid) {
-      var c = C[cid], h = a.hooks[c.hook];
+      var c = C[cid], h = (svg.__hookOverride && svg.__hookOverride[c.hook]) || a.hooks[c.hook];
       if (!h) return;
       var key = h[0] + ',' + h[1], off = used[key] || 0; used[key] = off + 1;
       var bx = h[0], by = h[1] + off * 30, w = Math.max(44, c.short.length * 8 + 22);
-      var ang = Math.atan2(h[3] - by, h[2] - bx), tx = h[2], ty = h[3];
+      var tx = h[2], ty = h[3];
+      /* keep the badge (and its pointer) inside a cropped view so no class drops off the figure */
+      var vb = (svg.getAttribute('viewBox') || '').split(/[\s,]+/).map(Number);
+      if (vb.length === 4 && vb.every(isFinite)) {
+        var cl = function (v, lo, hi) { return Math.min(Math.max(v, lo), hi); };
+        bx = cl(bx, vb[0] + w / 2 + 8, vb[0] + vb[2] - w / 2 - 8); by = cl(by, vb[1] + 20, vb[1] + vb[3] - 20);
+        tx = cl(tx, vb[0] + 10, vb[0] + vb[2] - 10); ty = cl(ty, vb[1] + 10, vb[1] + vb[3] - 10);
+      }
+      var ang = Math.atan2(ty - by, tx - bx);
       var bar = 'M' + (tx - 7 * Math.sin(ang)).toFixed(1) + ',' + (ty + 7 * Math.cos(ang)).toFixed(1) + ' L' + (tx + 7 * Math.sin(ang)).toFixed(1) + ',' + (ty - 7 * Math.cos(ang)).toFixed(1);
       out += '<g class="pa-badge" data-cls="' + cid + '" tabindex="0" role="button" aria-label="' + esc(c.name) + '">' +
         '<path class="bl" d="M' + bx + ',' + by + ' L' + tx + ',' + ty + '"/><path class="bt" d="' + bar + '"/>' +
@@ -243,6 +251,7 @@
     var a = ART.ibd();
     ib.svg = renderScene($('#pa-ibd-fig'), 'ibd', { vb: a.views[ib.view], inflamed: ib.inflamed });
     if (window.PharmAnim && window.PharmAnim.ambient) window.PharmAnim.ambient(ib.svg, 'ibd', $('#pa-ibd-anim'));
+    ib.svg.__hookOverride = (a.viewHooks || {})[ib.view] || null;
     var vis = ibdVisible();
     badges(ib.svg, vis, function (c) { ibdClass(c); });
     $('#pa-ibd-cls').innerHTML = vis.map(function (k) { return '<button type="button" class="pa-chip" data-c="' + k + '" aria-pressed="false"><span class="k">' + KIND[C[k].ibd] + '</span>' + esc(C[k].name) + '</button>'; }).join('');
@@ -353,7 +362,7 @@
     } else {
       var m = moduleFor(cid);
       if (!m) {
-        if (cid === 'sbpabx') { if (scroll) $('#pa-liver').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+        if (cid === 'sbpabx') { var chip = $('#pa-liver [data-go="' + d + '"]'); if (scroll) { (chip || $('#pa-liver')).scrollIntoView({ behavior: 'smooth', block: chip ? 'center' : 'start' }); if (chip) chip.focus({ preventScroll: true }); } return; }
         studyDrug(d); if (scroll) $('#pa-study').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; /* e.g. tranexamic acid: no artwork */
       }
       atlasModule(m, cid, d);
