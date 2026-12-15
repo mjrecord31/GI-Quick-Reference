@@ -352,6 +352,9 @@
   .pa-study,.pa-grid2{grid-template-columns:1fr}
   .pa-figure{padding:6px;border-radius:14px}
 }
+.pa-more-panel{position:static;max-height:none;margin-top:10px}
+.pa-more-cls{margin:6px 0 4px}
+.pa-more-cls:empty{display:none}
 @media print{.pa-find,.pa-tabs,.pa-badge{display:none}}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .o-dome{fill:var(--c-imm);fill-opacity:.12;stroke:var(--c-imm);stroke-opacity:.5}

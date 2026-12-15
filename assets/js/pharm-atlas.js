@@ -309,6 +309,36 @@
     $$('#pa-liver [data-go]').forEach(function (b) { b.addEventListener('click', function () { openDrug(b.getAttribute('data-go'), true); }); });
   }
 
+  /* ================================================================ 5b. OTHER GI DRUGS (classes without artwork) */
+  var MORE = [
+    { id: 'iron', name: 'Iron replacement', cls: ['ironpo', 'ironiv'] },
+    { id: 'endo', name: 'Endoscopy: prep &amp; sedation', cls: ['prep', 'benzo', 'sedopi', 'propofol', 'reversal', 'glucagon'] },
+    { id: 'wilson', name: 'Wilson disease', cls: ['chelator', 'zinc'] },
+    { id: 'hdv', name: 'Hepatitis D', cls: ['ntcp'] },
+    { id: 'inf', name: 'Infectious esophagitis', cls: ['azole', 'herpav'] },
+    { id: 'tx', name: 'Transplant immunosuppression', cls: ['cni', 'mpa', 'mtor'] },
+    { id: 'bleed', name: 'Bleeding', cls: ['antifib'] }
+  ].map(function (g) { g.cls = g.cls.filter(function (c) { return C[c]; }); return g; }).filter(function (g) { return g.cls.length; });
+  function moreGroupOf(cid) { return MORE.filter(function (g) { return g.cls.indexOf(cid) >= 0; })[0]; }
+  function moreInit() {
+    var root = $('#pa-more-app'); if (!root) return;
+    root.innerHTML = '<div class="pa-tabs" role="tablist" aria-label="Drug groups">' + MORE.map(function (g) {
+      return '<button type="button" class="pa-tab" role="tab" data-g="' + g.id + '">' + g.name + '</button>'; }).join('') + '</div>' +
+      '<div class="pa-chips pa-more-cls" id="pa-more-cls"></div><div class="pa-panel-html pa-more-panel" id="pa-more-card" aria-live="polite"></div>';
+    $$('.pa-tab', root).forEach(function (b) { b.addEventListener('click', function () { moreShow(b.getAttribute('data-g')); }); });
+    moreShow(MORE[0].id);
+  }
+  function moreShow(gid, cid, d) {
+    var g = MORE.filter(function (x) { return x.id === gid; })[0]; if (!g) return;
+    cid = cid && g.cls.indexOf(cid) >= 0 ? cid : g.cls[0];
+    $$('#pa-more-app .pa-tab').forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-g') === gid)); });
+    var bar = $('#pa-more-cls');
+    bar.innerHTML = g.cls.length > 1 ? g.cls.map(function (c) { return '<button type="button" class="pa-chip" data-c="' + c + '" aria-pressed="' + (c === cid) + '">' + esc(C[c].name) + '</button>'; }).join('') : '';
+    $$('[data-c]', bar).forEach(function (b) { b.addEventListener('click', function () { moreShow(gid, b.getAttribute('data-c')); }); });
+    var card = $('#pa-more-card');
+    card.innerHTML = classCard(cid, d || null, true) + '<h4>How it works, step by step</h4>' + chainHTML(C[cid]);
+    wireCard(card, function (dd) { moreShow(gid, cid, dd); });
+  }
   /* ================================================================ 6. STUDY MODE */
   var st = { drug: null, known: 0, review: 0 };
   var ALLD = Object.keys(G);
@@ -363,6 +393,8 @@
       var m = moduleFor(cid);
       if (!m) {
         if (cid === 'sbpabx') { var chip = $('#pa-liver [data-go="' + d + '"]'); if (scroll) { (chip || $('#pa-liver')).scrollIntoView({ behavior: 'smooth', block: chip ? 'center' : 'start' }); if (chip) chip.focus({ preventScroll: true }); } return; }
+        var mg = moreGroupOf(cid);
+        if (mg && $('#pa-more-app')) { moreShow(mg.id, cid, d); if (scroll) $('#pa-more').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
         studyDrug(d); if (scroll) $('#pa-study').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; /* e.g. tranexamic acid: no artwork */
       }
       atlasModule(m, cid, d);
@@ -564,7 +596,7 @@
     return { sync: sync, fit: fit };
   }
 
-  explorerInit(); atlasInit(); ibdInit(); compareInit(); liverInit(); studyInit(); finderInit();
+  explorerInit(); atlasInit(); ibdInit(); compareInit(); liverInit(); moreInit(); studyInit(); finderInit();
   window.PharmAtlas = { reveal: reveal, openDrug: openDrug, explorerSelect: explorerSelect, atlasModule: atlasModule, ibdView: ibdView };
   if (/^#pa-(drug|mod|s)-/.test(location.hash)) setTimeout(function () { reveal(location.hash.slice(1)); }, 50);
 })();
