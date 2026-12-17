@@ -114,6 +114,10 @@ def sync_search_index(topics):
         docs.append({"kind": "section", "title": n + ": current clinical guidelines", "crumb": "Research & Evidence",
                      "body": " ".join(g["org"] + " " + g["title"] for g in R["guidelines"] if g["topic"] == k),
                      "id": "rt-" + k + "-guidelines", "w": 2.2, "page": "research"})
+        if t.get("future"):
+            docs.append({"kind": "section", "title": n + ": future directions", "crumb": "Research & Evidence",
+                         "body": "future directions emerging evidence open questions next steps " + " ".join(f["title"] + " " + f["summary"] + " " + " ".join(f["open"]) for f in t["future"]),
+                         "id": "rf-" + k, "w": 2.2, "page": "research"})
     for st in R["studies"]:
         docs.append({"kind": "study", "title": f'{st["short"]} ({st["year"]})' + (f' · {st["acronym"]}' if st["acronym"] and st["acronym"] not in st["short"] else ""),
                      "crumb": "Research & Evidence › " + topics[st["topic"]]["name"],

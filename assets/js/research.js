@@ -37,7 +37,7 @@
     if (!el) return;
     var g = document.querySelector('.gs-wrap'), off = 0;
     if (g) { var p = getComputedStyle(g).position; if (p === 'sticky' || p === 'fixed') off = g.getBoundingClientRect().height; }
-    window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - off - 10));
+    window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - off - 10), behavior: 'instant' });
   }
   function yearsOf(list) { if (!list.length) return null; var y = list.map(function (s) { return s.year; }); return [Math.min.apply(null, y), Math.max.apply(null, y)]; }
 
@@ -54,6 +54,7 @@
     var m;
     if ((m = /^rt-(.+)-guidelines$/.exec(h)) && T.topics[m[1]]) return { view: 'topic', topic: m[1], tab: 'guidelines' };
     if ((m = /^rt-(.+)$/.exec(h)) && T.topics[m[1]]) return { view: 'topic', topic: m[1], tab: 'research' };
+    if ((m = /^rf-(.+)$/.exec(h)) && T.topics[m[1]]) return { view: 'topic', topic: m[1], tab: 'research', anchor: 'rx-future' };
     if ((m = /^rs-(.+)$/.exec(h)) && STUDY[m[1]]) return { view: 'topic', topic: STUDY[m[1]].topic, tab: 'research', study: m[1] };
     if ((m = /^rg-(.+)$/.exec(h)) && GL[m[1]]) return { view: 'topic', topic: GL[m[1]].topic, tab: 'guidelines', guideline: m[1] };
     if ((m = /^rxg-(.+)$/.exec(h)) && GROUP[m[1]]) return { view: 'landing', group: m[1] };
@@ -72,7 +73,7 @@
     if (newTopic) { st.topic = r.topic; st.sel = null; st.chain = null; st.f = freshFilters(studiesFor(r.topic)); }
     if (r.study) { st.sel = r.study; st.chain = null; ensureVisible(STUDY[r.study]); }
     renderTopic();
-    var target = r.study ? document.getElementById('rs-' + r.study) : r.guideline ? document.getElementById('rg-' + r.guideline) : null;
+    var target = r.study ? document.getElementById('rs-' + r.study) : r.guideline ? document.getElementById('rg-' + r.guideline) : r.anchor ? document.getElementById(r.anchor) : null;
     if (r.study && !narrow.matches) target = document.getElementById('rx-timeline') || target;
     if (r.guideline && target) openCard(target, true);
     if (r.study && narrow.matches && target) openCard(target, true);
@@ -101,7 +102,7 @@
     var curatedTopics = Object.keys(T.topics).filter(function (k) { return topicStats(k).curated; });
     var html = '<section class="hero" id="research"><div class="kicker">Research &amp; Evidence</div>' +
       '<h1>Landmark Research &amp; Current Guidelines</h1>' +
-      '<p>See how today\'s GI recommendations were built: the trials, meta-analyses and cohort studies that shaped practice, how the evidence changed over time, and what current society guidelines say. Topics follow the same structure as the clinical topics pages.</p>' +
+      '<p>See how today\'s GI recommendations were built: the trials, meta-analyses and cohort studies that shaped practice, how the evidence changed over time, what current society guidelines say, and where research is heading next. Topics follow the same structure as the clinical topics pages.</p>' +
       '<div class="rx-stats"><div class="rx-stat"><b>' + curatedTopics.length + ' / ' + Object.keys(T.topics).length + '</b><span>topics curated</span></div>' +
       '<div class="rx-stat"><b>' + R.studies.length + '</b><span>studies</span></div>' +
       '<div class="rx-stat"><b>' + R.guidelines.length + '</b><span>guidelines</span></div>' +
@@ -161,7 +162,9 @@
     wireTabs();
     if (st.tab === 'research' && list.length) { buildFilters(list); drawStudies(); }
     var items = [{ href: '#research', label: '← Research home' }, { scroll: 'rt-' + k, label: t.name }];
-    if (st.tab === 'research' && list.length) items.push({ scroll: 'rx-timeline', label: 'Evidence timeline' }, { scroll: 'rx-evolution', label: 'Evidence evolution' }, { scroll: 'rx-list', label: 'Study cards' });
+    if (st.tab === 'research' && list.length) items.push({ scroll: 'rx-timeline', label: 'Evidence timeline' }, { scroll: 'rx-evolution', label: 'Evidence evolution' });
+    if (st.tab === 'research' && data && data.future && data.future.length) items.push({ scroll: 'rx-future', label: 'Future directions' });
+    if (st.tab === 'research' && list.length) items.push({ scroll: 'rx-list', label: 'Study cards' });
     items.push({ href: '#rt-' + k + (st.tab === 'research' ? '-guidelines' : ''), label: st.tab === 'research' ? 'Current guidelines' : 'Landmark research' });
     items.push({ href: 'index.html#topic-' + k, label: 'Clinical topic ↗' });
     subnav(items);
@@ -188,7 +191,7 @@
     var t = T.topics[k];
     return '<section class="section"><h2>' + (kind === 'research' ? 'Landmark research not yet curated' : 'Guidelines not yet verified for this section') + '</h2>' +
       '<div class="rx-warn"><b>Placeholder: requires verification.</b> ' + (kind === 'research'
-        ? 'Landmark studies for ' + esc(t.name) + ' have not yet been checked against their source publications, so none are shown. This page does not list unverified studies.'
+        ? 'Landmark studies and future directions for ' + esc(t.name) + ' have not yet been checked against their source publications, so none are shown. This page does not list unverified studies or speculative future directions.'
         : 'Current guidelines for ' + esc(t.name) + ' have not yet been checked for this section, so none are listed as current guidance here.') + '</div>' +
       '<p>The clinical topic cites the guidelines it is based on (see the chips at the top of the topic).</p>' +
       '<div class="btnrow"><a class="btn" href="index.html#topic-' + k + '">Open the clinical topic: ' + esc(t.name) + '</a><a class="btn" href="#rt-gib">See the completed example (GI bleed)</a></div></section>';
@@ -209,8 +212,25 @@
           e.studies.map(function (id, j) { var s = STUDY[id]; return (j ? '<i aria-hidden="true">→</i>' : '') + '<button type="button" class="d-' + s.design + '" data-open="' + id + '">' + esc(s.short) + ' ' + s.year + '</button>'; }).join('') +
           '</div><button type="button" class="rx-toggle" data-chain="' + i + '" aria-pressed="' + (st.chain === i) + '">Highlight on timeline</button></div>';
       }).join('') + '</div></section>';
+    html += futurePanel(data);
     html += '<section class="section" id="rx-list"><div class="rx-h2row"><h2>Study cards</h2><span class="rx-note" id="rx-listcount"></span></div><div id="rx-cards"></div></section>';
     return html;
+  }
+  var FSTATUS = { entering: ['Entering guidelines', 'ok'], open: ['Open question', 'warn'], debate: ['Active debate', 'pc'], early: ['Early research', ''] };
+  function futurePanel(data) {
+    if (!data.future || !data.future.length) return '';
+    return '<section class="section" id="rx-future"><div class="rx-h2row"><h2>Future directions</h2><span class="rx-note">' + data.future.length + ' threads to watch</span></div>' +
+      '<p class="rx-note">Where the field is heading: new devices, drugs and strategies being tested now, and the open questions that current guidelines leave unresolved. These are not recommendations. Each point is tied to a published study or guideline statement, checked against PubMed.</p>' +
+      '<div class="rx-fut">' + data.future.map(function (f) {
+        var s = FSTATUS[f.status] || ['', ''];
+        return '<article class="rx-fut-card" id="rxf-' + f.id + '"><div class="rx-badges" style="margin:0 0 6px"><span class="rx-badge ' + s[1] + '">' + s[0] + '</span></div>' +
+          '<h3>' + esc(f.title) + '</h3><p>' + esc(f.summary) + '</p>' +
+          '<h4>Newest evidence</h4><ul>' + f.evidence.map(function (e) {
+            return '<li>' + esc(e.text) + ' <span class="rx-src"><i>' + esc(e.cite) + '</i> · ' + doiLink(e.doi) + (e.doi2 ? ' · ' + doiLink(e.doi2) : '') + '</span></li>';
+          }).join('') + '</ul>' +
+          '<h4>Where guidelines stand</h4><p>' + esc(f.guideline) + '</p>' +
+          '<h4>Still unanswered</h4><ul class="rx-q">' + f.open.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul></article>';
+      }).join('') + '</div><p class="rx-ver">Sources verified against PubMed records and abstracts on ' + esc(R.verifiedOn) + '. Results from single trials and meta-analyses can change as new evidence appears.</p></section>';
   }
   function legend() {
     return '<div class="rx-legend" aria-label="Legend">' + Object.keys(DES).map(function (k) { return '<span class="d-' + k + '"><i class="sw"></i>' + esc(DES[k].short) + '</span>'; }).join('') +

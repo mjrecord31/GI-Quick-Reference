@@ -69,6 +69,59 @@ window.RESEARCH = {
           studies: ["villanueva-2013", "haltit-2020"],
           text: "A restrictive transfusion threshold (Hb <7 g/dL) improved 6-week survival over a liberal one (Hb <9 g/dL) in Villanueva 2013; ACG 2021 suggests a threshold of 7 g/dL. HALT-IT (12,009 patients) found that tranexamic acid did not reduce death from bleeding and was associated with more venous thromboembolism."
         }
+      ],
+      future: [
+        {
+          id: "otsc", status: "entering", title: "Over-the-scope clips as first-line therapy",
+          summary: "Over-the-scope (OTS) clips were developed as rescue therapy for bleeding that failed standard treatment. Trials now test them first, at the index endoscopy.",
+          evidence: [
+            { text: "TOP study (RCT, 112 patients with Forrest Ia–IIb ulcers): initial hemostasis 98.4% with OTS clips vs 78.4% with through-the-scope clips (P=0.001). 30-day rebleeding was low in both arms (1.6% vs 3.9%, P=0.46).", cite: "Endoscopy 2024;56(9):665–673", pmid: "38599622", doi: "10.1055/a-2303-4824" },
+            { text: "Meta-analysis of 14 studies (5 RCTs) in nonvariceal bleeding: lower 30-day rebleeding (RR 0.44, 95% CI 0.32–0.61) and 30-day mortality (RR 0.47, 95% CI 0.33–0.67) with first-line OTS clips.", cite: "J Gastroenterol Hepatol 2025", pmid: "40734529", doi: "10.1111/jgh.70022" },
+            { text: "Meta-analysis restricted to peptic ulcers (6 studies, 454 patients): higher clinical success (RR 1.16, 95% CI 1.06–1.27), but no significant difference in rebleeding or mortality, probably because the studies were small.", cite: "Ann Transl Med 2026", pmid: "42164033", doi: "10.21037/atm-2026-1-0011" }
+          ],
+          guideline: "ESGE 2026 now suggests OTS clip monotherapy as an alternative first-line option for FIa/FIb ulcers.",
+          open: ["Whether first-line OTS clips lower rebleeding and mortality in peptic ulcers specifically, not just improve initial hemostasis: larger trials are needed.", "Which patients benefit most, given the device's cost and the training it requires."]
+        },
+        {
+          id: "pcab", status: "open", title: "Potassium-competitive acid blockers after hemostasis",
+          summary: "Vonoprazan and other potassium-competitive acid blockers (P-CABs) suppress acid faster and more consistently than PPIs. Could an oral P-CAB replace a high-dose IV PPI infusion after endoscopic hemostasis?",
+          evidence: [
+            { text: "Multicenter noninferiority RCT (194 patients with high-risk ulcers after hemostasis): 30-day rebleeding 7.1% with oral vonoprazan vs 10.4% with IV pantoprazole infusion then oral omeprazole (risk difference −3.3%, 95% CI −11.2 to 4.7). Vonoprazan was noninferior within a 10% margin, and secondary outcomes were similar.", cite: "Gastroenterology 2024", pmid: "38582271", doi: "10.1053/j.gastro.2024.03.036" }
+          ],
+          guideline: "ESGE 2026 could not reach a consensus for or against routine P-CAB use after endoscopic hemostasis.",
+          open: ["Whether the result holds outside the trial setting, where it was run in 6 centers.", "Whether a 10% noninferiority margin is narrow enough for rebleeding, an outcome that can be fatal."]
+        },
+        {
+          id: "doppler", status: "open", title: "Doppler-guided hemostasis",
+          summary: "Endoscopists judge rebleeding risk by the ulcer's appearance. A Doppler endoscopic probe detects arterial blood flow under the stigmata directly, which could show whether treatment has actually closed the vessel.",
+          evidence: [
+            { text: "RCT at 2 referral centers (148 patients with severe nonvariceal bleeding): 30-day rebleeding 11.1% with Doppler-guided hemostasis vs 26.3% with visually guided hemostasis (P=0.0214; number needed to treat 7).", cite: "Gastroenterology 2017;152(6):1310–1318", pmid: "28167214", doi: "10.1053/j.gastro.2017.01.042" },
+            { text: "RCT of Doppler-guided second-look endoscopy (62 patients): rebleeding 3% vs 13%, not significant (P=0.20).", cite: "J Clin Med 2023", pmid: "37959188", doi: "10.3390/jcm12216722" }
+          ],
+          guideline: "ESGE 2026 could not reach a consensus for or against routine Doppler probe use.",
+          open: ["Whether the benefit holds outside expert referral centers; both trials were small.", "Whether Doppler probes are widely available, and how much training they require."]
+        },
+        {
+          id: "ptips", status: "debate", title: "Pre-emptive TIPS: who, when and for which varices",
+          summary: "Since García-Pagán 2010, pre-emptive TIPS within 72 h has been used in high-risk variceal bleeding. Newer work is widening it to gastric varices and testing how robust the survival benefit is.",
+          evidence: [
+            { text: "Updated individual patient data meta-analysis (8 studies, 1389 patients): pre-emptive TIPS reduced mortality (HR 0.43, 95% CI 0.32–0.60) in Child-Pugh B with active bleeding and in Child-Pugh C below 14 points.", cite: "Hepatology 2024;79(3):624–635", pmid: "37782566", doi: "10.1097/HEP.0000000000000613" },
+            { text: "GAVAPROSEC RCT (fundal gastric varices, 101 patients): 1-year probability of being free from death or rebleeding 77% with pre-emptive TIPS vs 37% with glue plus beta-blocker (HR 0.25, 95% CI 0.12–0.51). Hepatic encephalopathy rates were similar.", cite: "Lancet Gastroenterol Hepatol 2025;10(8):726–733", pmid: "40517780", doi: "10.1016/S2468-1253(25)00156-6" },
+            { text: "Two 2026 meta-analyses of the same 6 RCTs (424 patients) disagree on survival. One found lower all-cause mortality (RR 0.54, 95% CI 0.39–0.76); the other found no significant survival difference at 1 year (RR 1.22, 95% CI 0.98–1.51). Both found less rebleeding.", cite: "Int J Hepatol 2026; J Clin Exp Hepatol 2026", pmid: "42694533", doi: "10.1155/ijh/3244544", pmid2: "41767699", doi2: "10.1016/j.jceh.2026.103491" }
+          ],
+          guideline: "Baveno VIII (2026) refines guidance on the timing of pre-emptive TIPS and the treatment of gastric varices (recommendation text not reproduced here).",
+          open: ["Whether pre-emptive TIPS improves survival or mainly prevents rebleeding: the pooled RCT results disagree.", "Optimal patient selection, particularly for gastric varices, which the 2026 meta-analysis calls for larger RCTs to define."]
+        },
+        {
+          id: "ml", status: "early", title: "Machine-learning risk prediction",
+          summary: "No existing score predicts rebleeding well, and scores predict death only moderately (Stanley 2017). Machine-learning models built on routine clinical data are being tested to close that gap.",
+          evidence: [
+            { text: "Single-center retrospective study (1233 patients with nonvariceal bleeding): the best model achieved AUROC above 0.80 for 30-day mortality vs 0.743 for the best traditional score (Rockall). The authors caution these are apparent, likely optimistic estimates.", cite: "J Clin Med 2025", pmid: "41156294", doi: "10.3390/jcm14207425" },
+            { text: "Review of risk scores: GBS 0–1 performs best for identifying very-low-risk patients, while no score consistently identifies high-risk patients. Machine-learning models appear promising for dynamic risk assessment.", cite: "J Clin Med 2023", pmid: "37297873", doi: "10.3390/jcm12113678" }
+          ],
+          guideline: "No guideline recommends machine-learning tools yet. GBS remains the recommended score.",
+          open: ["External, multicenter, prospective validation before clinical use (stated by the authors).", "Whether any model changes management or outcomes, rather than just discriminating better."]
+        }
       ]
     }
   },
@@ -561,14 +614,27 @@ window.RESEARCH = {
       verification: { status: "partial", note: "Bibliographic record and abstract verified. Strength and quality not stated in the abstract." }
     },
     {
+      id: "baveno-8", topic: "gib",
+      title: "Baveno VIII – Advancing consensus in portal hypertension",
+      org: "Baveno VIII Faculty (Baveno Cooperation with VALDIG)", region: "International", year: 2026, lastUpdate: "2026 (conference March 2026; online August 2026)",
+      status: "current", supersededBy: "",
+      scope: "Advanced chronic liver disease, portal hypertension and vascular liver diseases, including management of portal hypertensive bleeding. 272 statements reached strong consensus (>80% faculty agreement).",
+      grading: "Structured consensus with faculty voting; strong consensus = >80% agreement.",
+      recommendations: [],
+      recNote: "The abstract lists the topics covered, not the bleeding recommendations themselves. Not reproduced: unverified on this site. Baveno VII recommendations not specifically revised remain valid.",
+      citation: "Baveno VIII Faculty. J Hepatol 2026;85(5):993–1018",
+      pmid: "42624290", doi: "10.1016/j.jhep.2026.07.030", lastVerified: "2026-12-17",
+      verification: { status: "partial", note: "Bibliographic record and abstract verified in PubMed." }
+    },
+    {
       id: "baveno-7", topic: "gib",
       title: "Baveno VII – Renewing consensus in portal hypertension",
       org: "Baveno VII Faculty", region: "International", year: 2022, lastUpdate: "2022 (correction published)",
-      status: "current", supersededBy: "",
+      status: "partial", supersededBy: "baveno-8",
       scope: "Portal hypertension, including acute variceal bleeding and pre-emptive TIPS.",
       grading: "Consensus statements with evidence levels (see full text).",
       recommendations: [],
-      recNote: "The abstract does not list bleeding recommendations. Not reproduced: unverified on this site.",
+      recNote: "Updated by Baveno VIII (2026). Baveno VIII states that earlier recommendations it did not specifically revise remain valid. The abstract does not list bleeding recommendations, so none are reproduced here.",
       citation: "de Franchis R, et al. J Hepatol 2022;76(4):959–974",
       pmid: "35120736", doi: "10.1016/j.jhep.2021.12.022", lastVerified: "2026-12-17",
       verification: { status: "partial", note: "Bibliographic record verified in PubMed. A correction (doi:10.1016/j.jhep.2022.03.024) is listed." }
