@@ -1,0 +1,8 @@
+/* "View Landmark Research" / "Current Clinical Guidelines" buttons on clinical topics (index.html). */
+.rx-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.rx-link{display:inline-flex;align-items:center;gap:7px;border-radius:9px;padding:8px 13px;font-size:14px;font-weight:700;border:1px solid var(--btnline);background:var(--btn);color:var(--btnfg);transition:background .15s,transform .15s}
+.rx-link:hover{background:var(--hover);text-decoration:none;transform:translateY(-1px)}
+.rx-link.rx-research{background:var(--blue);border-color:var(--blue);color:var(--paper)}
+.rx-link.rx-research:hover{background:var(--blue2);border-color:var(--blue2)}
+.rx-link span{font-size:15px;line-height:1}
+@media (prefers-reduced-motion: reduce){.rx-link{transition:none}.rx-link:hover{transform:none}}
