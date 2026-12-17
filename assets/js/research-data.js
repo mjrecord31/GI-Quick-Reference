@@ -286,6 +286,91 @@ window.RESEARCH = {
           open: ["Validating the harmonized definition prospectively across regions.", "Whether a common definition speeds up effective ACLF treatments."]
         }
       ]
+    },
+    panc: {
+      intro: "How the evidence for managing acute pancreatitis was built: from early severity scores to the revised Atlanta classification, through trials that overturned routine practice (aggressive fluids, prophylactic antibiotics, probiotics, early tube feeding, open necrosectomy), to the step-up approach for infected necrosis and better care for gallstone pancreatitis. Studies are flagged as practice-changing only when a current guideline recommendation that matches the finding could be verified from PubMed.",
+      themes: [
+        { id: "sev",   label: "Severity & classification" },
+        { id: "fluid", label: "Fluids & nutrition" },
+        { id: "inf",   label: "Preventing infection" },
+        { id: "nec",   label: "Necrotizing pancreatitis" },
+        { id: "bil",   label: "Gallstones & post-ERCP pancreatitis" }
+      ],
+      evolution: [
+        {
+          title: "Predicting and classifying severity",
+          studies: ["ranson-1974", "wu-2008", "banks-2013"],
+          text: "Ranson's 1974 paper introduced prognostic signs for acute pancreatitis (PubMed has no abstract, so its criteria are not reproduced here). BISAP (Wu 2008) used 5 bedside variables from the first 24 hours and predicted in-hospital mortality about as well as APACHE II (AUC 0.82 vs 0.83) in more than 18,000 validation cases. The 2012 revision of the Atlanta classification (Banks 2013) defined mild, moderately severe and severe disease, with severe meaning organ failure lasting more than 48 hours, and standardized the names of local collections."
+        },
+        {
+          title: "Fluids and feeding: less is often more",
+          studies: ["wu-2011", "bakker-2014", "demadaria-2022"],
+          text: "In a 40-patient trial, lactated Ringer's reduced SIRS and CRP at 24 hours compared with saline (Wu 2011). PYTHON (2014) found that early nasoenteric tube feeding was no better than starting an oral diet at 72 hours (major infection or death 30% vs 27%), and 69% of the on-demand group never needed a tube. WATERFALL (2022) stopped early: aggressive fluids did not reduce moderately severe or severe pancreatitis but caused more fluid overload (20.5% vs 6.3%)."
+        },
+        {
+          title: "Preventing infection: two prophylactic strategies fail",
+          studies: ["dellinger-2007", "besselink-2008"],
+          text: "Early meropenem in necrotizing pancreatitis did not reduce pancreatic infection (18% vs 12% with placebo), death or surgery (Dellinger 2007). PROPATRIA (2008) tested probiotics in predicted severe disease: infections were not reduced, and mortality was higher (16% vs 6%), with bowel ischaemia in 9 patients on probiotics. An expression of concern was later published about PROPATRIA."
+        },
+        {
+          title: "Infected necrosis: step up, go endoscopic, and wait",
+          studies: ["vansantvoort-2010", "vanbrunschot-2018", "boxhoorn-2021"],
+          text: "PANTER (2010) replaced primary open necrosectomy with a step-up approach (drainage first, then minimally invasive necrosectomy if needed), reducing major complications or death from 69% to 40%; 35% needed drainage only. TENSION (2018) found an endoscopic step-up approach was not superior to a surgical one for the same endpoint (43% vs 45%) but had fewer pancreatic fistulas and shorter stays. POINTER (2021) showed no benefit from draining immediately rather than waiting for walled-off necrosis, and 39% of the postponed group recovered with antibiotics alone."
+        },
+        {
+          title: "Gallstone pancreatitis and post-ERCP pancreatitis",
+          studies: ["elmunzer-2012", "dacosta-2015", "schepers-2020"],
+          text: "A single dose of rectal indomethacin after ERCP nearly halved post-ERCP pancreatitis in high-risk patients (9.2% vs 16.9%; Elmunzer 2012). After mild gallstone pancreatitis, cholecystectomy during the same admission cut readmissions for gallstone complications from 17% to 5% (PONCHO 2015). In predicted severe gallstone pancreatitis without cholangitis, urgent ERCP did not reduce major complications or death (38% vs 44%), though it reduced cholangitis (APEC 2020)."
+        }
+      ],
+      future: [
+        {
+          id: "antiinfl", status: "early", title: "A drug that treats the disease itself",
+          summary: "There is still no proven disease-specific therapy for acute pancreatitis. The 2025 IAP guidelines name targeted therapies that control systemic inflammation and limit organ dysfunction as a main area for future research.",
+          evidence: [
+            { text: "Double-blind RCT in China (348 patients, APACHE II ≥7 or modified Marshall ≥2): parecoxib followed by imrecoxib (COX-2 inhibitors) reduced progression to severe acute pancreatitis (61.5% vs 77.6%, p=0.001), shortened persistent organ failure by 2 days, and lowered local complications (33.7% vs 49.1%) and 30-day mortality (3.4% vs 8.6%). Adverse events were similar.", cite: "Gut 2025;74(9):1467–1475", pmid: "40301118", doi: "10.1136/gutjnl-2024-334038" },
+            { text: "IAP 2025 guidelines: future research is mainly targeted therapies for controlling systemic inflammation and mitigating organ dysfunction.", cite: "Pancreatology 2025;25(6):770–814", pmid: "40651900", doi: "10.1016/j.pan.2025.04.020" }
+          ],
+          guideline: "No guideline recommendation for an anti-inflammatory disease-modifying drug was verified for this site.",
+          open: ["Replication outside a single country and with other agents.", "Timing: the benefit was larger when treatment started within 48 hours of symptom onset."]
+        },
+        {
+          id: "fluids", status: "entering", title: "Moderate, goal-directed fluids",
+          summary: "After WATERFALL, the debate moved from how much fluid to give to how to individualize it and avoid fluid overload.",
+          evidence: [
+            { text: "WATERFALL (RCT, 249 patients at interim analysis): aggressive lactated Ringer's (20 mL/kg bolus then 3 mL/kg/h) did not reduce moderately severe or severe pancreatitis (22.1% vs 17.3%) and caused more fluid overload (20.5% vs 6.3%; adjusted RR 2.85) than moderate resuscitation.", cite: "N Engl J Med 2022;387(11):989–1000", pmid: "36103415", doi: "10.1056/NEJMoa2202884" }
+          ],
+          guideline: "ESGE 2018 (before WATERFALL) recommended goal-directed Ringer's lactate, e.g. 5–10 mL/kg/h. IAP 2025 covers fluid therapy, but its recommendation text is not reproduced on this site.",
+          open: ["Whether patients with clear hypovolemia need a different strategy.", "Which bedside targets best guide fluid adjustments."]
+        },
+        {
+          id: "feeding", status: "debate", title: "How much to feed, and how fast",
+          summary: "Early oral feeding is now standard, but how much energy to give in the first days is uncertain.",
+          evidence: [
+            { text: "GOULASH (double-blind RCT, stopped early after 636 patients): full energy (30 kcal/kg/day) from the start did not reduce death or severe pancreatitis vs a gradual increase over 4 days (9.0% vs 5.7%, not significant). Organ failure and pain relapse were more common with full energy before, but not after, correction for multiple testing.", cite: "Gut 2026;75(5):995–1002", pmid: "41786585", doi: "10.1136/gutjnl-2025-335970" }
+          ],
+          guideline: "AGA 2020 best practice advice favors an immediate trial of oral nutrition in pancreatic necrosis when there is no nausea, vomiting or severe ileus; it does not set an energy target.",
+          open: ["Whether a gradual start truly lowers organ failure (a signal only before correction).", "Optimal composition of early feeds."]
+        },
+        {
+          id: "hypertg", status: "entering", title: "Preventing pancreatitis from very high triglycerides",
+          summary: "Severe hypertriglyceridemia causes recurrent, often severe pancreatitis. Drugs that silence apolipoprotein C-III lower triglycerides far more than standard treatment.",
+          evidence: [
+            { text: "Balance (phase 3 RCT, 66 patients with familial chylomicronemia syndrome): olezarsen 80 mg every 4 weeks lowered triglycerides by 43.5 percentage points vs placebo at 6 months. Over 53 weeks there were 11 episodes of acute pancreatitis with placebo vs 1 in each olezarsen group (rate ratio 0.12, 95% CI 0.02–0.66).", cite: "N Engl J Med 2024;390(19):1781–1792", pmid: "38587247", doi: "10.1056/NEJMoa2400201" }
+          ],
+          guideline: "Pancreatitis guideline recommendations on apoC-III therapy were not verified for this site.",
+          open: ["Whether the benefit extends to the much larger group with multifactorial severe hypertriglyceridemia.", "Pancreatitis was a secondary endpoint in a small trial."]
+        },
+        {
+          id: "divisum", status: "debate", title: "Pancreas divisum: is minor papillotomy worth it?",
+          summary: "ERCP with minor papillotomy has been widely used for recurrent pancreatitis with pancreas divisum, based on observational data. The first sham-controlled trial did not support it.",
+          evidence: [
+            { text: "Sham-controlled double-blind RCT (21 US and Canadian centers, 148 adults with ≥2 attacks and pancreas divisum, median follow-up 34 months): acute pancreatitis recurred in 34.7% after minor papillotomy vs 43.8% after sham (adjusted HR 0.83, 95% CI 0.49–1.41). Pancreatitis within 30 days was more frequent after papillotomy (14.7% vs 8.2%).", cite: "JAMA 2026;335(8):682–692", pmid: "41533371", doi: "10.1001/jama.2025.23988" }
+          ],
+          guideline: "Guideline positions after this trial were not verified for this site.",
+          open: ["Whether any subgroup (for example a dilated dorsal duct) benefits.", "What to offer instead for unexplained recurrent pancreatitis."]
+        }
+      ]
     }
   },
 
@@ -1281,6 +1366,312 @@ window.RESEARCH = {
       keywords: "CONFIRM terlipressin albumin hepatorenal syndrome HRS-AKI type 1 respiratory failure vasoconstrictor",
       related: [{ id: "sort-1999", rel: "Albumin prevents renal impairment in SBP" }, { id: "moreau-2013", rel: "Organ failure in ACLF" }],
       verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "ranson-1974", topic: "panc", theme: "sev", year: 1974,
+      title: "Prognostic signs and the role of operative management in acute pancreatitis",
+      acronym: "", short: "Ranson criteria", authors: "Ranson JH, Rifkind KM, Roses DF, et al.",
+      journal: "Surg Gynecol Obstet", citation: "Surg Gynecol Obstet 1974;139(1):69–81",
+      pmid: "4834279", doi: "",
+      design: "obs", landmark: true, practiceChanging: false, pcBasis: "",
+      question: "Which early signs predict a severe course in acute pancreatitis, and what is the role of surgery?",
+      population: "Patients with acute pancreatitis (details not available in the PubMed record).",
+      n: "Not stated in the PubMed record", intervention: "Prognostic signs; operative management", comparator: "Not stated in the PubMed record",
+      findings: [
+        { text: "This paper is the origin of the Ranson criteria. PubMed has no abstract, so this site does not reproduce the criteria or results.", endpoint: "other" }
+      ],
+      significance: "One of the first structured prognostic scores for acute pancreatitis.",
+      impact: "Ranson criteria became a classic teaching tool, later joined by APACHE II and simpler scores such as BISAP.",
+      limitations: "No abstract or DOI in PubMed; criteria not verified for this site. Several criteria need 48 hours to complete.",
+      keywords: "Ranson criteria prognostic signs severity score acute pancreatitis operative management",
+      related: [{ id: "wu-2008", rel: "Simpler bedside score (BISAP)" }],
+      verification: { status: "partial", date: "2026-12-17", source: "PubMed record (citation, PMID)", note: "Bibliographic details verified. No abstract or DOI in PubMed, so no criteria or numbers are shown." }
+    },
+    {
+      id: "dellinger-2007", topic: "panc", theme: "inf", year: 2007,
+      title: "Early antibiotic treatment for severe acute necrotizing pancreatitis: a randomized, double-blind, placebo-controlled study",
+      acronym: "", short: "Dellinger meropenem", authors: "Dellinger EP, Tellado JM, Soto NE, et al.",
+      journal: "Ann Surg", citation: "Ann Surg 2007;245(5):674–83",
+      pmid: "17457158", doi: "10.1097/01.sla.0000250414.09255.84",
+      design: "rct", landmark: true, practiceChanging: true,
+      pcBasis: "ESGE 2018 recommends against antibiotic prophylaxis in acute necrotizing pancreatitis (strong, high quality); AGA 2020 advises against routine prophylactic antibiotics for sterile necrosis.",
+      question: "Does early prophylactic meropenem prevent pancreatic infection in severe necrotizing pancreatitis?",
+      population: "Clinically severe, confirmed necrotizing pancreatitis at 32 centers in North America and Europe.",
+      n: "100 (50 per arm)", intervention: "Meropenem 1 g IV every 8 hours, started within 5 days of onset, for 7–21 days", comparator: "Placebo",
+      findings: [
+        { text: "Pancreatic or peripancreatic infection within 42 days: 18% (9/50) with meropenem vs 12% (6/50) with placebo (P=0.401).", endpoint: "primary" },
+        { text: "Mortality 20% vs 18% (P=0.799); surgery needed in 26% vs 20% (P=0.476).", endpoint: "secondary" }
+      ],
+      significance: "A double-blind trial that did not support the common practice of early prophylactic carbapenems.",
+      impact: "Routine antibiotic prophylaxis in necrotizing pancreatitis was abandoned; antibiotics are reserved for suspected or proven infection.",
+      limitations: "100 patients; the trial was small for detecting differences in infection or death.",
+      keywords: "meropenem carbapenem prophylactic antibiotics necrotizing pancreatitis infected necrosis",
+      related: [{ id: "besselink-2008", rel: "Probiotic prophylaxis" }, { id: "vansantvoort-2010", rel: "Treating infected necrosis" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "besselink-2008", topic: "panc", theme: "inf", year: 2008,
+      title: "Probiotic prophylaxis in predicted severe acute pancreatitis: a randomised, double-blind, placebo-controlled trial",
+      acronym: "PROPATRIA", short: "PROPATRIA", authors: "Besselink MG, van Santvoort HC, Buskens E, et al.",
+      journal: "Lancet", citation: "Lancet 2008;371(9613):651–659",
+      pmid: "18279948", doi: "10.1016/S0140-6736(08)60207-X",
+      design: "rct", landmark: true, practiceChanging: true,
+      pcBasis: "ESGE 2018 recommends against probiotic prophylaxis of infectious complications in acute necrotizing pancreatitis (strong, high quality).",
+      question: "Does enteral probiotic prophylaxis prevent infections in predicted severe acute pancreatitis?",
+      population: "Predicted severe acute pancreatitis (APACHE II ≥8, Imrie ≥3 or CRP >150 mg/L), randomized within 72 hours of onset.",
+      n: "298 randomized; 296 analyzed (152 probiotics, 144 placebo)", intervention: "Multispecies probiotic, enterally twice daily for 28 days", comparator: "Placebo",
+      findings: [
+        { text: "Infectious complications: 30% with probiotics vs 28% with placebo (RR 1.06, 95% CI 0.75–1.51).", endpoint: "primary" },
+        { text: "Death: 16% vs 6% (RR 2.53, 95% CI 1.22–5.25).", endpoint: "secondary" },
+        { text: "Bowel ischaemia in 9 probiotic patients (8 fatal) vs none with placebo (p=0.004).", endpoint: "other" }
+      ],
+      significance: "Showed that probiotics did not prevent infection and were associated with higher mortality in predicted severe pancreatitis.",
+      impact: "ESGE recommends against probiotic prophylaxis in necrotizing pancreatitis.",
+      limitations: "One multispecies combination only. PubMed lists an expression of concern (PMID 20226971) and a correction.",
+      keywords: "PROPATRIA probiotics prophylaxis predicted severe acute pancreatitis infection mortality bowel ischaemia",
+      related: [{ id: "dellinger-2007", rel: "Antibiotic prophylaxis" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "PubMed lists an expression of concern (PMID 20226971) and a correction." }
+    },
+    {
+      id: "wu-2008", topic: "panc", theme: "sev", year: 2008,
+      title: "The early prediction of mortality in acute pancreatitis: a large population-based study",
+      acronym: "BISAP", short: "BISAP", authors: "Wu BU, Johannes RS, Sun X, et al.",
+      journal: "Gut", citation: "Gut 2008;57(12):1698–703",
+      pmid: "18519429", doi: "10.1136/gut.2008.152702",
+      design: "retro", landmark: true, practiceChanging: false, pcBasis: "",
+      question: "Can a simple score from the first 24 hours predict in-hospital mortality in acute pancreatitis?",
+      population: "Acute pancreatitis cases from 212 hospitals (2000–2001, derivation) and 177 hospitals (2004–2005, validation).",
+      n: "17,992 derivation; 18,256 validation", intervention: "BISAP: BUN >25 mg/dL, impaired mental status, SIRS, age >60, pleural effusion", comparator: "APACHE II",
+      findings: [
+        { text: "Mortality ranged from <1% in the lowest-risk group to >20% in the highest-risk group.", endpoint: "primary" },
+        { text: "Validation AUC for mortality: BISAP 0.82 (95% CI 0.79–0.84) vs APACHE II 0.83 (0.80–0.85).", endpoint: "secondary" }
+      ],
+      significance: "A 5-item score available within 24 hours that performs about as well as the far more complex APACHE II.",
+      impact: "BISAP is widely used for early risk stratification.",
+      limitations: "Derived from administrative and clinical data across many hospitals; predicts mortality, which is uncommon, rather than other outcomes.",
+      keywords: "BISAP bedside index severity BUN mental status SIRS age pleural effusion mortality prediction APACHE II",
+      related: [{ id: "ranson-1974", rel: "Earlier score" }, { id: "banks-2013", rel: "Severity definitions" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "vansantvoort-2010", topic: "panc", theme: "nec", year: 2010,
+      title: "A step-up approach or open necrosectomy for necrotizing pancreatitis",
+      acronym: "PANTER", short: "PANTER", authors: "van Santvoort HC, Besselink MG, Bakker OJ, et al.",
+      journal: "N Engl J Med", citation: "N Engl J Med 2010;362(16):1491–502",
+      pmid: "20410514", doi: "10.1056/NEJMoa0908821",
+      design: "rct", landmark: true, practiceChanging: true,
+      pcBasis: "ESGE 2018 recommends endoscopic or percutaneous drainage as the first intervention for infected walled-off necrosis and suggests necrosectomy or minimally invasive surgery over open surgery as the next step; AGA 2020 prefers minimally invasive approaches to open necrosectomy.",
+      question: "Is a minimally invasive step-up approach better than primary open necrosectomy for infected necrotizing pancreatitis?",
+      population: "Necrotizing pancreatitis with suspected or confirmed infected necrosis (Dutch multicenter trial).",
+      n: "88 (45 open necrosectomy, 43 step-up)", intervention: "Percutaneous drainage, then minimally invasive retroperitoneal necrosectomy if needed", comparator: "Primary open necrosectomy",
+      findings: [
+        { text: "Major complications or death: 40% with step-up vs 69% with open necrosectomy (RR 0.57, 95% CI 0.38–0.87; P=0.006).", endpoint: "primary" },
+        { text: "New multiple-organ failure 12% vs 40% (P=0.002). Death 19% vs 16% (P=0.70).", endpoint: "secondary" },
+        { text: "35% of the step-up group needed drainage only. Incisional hernia 7% vs 24%; new diabetes 16% vs 38%.", endpoint: "other" }
+      ],
+      significance: "Established the step-up approach and showed that a third of patients need only drainage.",
+      impact: "The step-up approach replaced primary open necrosectomy as standard care.",
+      limitations: "88 patients; not powered for mortality.",
+      keywords: "PANTER step-up approach necrosectomy infected necrosis percutaneous drainage VARD minimally invasive",
+      related: [{ id: "vanbrunschot-2018", rel: "Endoscopic step-up" }, { id: "boxhoorn-2021", rel: "Timing of drainage" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "wu-2011", topic: "panc", theme: "fluid", year: 2011,
+      title: "Lactated Ringer's solution reduces systemic inflammation compared with saline in patients with acute pancreatitis",
+      acronym: "", short: "Wu Ringer's vs saline", authors: "Wu BU, Hwang JQ, Gardner TH, et al.",
+      journal: "Clin Gastroenterol Hepatol", citation: "Clin Gastroenterol Hepatol 2011;9(8):710–717.e1",
+      pmid: "21645639", doi: "10.1016/j.cgh.2011.04.026",
+      design: "rct", landmark: true, practiceChanging: true,
+      pcBasis: "ESGE 2018 recommends initial goal-directed IV fluid therapy with Ringer's lactate (strong, moderate quality).",
+      question: "Do goal-directed resuscitation or lactated Ringer's (vs saline) reduce systemic inflammation in acute pancreatitis?",
+      population: "Acute pancreatitis at 3 New England hospitals (2009–2010).",
+      n: "40", intervention: "Goal-directed or standard resuscitation with lactated Ringer's", comparator: "Goal-directed or standard resuscitation with normal saline",
+      findings: [
+        { text: "SIRS at 24 hours fell by 84% with lactated Ringer's vs 0% with saline (P=.035).", endpoint: "primary" },
+        { text: "CRP at 24 hours: 51.5 vs 104 mg/dL with Ringer's vs saline (P=.02).", endpoint: "secondary" },
+        { text: "Goal-directed resuscitation did not reduce SIRS compared with standard resuscitation (11.8% vs 13.0%).", endpoint: "other" }
+      ],
+      significance: "First randomized evidence favoring lactated Ringer's over saline in acute pancreatitis.",
+      impact: "Lactated Ringer's became the preferred resuscitation fluid.",
+      limitations: "Very small trial with surrogate inflammatory endpoints, not clinical outcomes.",
+      keywords: "lactated Ringer's normal saline fluid resuscitation SIRS CRP goal-directed acute pancreatitis",
+      related: [{ id: "demadaria-2022", rel: "How much fluid" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "elmunzer-2012", topic: "panc", theme: "bil", year: 2012,
+      title: "A randomized trial of rectal indomethacin to prevent post-ERCP pancreatitis",
+      acronym: "", short: "Elmunzer indomethacin", authors: "Elmunzer BJ, Scheiman JM, Lehman GA, et al.",
+      journal: "N Engl J Med", citation: "N Engl J Med 2012;366(15):1414–22",
+      pmid: "22494121", doi: "10.1056/NEJMoa1111103",
+      design: "rct", landmark: true, practiceChanging: true,
+      pcBasis: "ESGE 2020 recommends routine rectal diclofenac or indomethacin 100 mg immediately before ERCP in all patients without contraindications (strong, moderate quality).",
+      question: "Does rectal indomethacin prevent pancreatitis after ERCP in high-risk patients?",
+      population: "Patients at elevated risk of post-ERCP pancreatitis (82% with suspected sphincter of Oddi dysfunction).",
+      n: "602", intervention: "Single dose of rectal indomethacin immediately after ERCP", comparator: "Placebo",
+      findings: [
+        { text: "Post-ERCP pancreatitis: 9.2% (27/295) with indomethacin vs 16.9% (52/307) with placebo (P=0.005).", endpoint: "primary" },
+        { text: "Moderate-to-severe pancreatitis: 4.4% vs 8.8% (P=0.03).", endpoint: "secondary" }
+      ],
+      significance: "A cheap single dose nearly halved post-ERCP pancreatitis in high-risk patients.",
+      impact: "Rectal NSAIDs became routine prophylaxis around ERCP.",
+      limitations: "Mostly patients with suspected sphincter of Oddi dysfunction; given after, not before, ERCP.",
+      keywords: "rectal indomethacin NSAID diclofenac post-ERCP pancreatitis prophylaxis ERCP",
+      related: [{ id: "schepers-2020", rel: "ERCP in gallstone pancreatitis" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "banks-2013", topic: "panc", theme: "sev", year: 2013,
+      title: "Classification of acute pancreatitis—2012: revision of the Atlanta classification and definitions by international consensus",
+      acronym: "Revised Atlanta", short: "Revised Atlanta", authors: "Banks PA, Bollen TL, Dervenis C, et al.",
+      journal: "Gut", citation: "Gut 2013;62(1):102–11",
+      pmid: "23100216", doi: "10.1136/gutjnl-2012-302779",
+      design: "consensus", landmark: true, practiceChanging: false, pcBasis: "",
+      question: "How should acute pancreatitis and its complications be defined and classified?",
+      population: "International web-based consultation of pancreatologists, with 11 national and international pancreatic associations.",
+      n: "Consensus (repeated web-based consultation)", intervention: "Revised classification", comparator: "1992 Atlanta classification",
+      findings: [
+        { text: "Two phases (early and late) and three severity grades: mild (no organ failure or complications), moderately severe (transient organ failure, local complications or worsened comorbidity), and severe (organ failure >48 h).", endpoint: "primary" },
+        { text: "Local complications defined: peripancreatic fluid collections, pancreatic and peripancreatic necrosis (sterile or infected), pseudocyst and walled-off necrosis. A standardized CT reporting template is provided.", endpoint: "other" }
+      ],
+      significance: "Gave clinicians and researchers a shared language for severity and local collections.",
+      impact: "Used as the standard severity definitions in later trials (for example GOULASH).",
+      limitations: "Consensus based; severity is assigned partly in retrospect (organ failure duration).",
+      keywords: "revised Atlanta classification severity mild moderately severe severe organ failure walled-off necrosis pseudocyst",
+      related: [{ id: "wu-2008", rel: "Early risk prediction" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "bakker-2014", topic: "panc", theme: "fluid", year: 2014,
+      title: "Early versus on-demand nasoenteric tube feeding in acute pancreatitis",
+      acronym: "PYTHON", short: "PYTHON", authors: "Bakker OJ, van Brunschot S, van Santvoort HC, et al.",
+      journal: "N Engl J Med", citation: "N Engl J Med 2014;371(21):1983–93",
+      pmid: "25409371", doi: "10.1056/NEJMoa1404393",
+      design: "rct", landmark: true, practiceChanging: false, pcBasis: "",
+      question: "Does early nasoenteric tube feeding reduce infection or death compared with an oral diet at 72 hours?",
+      population: "Acute pancreatitis at high risk of complications (APACHE II ≥8, Imrie or modified Glasgow ≥3, or CRP >150 mg/L) at 19 Dutch hospitals.",
+      n: "208 enrolled; 205 analyzed", intervention: "Nasoenteric tube feeding within 24 hours of randomization", comparator: "Oral diet from 72 hours, tube feeding only if not tolerated",
+      findings: [
+        { text: "Major infection or death within 6 months: 30% early vs 27% on-demand (RR 1.07, 95% CI 0.79–1.44; P=0.76).", endpoint: "primary" },
+        { text: "Major infection 25% vs 26%; death 11% vs 7% (not significant).", endpoint: "secondary" },
+        { text: "69% of the on-demand group tolerated oral diet and never needed tube feeding.", endpoint: "other" }
+      ],
+      significance: "Showed that early tube feeding is not needed for most high-risk patients.",
+      impact: "Supports starting an oral diet when tolerated rather than routine early tube feeding.",
+      limitations: "Dutch centers; compared timing of tube feeding, not enteral vs parenteral nutrition.",
+      keywords: "PYTHON nasoenteric tube feeding early enteral nutrition oral diet on-demand acute pancreatitis",
+      related: [{ id: "demadaria-2022", rel: "Fluids" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "dacosta-2015", topic: "panc", theme: "bil", year: 2015,
+      title: "Same-admission versus interval cholecystectomy for mild gallstone pancreatitis (PONCHO): a multicentre randomised controlled trial",
+      acronym: "PONCHO", short: "PONCHO", authors: "da Costa DW, Bouwense SA, Schepers NJ, et al.",
+      journal: "Lancet", citation: "Lancet 2015;386(10000):1261–1268",
+      pmid: "26460661", doi: "10.1016/S0140-6736(15)00274-3",
+      design: "rct", landmark: true, practiceChanging: false, pcBasis: "",
+      question: "Should cholecystectomy for mild gallstone pancreatitis be done during the same admission or after an interval?",
+      population: "Inpatients recovering from mild gallstone pancreatitis at 23 Dutch hospitals (CRP <100 mg/L, no opioids, tolerating diet).",
+      n: "266 randomized; 264 analyzed", intervention: "Cholecystectomy within 3 days (same admission)", comparator: "Cholecystectomy 25–30 days after discharge",
+      findings: [
+        { text: "Readmission for gallstone complications or death within 6 months: 5% same-admission vs 17% interval (RR 0.28, 95% CI 0.12–0.66; p=0.002).", endpoint: "primary" },
+        { text: "Safety: one bile duct leak and one postoperative bleed in each group; no deaths.", endpoint: "other" }
+      ],
+      significance: "Waiting for interval cholecystectomy exposed patients to avoidable recurrent gallstone events.",
+      impact: "Supports same-admission cholecystectomy after mild gallstone pancreatitis.",
+      limitations: "Mild pancreatitis only; excluded older ASA III and all ASA IV patients.",
+      keywords: "PONCHO same-admission cholecystectomy interval cholecystectomy mild gallstone biliary pancreatitis recurrence",
+      related: [{ id: "schepers-2020", rel: "Urgent ERCP in severe gallstone pancreatitis" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "vanbrunschot-2018", topic: "panc", theme: "nec", year: 2018,
+      title: "Endoscopic or surgical step-up approach for infected necrotising pancreatitis: a multicentre randomised trial",
+      acronym: "TENSION", short: "TENSION", authors: "van Brunschot S, van Grinsven J, van Santvoort HC, et al.",
+      journal: "Lancet", citation: "Lancet 2018;391(10115):51–58",
+      pmid: "29108721", doi: "10.1016/S0140-6736(17)32404-2",
+      design: "rct", landmark: true, practiceChanging: true,
+      pcBasis: "AGA 2020 best practice advice: percutaneous and endoscopic transmural drainage are both appropriate first-line approaches for walled-off necrosis, and endoscopic drainage may be preferred because it avoids pancreatocutaneous fistula.",
+      question: "Is an endoscopic step-up approach superior to a surgical step-up approach for infected necrotizing pancreatitis?",
+      population: "Infected necrotizing pancreatitis needing intervention, at 19 Dutch hospitals (2011–2015).",
+      n: "98 (51 endoscopic, 47 surgical)", intervention: "EUS-guided transluminal drainage, then endoscopic necrosectomy if needed", comparator: "Percutaneous drainage, then video-assisted retroperitoneal debridement if needed",
+      findings: [
+        { text: "Major complications or death at 6 months: 43% endoscopic vs 45% surgical (RR 0.97, 95% CI 0.62–1.51; p=0.88).", endpoint: "primary" },
+        { text: "Mortality 18% vs 13% (RR 1.38, 95% CI 0.53–3.59; p=0.50).", endpoint: "secondary" },
+        { text: "Pancreatic fistulas and length of stay were lower with the endoscopic approach.", endpoint: "other" }
+      ],
+      significance: "Endoscopy was not superior for the primary endpoint but had fewer fistulas and shorter stays.",
+      impact: "Shifted preference toward the endoscopic step-up approach where expertise exists.",
+      limitations: "Superiority design; expert Dutch centers.",
+      keywords: "TENSION endoscopic step-up surgical step-up infected necrosis EUS transluminal drainage necrosectomy fistula",
+      related: [{ id: "vansantvoort-2010", rel: "Surgical step-up (PANTER)" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "schepers-2020", topic: "panc", theme: "bil", year: 2020,
+      title: "Urgent endoscopic retrograde cholangiopancreatography with sphincterotomy versus conservative treatment in predicted severe acute gallstone pancreatitis (APEC): a multicentre randomised controlled trial",
+      acronym: "APEC", short: "APEC", authors: "Schepers NJ, Hallensleben NDL, Besselink MG, et al.",
+      journal: "Lancet", citation: "Lancet 2020;396(10245):167–176",
+      pmid: "32682482", doi: "10.1016/S0140-6736(20)30539-0",
+      design: "rct", landmark: true, practiceChanging: false, pcBasis: "",
+      question: "Does urgent ERCP with sphincterotomy improve outcomes in predicted severe gallstone pancreatitis without cholangitis?",
+      population: "Predicted severe gallstone pancreatitis without cholangitis at 26 Dutch hospitals.",
+      n: "232 randomized; 230 analyzed", intervention: "Urgent ERCP with sphincterotomy within 24 hours", comparator: "Conservative treatment",
+      findings: [
+        { text: "Death or major complications within 6 months: 38% urgent ERCP vs 44% conservative (RR 0.87, 95% CI 0.64–1.18; p=0.37).", endpoint: "primary" },
+        { text: "Cholangitis: 2% vs 10% (RR 0.18, 95% CI 0.04–0.78; p=0.010). Other components did not differ.", endpoint: "secondary" }
+      ],
+      significance: "Supports reserving ERCP for cholangitis or persistent cholestasis rather than routine urgent ERCP.",
+      impact: "Conservative management became the default in gallstone pancreatitis without cholangitis.",
+      limitations: "Predicted severity by APACHE II, Imrie or CRP; patients with cholangitis excluded.",
+      keywords: "APEC urgent ERCP sphincterotomy gallstone biliary pancreatitis cholangitis conservative",
+      related: [{ id: "dacosta-2015", rel: "Timing of cholecystectomy" }, { id: "elmunzer-2012", rel: "Preventing post-ERCP pancreatitis" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "boxhoorn-2021", topic: "panc", theme: "nec", year: 2021,
+      title: "Immediate versus postponed intervention for infected necrotizing pancreatitis",
+      acronym: "POINTER", short: "POINTER", authors: "Boxhoorn L, van Dijk SM, van Grinsven J, et al.",
+      journal: "N Engl J Med", citation: "N Engl J Med 2021;385(15):1372–1381",
+      pmid: "34614330", doi: "10.1056/NEJMoa2100826",
+      design: "rct", landmark: true, practiceChanging: false, pcBasis: "",
+      question: "Does draining infected necrosis immediately improve outcomes compared with waiting for walled-off necrosis?",
+      population: "Infected necrotizing pancreatitis.",
+      n: "104 (55 immediate, 49 postponed)", intervention: "Catheter drainage within 24 hours of diagnosing infected necrosis", comparator: "Drainage postponed until walled-off necrosis",
+      findings: [
+        { text: "Comprehensive Complication Index: mean 57 vs 58 (difference −1, 95% CI −12 to 10; P=0.90).", endpoint: "primary" },
+        { text: "Mortality 13% vs 10% (RR 1.25, 95% CI 0.42–3.68). Mean interventions 4.4 vs 2.6.", endpoint: "secondary" },
+        { text: "39% of the postponed group were treated with antibiotics alone and never drained; 17 of these 19 survived.", endpoint: "other" }
+      ],
+      significance: "Waiting for encapsulation was as safe as immediate drainage and needed fewer procedures.",
+      impact: "Supports antibiotics and postponed drainage for infected necrosis when the patient is stable.",
+      limitations: "104 patients; too small to show a difference in mortality.",
+      keywords: "POINTER immediate postponed drainage infected necrosis walled-off necrosis antibiotics timing",
+      related: [{ id: "vansantvoort-2010", rel: "Step-up approach" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "demadaria-2022", topic: "panc", theme: "fluid", year: 2022,
+      title: "Aggressive or moderate fluid resuscitation in acute pancreatitis",
+      acronym: "WATERFALL", short: "WATERFALL", authors: "de-Madaria E, Buxbaum JL, Maisonneuve P, et al.",
+      journal: "N Engl J Med", citation: "N Engl J Med 2022;387(11):989–1000",
+      pmid: "36103415", doi: "10.1056/NEJMoa2202884",
+      design: "rct", landmark: true, practiceChanging: false, pcBasis: "",
+      question: "Does early aggressive fluid resuscitation reduce progression to moderately severe or severe pancreatitis?",
+      population: "Acute pancreatitis at 18 centers.",
+      n: "249 at interim analysis (planned 744)", intervention: "Aggressive lactated Ringer's: 20 mL/kg bolus, then 3 mL/kg/h", comparator: "Moderate: 10 mL/kg bolus only if hypovolemic, then 1.5 mL/kg/h",
+      findings: [
+        { text: "Moderately severe or severe pancreatitis: 22.1% aggressive vs 17.3% moderate (adjusted RR 1.30, 95% CI 0.78–2.18; P=0.32).", endpoint: "primary" },
+        { text: "Fluid overload: 20.5% vs 6.3% (adjusted RR 2.85, 95% CI 1.36–5.94; P=0.004). The trial was stopped for safety.", endpoint: "secondary" },
+        { text: "Median hospital stay 6 vs 5 days.", endpoint: "other" }
+      ],
+      significance: "Overturned the long-standing advice to give aggressive early fluids.",
+      impact: "Moderate, goal-directed resuscitation is now favored.",
+      limitations: "Stopped early at the first interim analysis (249 of a planned 744 patients), so the efficacy estimate is imprecise.",
+      keywords: "WATERFALL aggressive moderate fluid resuscitation lactated Ringer's fluid overload acute pancreatitis",
+      related: [{ id: "wu-2011", rel: "Which fluid" }, { id: "bakker-2014", rel: "Feeding" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
     }
   ],
 
@@ -1763,6 +2154,152 @@ window.RESEARCH = {
       citation: "Vilstrup H, Amodio P, Bajaj J, et al. Hepatology 2014;60(2):715–35",
       pmid: "25042402", doi: "10.1002/hep.27210", lastVerified: "2026-12-17",
       verification: { status: "partial", note: "Bibliographic record verified in PubMed (no abstract)." }
+    },
+    {
+      id: "ueg-pain-2026", topic: "panc",
+      title: "European interdisciplinary guidelines on pain management in acute pancreatitis",
+      org: "UEG, EPC, EDS, ESDO, EAGEN, ESPGHAN, ESGAR and ESPCG", region: "Europe", year: 2026, lastUpdate: "June 2026",
+      status: "current", supersededBy: "",
+      scope: "Pain management in acute pancreatitis from admission to discharge, including epidural analgesia, acupuncture, children and pregnancy.",
+      grading: "GRADE where appropriate; statements voted in three Delphi rounds.",
+      recommendations: [
+        { text: "Acute postoperative pain management guidelines are applicable to acute pain from acute pancreatitis.", strength: "Conclusion (strength not stated in abstract)", quality: "Not stated in abstract" },
+        { text: "The numerical rating scale is preferred for pain assessment because of better compliance.", strength: "Conclusion (strength not stated in abstract)", quality: "Not stated in abstract" },
+        { text: "Opioids are the cornerstone of severe pain management; potent opioids (e.g. buprenorphine, pentazocine) give better relief than non-opioids and reduce rescue analgesia.", strength: "Conclusion (strength not stated in abstract)", quality: "Not stated in abstract" },
+        { text: "Current evidence does not consistently show harm from opioids in acute pancreatitis; with severe pain, safety concerns should not delay timely opioid use.", strength: "Conclusion (strength not stated in abstract)", quality: "Not stated in abstract" }
+      ],
+      recNote: "Paraphrased from the conclusions in the abstract. Specific statements on epidural analgesia, acupuncture, children and pregnancy are in the full text and not reproduced.",
+      citation: "Pandanaboyana S, Knoph CS, Kuhlmann L, et al. United European Gastroenterol J 2026;14(5):e70230",
+      pmid: "42299777", doi: "10.1002/ueg2.70230", lastVerified: "2026-12-17",
+      verification: { status: "verified", note: "Checked against the PubMed record and abstract. Strength and evidence grades are in the full text." }
+    },
+    {
+      id: "ilatam-2026", topic: "panc",
+      title: "Ibero-Latin American guidelines on acute pancreatitis (iLATAM-AP)",
+      org: "AEG, AESPANC, OPGE, SIED and SPG", region: "Ibero-Latin America", year: 2026, lastUpdate: "June 2026",
+      status: "current", supersededBy: "",
+      scope: "20 recommendations on definitions, diagnosis, etiology, initial management, local complications, splanchnic vein thrombosis, abdominal compartment syndrome, ICU admission, antibiotics, early ERCP, timing of cholecystectomy, choledocholithiasis and pancreatic insufficiency.",
+      grading: "GRADE, with expert-panel consensus.",
+      recommendations: [],
+      recNote: "The abstract lists topics but not the recommendation statements. Not reproduced: unverified on this site.",
+      citation: "Cárdenas-Jaén K, Guilabert L, Martínez-Moneo E, et al. United European Gastroenterol J 2026;14(5):e70190",
+      pmid: "42216617", doi: "10.1002/ueg2.70190", lastVerified: "2026-12-17",
+      verification: { status: "partial", note: "Bibliographic record and abstract verified in PubMed." }
+    },
+    {
+      id: "iap-2025", topic: "panc",
+      title: "International Association of Pancreatology revised guidelines on acute pancreatitis 2025",
+      org: "IAP, endorsed by APA, EPC, Indian Pancreas Club and Japan Pancreas Society", region: "International", year: 2025, lastUpdate: "2025",
+      status: "current", supersededBy: "",
+      scope: "18 domains and 96 questions: pain, fluids, stabilization, nutrition, conservative and interventional treatment of infected necrosis, complications, discharge, follow-up and preventing recurrence, plus pregnancy, trauma and metabolic causes.",
+      grading: "GRADE, with good practice statements where direct evidence was lacking.",
+      recommendations: [],
+      recNote: "The abstract describes the scope but does not list recommendations. Not reproduced: unverified on this site.",
+      citation: "IAP. Pancreatology 2025;25(6):770–814",
+      pmid: "40651900", doi: "10.1016/j.pan.2025.04.020", lastVerified: "2026-12-17",
+      verification: { status: "partial", note: "Bibliographic record and abstract verified in PubMed." }
+    },
+    {
+      id: "acg-panc-2024", topic: "panc",
+      title: "American College of Gastroenterology guidelines: management of acute pancreatitis",
+      org: "American College of Gastroenterology (ACG)", region: "United States", year: 2024, lastUpdate: "2024",
+      status: "current", supersededBy: "",
+      scope: "Early management, biliary pancreatitis (surgery to prevent recurrence; early ERCP if complicated by cholangitis) and nutrition, including the safety of early refeeding.",
+      grading: "Not stated in the abstract.",
+      recommendations: [],
+      recNote: "The abstract summarizes themes but does not list recommendations. Not reproduced: unverified on this site.",
+      citation: "Tenner S, Vege SS, Sheth SG, et al. Am J Gastroenterol 2024;119(3):419–437",
+      pmid: "38857482", doi: "10.14309/ajg.0000000000002645", lastVerified: "2026-12-17",
+      verification: { status: "partial", note: "Bibliographic record and abstract verified in PubMed." }
+    },
+    {
+      id: "aga-nec-2020", topic: "panc",
+      title: "AGA Clinical Practice Update: management of pancreatic necrosis",
+      org: "American Gastroenterological Association (AGA)", region: "United States", year: 2020, lastUpdate: "2020",
+      status: "current", supersededBy: "",
+      scope: "Antibiotics, nutrition, indications and timing of drainage or debridement, endoscopic, percutaneous and surgical approaches, and disconnected pancreatic duct.",
+      grading: "Expert review with 15 best practice advice statements (not formally graded).",
+      recommendations: [
+        { text: "Multidisciplinary care; consider transfer to a tertiary center when local expertise is limited.", strength: "Best practice advice 1", quality: "Expert review" },
+        { text: "Antibiotics for culture-proven or strongly suspected infection; no routine prophylactic antibiotics for sterile necrosis. Favor broad-spectrum agents that penetrate necrosis; no routine antifungals; CT-guided FNA unnecessary in most cases.", strength: "Best practice advice 2–3", quality: "Expert review" },
+        { text: "Start feeding early: immediate oral trial if no nausea, vomiting or severe ileus; otherwise nasogastric/duodenal or nasojejunal tube; parenteral nutrition only if enteral feeding is not feasible.", strength: "Best practice advice 4", quality: "Expert review" },
+        { text: "Drainage and/or debridement for infected necrosis, or for sterile necrosis with persistent unwellness or complications.", strength: "Best practice advice 5", quality: "Expert review" },
+        { text: "Avoid debridement in the first 2 weeks; optimally delay 4 weeks unless the collection is organized and there is a strong indication.", strength: "Best practice advice 6", quality: "Expert review" },
+        { text: "Percutaneous and endoscopic transmural drainage are both appropriate first-line approaches for walled-off necrosis; endoscopic may be preferred because it avoids pancreatocutaneous fistula.", strength: "Best practice advice 7", quality: "Expert review" },
+        { text: "Lumen-apposing metal stents appear superior to plastic stents for endoscopic transmural drainage of necrosis.", strength: "Best practice advice 9", quality: "Expert review" },
+        { text: "Minimally invasive surgical debridement is preferred to open necrosectomy when possible; open surgery keeps a role when less invasive options are not feasible.", strength: "Best practice advice 11–13", quality: "Expert review" },
+        { text: "Disconnected left pancreatic remnant: distal pancreatectomy in reasonable operative candidates; insufficient evidence for long-term transenteric stenting.", strength: "Best practice advice 14", quality: "Expert review" },
+        { text: "A step-up approach (percutaneous or endoscopic drainage, then direct endoscopic necrosectomy, then surgery) is reasonable.", strength: "Best practice advice 15", quality: "Expert review" }
+      ],
+      recNote: "Paraphrased from the 15 best practice advice statements in the abstract; closely related items share a row. Advice 8 (percutaneous drainage early or as an adjunct) and 10 (when to use direct endoscopic necrosectomy) are summarized in the step-up row only.",
+      citation: "Baron TH, DiMaio CJ, Wang AY, et al. Gastroenterology 2020;158(1):67–75.e1",
+      pmid: "31479658", doi: "10.1053/j.gastro.2019.07.064", lastVerified: "2026-12-17",
+      verification: { status: "verified", note: "Checked against the PubMed record and abstract." }
+    },
+    {
+      id: "esge-ercp-2020", topic: "panc",
+      title: "ERCP-related adverse events: European Society of Gastrointestinal Endoscopy (ESGE) Guideline",
+      org: "European Society of Gastrointestinal Endoscopy (ESGE)", region: "Europe", year: 2020, lastUpdate: "2020",
+      status: "current", supersededBy: "",
+      scope: "Prevention and treatment of ERCP-related adverse events, including post-ERCP pancreatitis, bleeding and cholangitis. Only the pancreatitis items are shown here.",
+      grading: "GRADE: strong or weak recommendation with evidence quality.",
+      recommendations: [
+        { text: "Routine rectal diclofenac or indomethacin 100 mg immediately before ERCP in all patients without contraindications to NSAIDs.", strength: "Strong", quality: "Moderate" },
+        { text: "Prophylactic pancreatic stenting in selected patients at high risk of post-ERCP pancreatitis (inadvertent guidewire insertion or opacification of the pancreatic duct, double-guidewire cannulation).", strength: "Strong", quality: "Moderate" },
+        { text: "Against salvage pancreatic stenting in patients with post-ERCP pancreatitis.", strength: "Weak (against)", quality: "Low" }
+      ],
+      recNote: "The 3 recommendations about post-ERCP pancreatitis, paraphrased from the abstract. The other 6 (sphincterotomy before stenting, antibiotics, coagulation tests, bleeding, cholangitis) are not shown.",
+      citation: "Dumonceau JM, Kapral C, Aabakken L, et al. Endoscopy 2020;52(2):127–149",
+      pmid: "31863440", doi: "10.1055/a-1075-4080", lastVerified: "2026-12-17",
+      verification: { status: "verified", note: "Checked against the PubMed record and abstract." }
+    },
+    {
+      id: "esge-nec-2018", topic: "panc",
+      title: "Endoscopic management of acute necrotizing pancreatitis: ESGE evidence-based multidisciplinary guidelines",
+      org: "European Society of Gastrointestinal Endoscopy (ESGE)", region: "Europe", year: 2018, lastUpdate: "2018",
+      status: "current", supersededBy: "",
+      scope: "Imaging, fluid therapy, prevention of infection, and indications, timing and methods of intervention in acute necrotizing pancreatitis.",
+      grading: "GRADE: strong or weak recommendation with evidence quality.",
+      recommendations: [
+        { text: "Contrast-enhanced CT as first-line imaging when indicated, up to week 4; MRI if CT is contraindicated and after week 4 when intervention is considered.", strength: "Weak", quality: "Low" },
+        { text: "Against routine percutaneous FNA of (peri)pancreatic collections; FNA only if infection is suspected and clinical or imaging signs are unclear.", strength: "Strong (against); weak (selective FNA)", quality: "Moderate; low" },
+        { text: "Initial goal-directed IV fluids with Ringer's lactate (e.g. 5–10 mL/kg/h), tailored and reassessed frequently.", strength: "Strong", quality: "Moderate" },
+        { text: "Against antibiotic or probiotic prophylaxis of infectious complications.", strength: "Strong (against)", quality: "High" },
+        { text: "Invasive intervention for clinically suspected or proven infected necrosis; delay the first intervention for 4 weeks if tolerated.", strength: "Strong; weak (delay)", quality: "Low" },
+        { text: "Endoscopic or percutaneous drainage of (suspected) infected walled-off necrosis as the first intervention, according to location and local expertise.", strength: "Strong", quality: "Moderate" },
+        { text: "If transmural drainage does not help, endoscopic necrosectomy or minimally invasive surgery rather than open surgery.", strength: "Weak", quality: "Low" },
+        { text: "Long-term transluminal plastic stents in disconnected pancreatic duct syndrome; retrieve lumen-apposing metal stents within 4 weeks.", strength: "Strong", quality: "Low" }
+      ],
+      recNote: "All 8 numbered recommendations from the abstract, paraphrased. A newer ESGE update on this topic was not found in PubMed.",
+      citation: "Arvanitakis M, Dumonceau JM, Albert J, et al. Endoscopy 2018;50(5):524–546",
+      pmid: "29631305", doi: "10.1055/a-0588-5365", lastVerified: "2026-12-17",
+      verification: { status: "verified", note: "Checked against the PubMed record and abstract." }
+    },
+    {
+      id: "aga-panc-2018", topic: "panc",
+      title: "American Gastroenterological Association Institute guideline on initial management of acute pancreatitis",
+      org: "American Gastroenterological Association (AGA)", region: "United States", year: 2018, lastUpdate: "2018",
+      status: "partial", supersededBy: "",
+      scope: "Initial management of acute pancreatitis.",
+      grading: "Not stated in the PubMed record (no abstract).",
+      recommendations: [],
+      recNote: "PubMed has no abstract, so no recommendations are reproduced. It predates WATERFALL (2022); whether AGA has updated it was not verified.",
+      citation: "Crockett SD, Wani S, Gardner TB, et al. Gastroenterology 2018;154(4):1096–1101",
+      pmid: "29409760", doi: "10.1053/j.gastro.2018.01.032", lastVerified: "2026-12-17",
+      verification: { status: "partial", note: "Bibliographic record verified in PubMed (no abstract)." }
+    },
+    {
+      id: "iap-apa-2013", topic: "panc",
+      title: "IAP/APA evidence-based guidelines for the management of acute pancreatitis",
+      org: "International Association of Pancreatology (IAP) and American Pancreatic Association (APA)", region: "International", year: 2013, lastUpdate: "2013",
+      status: "superseded", supersededBy: "iap-2025",
+      scope: "38 recommendations in 12 topics, from diagnosis and severity prediction to fluids, ICU care, infection prevention, nutrition, biliary management, necrosis intervention and timing of cholecystectomy.",
+      grading: "GRADE: 21 of 38 recommendations (55%) rated strong; plenary voting showed strong agreement for 34 (89%).",
+      recommendations: [],
+      recNote: "Replaced by the IAP 2025 revised guidelines. The abstract lists topics but not recommendation text.",
+      citation: "IAP/APA. Pancreatology 2013;13(4 Suppl 2):e1–15",
+      pmid: "24054878", doi: "10.1016/j.pan.2013.07.063", lastVerified: "2026-12-17",
+      verification: { status: "partial", note: "Bibliographic record and abstract verified in PubMed." }
     }
   ],
 
@@ -1797,12 +2334,26 @@ window.RESEARCH = {
         positions: [["aga-uc-2024", "UC: infliximab, adalimumab or golimumab plus immunomodulator over monotherapy; no recommendation for non-TNF biologics"], ["aga-cd-2025", "Crohn's: infliximab plus thiopurine over infliximab alone, particularly if thiopurine-naive"]] },
       { question: "Early advanced therapy vs step-up",
         positions: [["aga-uc-2024", "UC: early advanced therapy and/or immunomodulator rather than gradual step-up after 5-ASA failure"], ["aga-cd-2025", "Crohn's: initial advanced therapy over step therapy with corticosteroids and/or immunomodulators"]] }
+    ],
+    panc: [
+      { question: "Prophylactic antibiotics",
+        positions: [["esge-nec-2018", "Against antibiotic or probiotic prophylaxis (strong, high quality)"], ["aga-nec-2020", "No routine prophylactic antibiotics for sterile necrosis; treat culture-proven or strongly suspected infection"]] },
+      { question: "Sampling collections (FNA)",
+        positions: [["esge-nec-2018", "Against routine FNA; only if infection is suspected and signs are unclear"], ["aga-nec-2020", "CT-guided FNA unnecessary in most cases"]] },
+      { question: "Timing of the first intervention",
+        positions: [["esge-nec-2018", "Delay the first intervention for 4 weeks if tolerated (weak, low quality)"], ["aga-nec-2020", "Avoid debridement in the first 2 weeks; optimally delay 4 weeks. Percutaneous drainage may be considered earlier for infected or symptomatic collections"]] },
+      { question: "First-line drainage route",
+        positions: [["esge-nec-2018", "Endoscopic or percutaneous, by location and local expertise (strong, moderate quality)"], ["aga-nec-2020", "Both appropriate; endoscopic may be preferred because it avoids pancreatocutaneous fistula"]] },
+      { question: "Disconnected pancreatic duct",
+        positions: [["esge-nec-2018", "Long-term indwelling transluminal plastic stents (strong, low quality)"], ["aga-nec-2020", "Distal pancreatectomy for reasonable operative candidates; insufficient evidence for long-term transenteric stenting"]] }
     ]
   },
 
   /* Optional per-topic heading/note for the comparison table (defaults: "Where societies differ"). */
   diffMeta: {
     ibd: { title: "How AGA positions drugs in UC vs Crohn's disease",
-           note: "The two AGA living guidelines are the only IBD guidelines whose PubMed abstracts list recommendations, so this table compares UC and Crohn's guidance within AGA. ECCO and ACG positions are not reproduced, so cross-society differences are not shown." }
+           note: "The two AGA living guidelines are the only IBD guidelines whose PubMed abstracts list recommendations, so this table compares UC and Crohn's guidance within AGA. ECCO and ACG positions are not reproduced, so cross-society differences are not shown." },
+    panc: { title: "Necrotizing pancreatitis: ESGE 2018 vs AGA 2020",
+            note: "These are the only acute pancreatitis guidelines whose PubMed abstracts list their recommendations, so this table compares them on necrotizing pancreatitis. IAP 2025, ACG 2024 and iLATAM 2026 positions are not reproduced." }
   }
 };
