@@ -442,6 +442,88 @@ window.RESEARCH = {
           open: ["The death imbalance needs explanation in larger trials.", "Whether it works with antibiotics other than ceftriaxone."]
         }
       ]
+    },
+    gerd: {
+      intro: "How the evidence for reflux disease and Barrett's esophagus was built: from shared definitions and an endoscopic grading system, through objective reflux testing, to choosing between acid suppression, surgery and endoscopic procedures, and to finding and treating Barrett's esophagus before it becomes cancer. Studies are flagged as practice-changing only when a current guideline recommendation that matches the finding could be verified from PubMed.",
+      themes: [
+        { id: "dx",   label: "Definition & diagnosis" },
+        { id: "med",  label: "Acid suppression" },
+        { id: "proc", label: "Surgery & endoscopic therapy" },
+        { id: "be",   label: "Barrett's esophagus & cancer" }
+      ],
+      evolution: [
+        {
+          title: "Agreeing on what GERD is and how to prove it",
+          studies: ["lundell-1999", "vakil-2006", "gyawali-2018", "gyawali-2024"],
+          text: "The Los Angeles classification graded esophagitis by whether mucosal breaks extend between the tops of folds, which observers could agree on, and its grades tracked acid exposure, heartburn severity and response to omeprazole (Lundell 1999). The Montreal consensus defined GERD by troublesome symptoms and/or complications, independent of endoscopy, and recognized extraesophageal syndromes (Vakil 2006). The Lyon Consensus set conclusive evidence for GERD (LA grade C/D esophagitis, long-segment Barrett's, peptic stricture or acid exposure time >6%), and Lyon 2.0 added LA grade B as conclusive and separated testing for unproven GERD (off acid suppression) from proven GERD with persisting symptoms (on therapy)."
+        },
+        {
+          title: "Acid suppression: safety and stronger agents",
+          studies: ["moayyedi-2019", "laine-2023"],
+          text: "Observational studies linked long-term PPIs to many harms. In COMPASS, 17,598 patients were randomized to pantoprazole or placebo for a median of 3 years, and the only significant difference was more enteric infections (1.4% vs 1.0%; Moayyedi 2019). The potassium-competitive acid blocker vonoprazan was then compared with lansoprazole for erosive esophagitis: it was noninferior, and superior on exploratory analysis of healing (92.9% vs 84.6%), with the benefit mainly in LA grade C/D disease (Laine 2023)."
+        },
+        {
+          title: "Surgery, devices and endoscopic fundoplication",
+          studies: ["grant-2008", "galmiche-2011", "ganz-2013", "hunter-2015", "spechler-2019"],
+          text: "In the UK REFLUX trial, laparoscopic fundoplication improved reflux-specific quality of life over continued medical management at 12 months (Grant 2008). In LOTUS, optimized esomeprazole and laparoscopic antireflux surgery both kept most patients in remission at 5 years (92% vs 85%), with more dysphagia, bloating and flatulence after surgery (Galmiche 2011). A magnetic sphincter device normalized or halved acid exposure in 64% (Ganz 2013), and transoral fundoplication eliminated troublesome regurgitation more often than omeprazole after sham (67% vs 45%; Hunter 2015). In VA patients with PPI-refractory heartburn, only 78 of 366 had reflux-related heartburn after a full workup, and in them Nissen fundoplication beat medical therapy (67% vs 28% success; Spechler 2019)."
+        },
+        {
+          title: "Barrett's esophagus: risk, screening and eradication",
+          studies: ["lagergren-1999", "shaheen-2009", "hvidjensen-2011", "phoa-2014", "jankowski-2018", "fitzgerald-2020"],
+          text: "Recurrent reflux symptoms carried an odds ratio of 7.7 for esophageal adenocarcinoma, rising to 43.5 with long-standing, severe symptoms (Lagergren 1999). A Danish cohort of 11,028 patients put the annual cancer risk in Barrett's at 0.12%, far lower than the assumed 0.5% (Hvid-Jensen 2011). Radiofrequency ablation eradicated dysplasia in a sham-controlled trial (Shaheen 2009) and cut progression in confirmed low-grade dysplasia from 26.5% to 1.5% (Phoa 2014). High-dose esomeprazole improved a composite of death, cancer or high-grade dysplasia compared with low-dose (AspECT; Jankowski 2018), and offering a swallowed Cytosponge-TFF3 test in primary care raised Barrett's diagnoses about tenfold (BEST3; Fitzgerald 2020)."
+        }
+      ],
+      future: [
+        {
+          id: "pcab", status: "debate", title: "Potassium-competitive acid blockers beyond severe esophagitis",
+          summary: "Vonoprazan acts faster and suppresses acid more strongly than PPIs. Trials now test it in non-erosive reflux and on demand, but cost and long-term data hold back first-line use.",
+          evidence: [
+            { text: "RCT in 772 US adults with non-erosive reflux disease: 24-hour heartburn-free days were 44.8% (10 mg) and 44.4% (20 mg) with vonoprazan vs 27.7% with placebo over 4 weeks; benefit appeared from day 1.", cite: "Clin Gastroenterol Hepatol 2024;22(11):2211–2220", pmid: "38750866", doi: "10.1016/j.cgh.2024.05.004" },
+            { text: "On-demand RCT in NERD: complete, sustained relief of 56.0–70.0% of heartburn episodes with vonoprazan 10–40 mg vs 27.3% with placebo.", cite: "Aliment Pharmacol Ther 2023;58(10):1016–1027", pmid: "37750406", doi: "10.1111/apt.17728" }
+          ],
+          guideline: "AGA 2024 CPU: generally not first line for uninvestigated heartburn, NERD or LA A/B esophagitis; may be used for LA C/D esophagitis or documented acid reflux failing twice-daily PPI; on-demand use has insufficient evidence so far.",
+          open: ["Head-to-head comparison with double-dose PPIs.", "Long-term safety and cost-effectiveness."]
+        },
+        {
+          id: "screen", status: "entering", title: "Swallowed devices to screen for Barrett's",
+          summary: "Most esophageal adenocarcinomas appear in people never screened. Non-endoscopic cell collection with a biomarker test could widen screening beyond endoscopy.",
+          evidence: [
+            { text: "BEST3 (13,514 patients on acid suppressants in 109 English practices): offering Cytosponge-TFF3 increased Barrett's diagnoses (140 vs 13; adjusted rate ratio 10.6) and found 9 dysplasias or stage I cancers vs none with usual care.", cite: "Lancet 2020;396(10247):333–344", pmid: "32738955", doi: "10.1016/S0140-6736(20)31099-0" },
+            { text: "EsoCheck balloon plus EsoGuard methylated DNA assay in an intended-use population: sensitivity 87.5%, specificity 81.2%, negative predictive value 98.6% for Barrett's on endoscopy.", cite: "Am J Gastroenterol 2025;120(7):1511–1520", pmid: "39588974", doi: "10.14309/ajg.0000000000003238" },
+            { text: "In 120 people with ≥3 risk factors but no chronic GERD symptoms, the assay was positive in 34; positive predictive value 33%, negative predictive value 100% (22 negatives had endoscopy).", cite: "Am J Gastroenterol 2026;121(1):258–261", pmid: "40748349", doi: "10.14309/ajg.0000000000003669" }
+          ],
+          guideline: "AGA 2022 CPU: nonendoscopic cell-collection devices may be considered to screen for Barrett's. ACG 2022 broadened acceptable screening to nonendoscopic methods.",
+          open: ["Whether screening lowers cancer deaths.", "Screening people without reflux symptoms.", "Follow-up of false-positive tests."]
+        },
+        {
+          id: "biomarkers", status: "open", title: "Biomarkers to stratify Barrett's risk",
+          summary: "Because most patients with Barrett's never progress, tissue biomarkers could target surveillance at the few who will.",
+          evidence: [
+            { text: "AGA 2025 Barrett's surveillance guideline: no recommendation on biomarkers such as p53 and TissueCypher, or on wide-area transepithelial sampling, to predict progression.", cite: "Gastroenterology 2025;169(6):1184–1231", pmid: "41125322", doi: "10.1053/j.gastro.2025.09.012" },
+            { text: "AGA 2022 CPU: a tissue systems pathology-based prediction assay may be used to risk-stratify nondysplastic Barrett's.", cite: "Clin Gastroenterol Hepatol 2022;20(12):2696–2706", pmid: "35788412", doi: "10.1016/j.cgh.2022.06.003" }
+          ],
+          guideline: "Positions differ: the 2025 AGA guideline makes no recommendation; the 2022 AGA practice update allows use. ACG 2022 could not recommend biomarkers for routine practice.",
+          open: ["Prospective trials showing that biomarker-guided intervals improve outcomes."]
+        },
+        {
+          id: "endo", status: "debate", title: "Endoscopic antireflux procedures",
+          summary: "Transoral fundoplication, combined hiatal hernia repair with TIF, and newer mucosal techniques aim to sit between lifelong medication and surgery.",
+          evidence: [
+            { text: "Sham-controlled RCT (hiatal hernia ≤2 cm): transoral fundoplication eliminated troublesome regurgitation in 67% vs 45% on omeprazole after sham surgery.", cite: "Gastroenterology 2015;148(2):324–333", pmid: "25448925", doi: "10.1053/j.gastro.2014.10.009" }
+          ],
+          guideline: "ASGE 2025 suggests TIF for confirmed GERD with hernia ≤2 cm and Hill grade I–II, and cTIF or surgery for larger hernias. The Italian 2025 consensus voted against MUSE, Stretta and anti-reflux mucosectomy outside clinical trials.",
+          open: ["Durability beyond several years.", "Head-to-head trials against laparoscopic fundoplication and magnetic sphincter augmentation."]
+        },
+        {
+          id: "chemo", status: "open", title: "Chemoprevention in Barrett's",
+          summary: "Acid suppression and aspirin might slow progression, but evidence for routine chemoprevention is limited.",
+          evidence: [
+            { text: "AspECT (2557 patients, median 8.9 years): high-dose esomeprazole was superior to low-dose for a composite of death, adenocarcinoma or high-grade dysplasia (time ratio 1.27); aspirin was not significantly better than no aspirin (time ratio 1.24, p=0.068).", cite: "Lancet 2018;392(10145):400–408", pmid: "30057104", doi: "10.1016/S0140-6736(18)31388-6" }
+          ],
+          guideline: "AGA 2025: conditional recommendation for daily PPI therapy (vs none, and vs antireflux surgery) to prevent progression. ACG 2022 could not recommend chemoprevention because of insufficient data.",
+          open: ["Whether aspirin's benefit outweighs bleeding risk.", "Optimal PPI dose for chemoprevention."]
+        }
+      ]
     }
   },
 
@@ -2057,6 +2139,378 @@ window.RESEARCH = {
       keywords: "RBX2660 PUNCH CD3 live biotherapeutic enema microbiota recurrence Bayesian",
       related: [{ id: "feuerstadt-2022", rel: "Oral spore product" }],
       verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "Correction: PMID 36342618." }
+    },
+    {
+      id: "lundell-1999", topic: "gerd", theme: "dx", year: 1999,
+      title: "Endoscopic assessment of oesophagitis: clinical and functional correlates and further validation of the Los Angeles classification",
+      acronym: "", short: "Los Angeles classification", authors: "Lundell LR, Dent J, Bennett JR, et al.",
+      journal: "Gut", citation: "Gut 1999;45(2):172–80",
+      pmid: "10403727", doi: "10.1136/gut.45.2.172",
+      design: "obs", landmark: true, practiceChanging: true,
+      pcBasis: "AGA 2022 CPU (best practice advice 7): erosive esophagitis should be graded according to the Los Angeles classification during endoscopic evaluation of GERD.",
+      question: "Can endoscopists reliably grade reflux esophagitis, and do the Los Angeles grades mean anything clinically?",
+      population: "46 endoscopists grading videos of 22 patients; grades correlated with 24-hour pH monitoring (178 patients) and omeprazole trials (277 patients).",
+      n: "46 endoscopists; 178 + 277 patients", intervention: "Los Angeles grading (mucosal breaks relative to the tops of folds)", comparator: "Grading by percentage of circumference",
+      findings: [
+        { text: "Judging whether mucosal breaks extend between the tops of folds gave acceptable agreement (mean kappa 0.4); percentage-of-circumference grading did not (kappa 0–0.15 for most categories).", endpoint: "primary" },
+        { text: "Acid exposure rose with grade (p<0.001). Grades A–C related to heartburn severity, response to omeprazole 10 mg and relapse off therapy over 6 months.", endpoint: "secondary" }
+      ],
+      significance: "Validated the Los Angeles system that is now the standard way to grade erosive esophagitis.",
+      impact: "LA grades anchor later diagnostic consensus (Lyon) and treatment choices such as P-CABs for grade C/D.",
+      limitations: "Agreement only moderate (kappa 0.4); video-based assessment.",
+      keywords: "Los Angeles classification LA grade A B C D erosive esophagitis endoscopy interobserver agreement",
+      related: [{ id: "gyawali-2018", rel: "Lyon uses LA grades" }, { id: "laine-2023", rel: "Benefit by LA grade" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "vakil-2006", topic: "gerd", theme: "dx", year: 2006,
+      title: "The Montreal definition and classification of gastroesophageal reflux disease: a global evidence-based consensus",
+      acronym: "Montreal", short: "Montreal definition", authors: "Vakil N, van Zanten SV, Kahrilas P, et al.",
+      journal: "Am J Gastroenterol", citation: "Am J Gastroenterol 2006;101(8):1900–20",
+      pmid: "16928254", doi: "10.1111/j.1572-0241.2006.00630.x",
+      design: "consensus", landmark: true, practiceChanging: false, pcBasis: "",
+      question: "Can a global definition and classification of GERD be agreed?",
+      population: "Modified Delphi process with 44 experts from 18 countries after a systematic literature review.",
+      n: "44 experts", intervention: "Four rounds of voting on 51 statements", comparator: "—",
+      findings: [
+        { text: "GERD was defined as a condition that develops when reflux of stomach contents causes troublesome symptoms and/or complications.", endpoint: "primary" },
+        { text: "Disease was subclassified into esophageal and extraesophageal syndromes; laryngitis, cough, asthma and dental erosions were recognized as possible GERD syndromes.", endpoint: "secondary" }
+      ],
+      significance: "Gave a patient-centered definition independent of endoscopic findings.",
+      impact: "The 'troublesome symptoms' wording is used in trial entry criteria and later guidance.",
+      limitations: "Expert consensus, not outcome data.",
+      keywords: "Montreal definition classification troublesome symptoms extraesophageal syndromes consensus",
+      related: [{ id: "gyawali-2018", rel: "Diagnostic criteria" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "gyawali-2018", topic: "gerd", theme: "dx", year: 2018,
+      title: "Modern diagnosis of GERD: the Lyon Consensus",
+      acronym: "Lyon", short: "Lyon Consensus", authors: "Gyawali CP, Kahrilas PJ, Savarino E, et al.",
+      journal: "Gut", citation: "Gut 2018;67(7):1351–1362",
+      pmid: "29437910", doi: "10.1136/gutjnl-2017-314722",
+      design: "consensus", landmark: true, practiceChanging: true,
+      pcBasis: "AGA 2022 CPU (best practice advice 6): when symptoms fail a PPI trial, perform endoscopy and, without LA B or greater esophagitis or long-segment Barrett's, prolonged wireless pH monitoring off medication to confirm or rule out GERD.",
+      question: "What test findings conclusively prove or refute GERD?",
+      population: "International expert consensus on endoscopy, reflux monitoring, manometry and adjunctive metrics.",
+      n: "—", intervention: "Consensus criteria", comparator: "—",
+      findings: [
+        { text: "Conclusive evidence for GERD: LA grade C/D esophagitis, long-segment Barrett's, peptic stricture, or distal acid exposure time >6%.", endpoint: "primary" },
+        { text: "Acid exposure time <4% with <40 reflux episodes off PPI, with a normal endoscopy, is evidence against GERD. Symptoms and PPI response alone are insufficient for diagnosis.", endpoint: "secondary" }
+      ],
+      significance: "Shifted GERD diagnosis from symptoms and PPI response to objective thresholds.",
+      impact: "Thresholds are used for candidacy for antireflux procedures and for de-escalation decisions.",
+      limitations: "Expert consensus; borderline values (acid exposure 4–6%) remain inconclusive.",
+      keywords: "Lyon consensus acid exposure time AET pH impedance reflux monitoring diagnosis criteria",
+      related: [{ id: "gyawali-2024", rel: "Updated as Lyon 2.0" }, { id: "spechler-2019", rel: "Workup before surgery" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "gyawali-2024", topic: "gerd", theme: "dx", year: 2024,
+      title: "Updates to the modern diagnosis of GERD: Lyon consensus 2.0",
+      acronym: "Lyon 2.0", short: "Lyon Consensus 2.0", authors: "Gyawali CP, Yadlapati R, Fass R, et al.",
+      journal: "Gut", citation: "Gut 2024;73(2):361–371",
+      pmid: "37734911", doi: "10.1136/gutjnl-2023-330616",
+      design: "consensus", landmark: true, practiceChanging: false, pcBasis: "",
+      question: "How should the Lyon criteria change in light of newer evidence?",
+      population: "International core and working group voting on updated statements.",
+      n: "—", intervention: "Updated consensus criteria", comparator: "Original Lyon Consensus",
+      findings: [
+        { text: "LA grade B esophagitis was added as conclusive evidence of GERD; metrics and thresholds for prolonged wireless pH monitoring were described.", endpoint: "primary" },
+        { text: "Unproven GERD is tested off acid suppression; proven GERD with persisting symptoms is tested with pH-impedance on optimized therapy. Poorly performing criteria were retired.", endpoint: "secondary" }
+      ],
+      significance: "Defined 'actionable GERD' and separated testing strategies for unproven vs proven disease.",
+      impact: "Being incorporated into regional guidance (for example, the 2025 Seoul update).",
+      limitations: "Expert consensus; validation of new thresholds is ongoing.",
+      keywords: "Lyon 2.0 actionable GERD LA grade B wireless pH monitoring proven unproven GERD",
+      related: [{ id: "gyawali-2018", rel: "Original consensus" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "moayyedi-2019", topic: "gerd", theme: "med", year: 2019,
+      title: "Safety of proton pump inhibitors based on a large, multi-year, randomized trial of patients receiving rivaroxaban or aspirin",
+      acronym: "COMPASS", short: "PPI safety (COMPASS)", authors: "Moayyedi P, Eikelboom JW, Bosch J, et al.",
+      journal: "Gastroenterology", citation: "Gastroenterology 2019;157(3):682–691.e2",
+      pmid: "31152740", doi: "10.1053/j.gastro.2019.05.056",
+      design: "rct", landmark: true, practiceChanging: true,
+      pcBasis: "AGA 2022 CPU (best practice advice 3): emphasize the safety of PPIs for GERD. AGA 2022 de-prescribing update: stop PPIs only for lack of indication, not because of concern about adverse events.",
+      question: "Are the harms linked to long-term PPIs in observational studies seen in a randomized trial?",
+      population: "Patients with stable cardiovascular or peripheral artery disease in a 3 × 2 partial factorial trial.",
+      n: "17,598", intervention: "Pantoprazole 40 mg daily", comparator: "Placebo",
+      findings: [
+        { text: "No significant difference in safety events over a median of 3.01 years (53,152 patient-years) except enteric infections (1.4% vs 1.0%; OR 1.33, 95% CI 1.01–1.75).", endpoint: "primary" },
+        { text: "C. difficile infection was about twice as common with pantoprazole, but with only 13 events the difference was not significant.", endpoint: "secondary" }
+      ],
+      significance: "The largest randomized test of PPI safety did not confirm most observational associations.",
+      impact: "Supports continuing PPIs when indicated rather than stopping for feared harms.",
+      limitations: "Cardiovascular population; median 3 years may be too short for some outcomes (e.g., dementia, cancer).",
+      keywords: "COMPASS pantoprazole PPI safety adverse events pneumonia dementia fracture kidney randomized",
+      related: [{ id: "laine-2023", rel: "Acid suppression" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "laine-2023", topic: "gerd", theme: "med", year: 2023,
+      title: "Vonoprazan versus lansoprazole for healing and maintenance of healing of erosive esophagitis: a randomized trial",
+      acronym: "", short: "Vonoprazan for esophagitis", authors: "Laine L, DeVault K, Katz P, et al.",
+      journal: "Gastroenterology", citation: "Gastroenterology 2023;164(1):61–71",
+      pmid: "36228734", doi: "10.1053/j.gastro.2022.09.041",
+      design: "rct", landmark: true, practiceChanging: true,
+      pcBasis: "AGA 2024 CPU (best practice advice 6): P-CABs may be used for healing and maintenance of healing in more severe (LA grade C/D) erosive esophagitis; advice 5: generally not first line for LA A/B.",
+      question: "Is vonoprazan as good as or better than a PPI for erosive esophagitis?",
+      population: "Adults with erosive esophagitis.",
+      n: "1024 (healing); 878 (maintenance)", intervention: "Vonoprazan 20 mg daily (healing); 10 or 20 mg (maintenance)", comparator: "Lansoprazole 30 mg (healing); 15 mg (maintenance)",
+      findings: [
+        { text: "Healing by week 8: noninferior, and superior on exploratory analysis (92.9% vs 84.6%; difference 8.3%, 95% CI 4.5–12.2%).", endpoint: "primary" },
+        { text: "Maintenance at 24 weeks: noninferior and superior on secondary analysis (20 mg: difference 8.7%; 10 mg: 7.2%).", endpoint: "primary" },
+        { text: "Benefit was seen mainly in LA grade C/D esophagitis (healing at week 2: difference 17.6%).", endpoint: "secondary" }
+      ],
+      significance: "First large Western trial of a P-CAB for erosive esophagitis.",
+      impact: "Led to a role for P-CABs in severe esophagitis, while cost limits first-line use in milder disease.",
+      limitations: "Compared with standard-dose, not double-dose, PPI; sponsor-funded.",
+      keywords: "vonoprazan potassium-competitive acid blocker P-CAB lansoprazole erosive esophagitis healing maintenance PHALCON",
+      related: [{ id: "lundell-1999", rel: "LA grading" }, { id: "moayyedi-2019", rel: "PPI safety" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "grant-2008", topic: "gerd", theme: "proc", year: 2008,
+      title: "Minimal access surgery compared with medical management for chronic gastro-oesophageal reflux disease: UK collaborative randomised trial",
+      acronym: "REFLUX", short: "REFLUX trial (Grant)", authors: "Grant AM, Wileman SM, Ramsay CR, et al.",
+      journal: "BMJ", citation: "BMJ 2008;337:a2664",
+      pmid: "19074946", doi: "10.1136/bmj.a2664",
+      design: "rct", landmark: true, practiceChanging: true,
+      pcBasis: "AGA 2022 CPU (best practice advice 12): in proven GERD, laparoscopic fundoplication is an effective surgical option.",
+      question: "Is laparoscopic fundoplication better than long-term drug therapy for chronic GERD?",
+      population: "Documented GERD with symptoms >12 months at 21 UK hospitals; randomized plus parallel preference groups.",
+      n: "357 randomized (453 preference)", intervention: "Laparoscopic fundoplication", comparator: "Optimized medical management",
+      findings: [
+        { text: "REFLUX quality-of-life score favored the surgical group at 12 months (difference 14.0, 95% CI 9.6–18.4; P<0.001).", endpoint: "primary" },
+        { text: "At 12 months, 38% randomized to surgery (14% of those who had fundoplication) took reflux medication vs 90% in the medical group. Conversion 0.6%, no deaths.", endpoint: "secondary" }
+      ],
+      significance: "Pragmatic evidence that surgery improves quality of life over continued medication.",
+      impact: "Supports offering fundoplication to selected patients with proven GERD.",
+      limitations: "Only 62% randomized to surgery had fundoplication; open label; 12-month primary follow-up.",
+      keywords: "REFLUX trial laparoscopic fundoplication Nissen surgery versus PPI quality of life UK",
+      related: [{ id: "galmiche-2011", rel: "5-year comparison" }, { id: "spechler-2019", rel: "Refractory heartburn" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "galmiche-2011", topic: "gerd", theme: "proc", year: 2011,
+      title: "Laparoscopic antireflux surgery vs esomeprazole treatment for chronic GERD: the LOTUS randomized clinical trial",
+      acronym: "LOTUS", short: "LOTUS", authors: "Galmiche JP, Hatlebakk J, Attwood S, et al.",
+      journal: "JAMA", citation: "JAMA 2011;305(19):1969–77",
+      pmid: "21586712", doi: "10.1001/jama.2011.626",
+      design: "rct", landmark: true, practiceChanging: false, pcBasis: "",
+      question: "Over 5 years, does optimized esomeprazole or laparoscopic antireflux surgery keep more patients in remission?",
+      population: "Chronic GERD responding to acid suppression, academic hospitals in 11 European countries.",
+      n: "554", intervention: "Laparoscopic antireflux surgery", comparator: "Esomeprazole 20–40 mg daily, dose-adjusted",
+      findings: [
+        { text: "Estimated 5-year remission: 92% with esomeprazole vs 85% with surgery (log-rank P=.048); not significant after best-case modeling of dropout.", endpoint: "primary" },
+        { text: "Acid regurgitation was less common after surgery (2% vs 13%), but dysphagia (11% vs 5%), bloating (40% vs 28%) and flatulence (57% vs 40%) were more common.", endpoint: "secondary" }
+      ],
+      significance: "Both strategies kept most patients in remission for 5 years.",
+      impact: "Frames surgery vs medication as a choice based on symptom profile and preference.",
+      limitations: "Open label; exploratory; selected PPI responders; dropout over 5 years.",
+      keywords: "LOTUS laparoscopic antireflux surgery LARS esomeprazole 5-year remission regurgitation dysphagia bloating",
+      related: [{ id: "grant-2008", rel: "UK pragmatic trial" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "ganz-2013", topic: "gerd", theme: "proc", year: 2013,
+      title: "Esophageal sphincter device for gastroesophageal reflux disease",
+      acronym: "LINX", short: "Magnetic sphincter augmentation", authors: "Ganz RA, Peters JH, Horgan S, et al.",
+      journal: "N Engl J Med", citation: "N Engl J Med 2013;368(8):719–27",
+      pmid: "23425164", doi: "10.1056/NEJMoa1205544",
+      design: "obs", landmark: true, practiceChanging: true,
+      pcBasis: "AGA 2022 CPU (best practice advice 12): in proven GERD, magnetic sphincter augmentation is an effective surgical option.",
+      question: "Is a magnetic device that augments the lower esophageal sphincter safe and effective?",
+      population: "GERD with partial response to PPIs; single-group study without concurrent control.",
+      n: "100", intervention: "Magnetic sphincter augmentation", comparator: "Baseline (before-and-after)",
+      findings: [
+        { text: "Acid exposure normalized or fell by ≥50% at 1 year in 64% (95% CI 54–73).", endpoint: "primary" },
+        { text: "PPI use fell by ≥50% in 93%, and quality-of-life scores improved by ≥50% in 92%.", endpoint: "secondary" },
+        { text: "Dysphagia in 68% postoperatively, 11% at 1 year and 4% at 3 years; device removed in 6.", endpoint: "other" }
+      ],
+      significance: "Introduced a reversible alternative to fundoplication.",
+      impact: "Magnetic sphincter augmentation entered practice as an option for proven GERD.",
+      limitations: "No control group; industry-funded; 3-year interim report.",
+      keywords: "LINX magnetic sphincter augmentation device lower esophageal sphincter surgery",
+      related: [{ id: "grant-2008", rel: "Fundoplication" }, { id: "hunter-2015", rel: "Endoscopic option" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "hunter-2015", topic: "gerd", theme: "proc", year: 2015,
+      title: "Efficacy of transoral fundoplication vs omeprazole for treatment of regurgitation in a randomized controlled trial",
+      acronym: "RESPECT", short: "TIF (RESPECT)", authors: "Hunter JG, Kahrilas PJ, Bell RC, et al.",
+      journal: "Gastroenterology", citation: "Gastroenterology 2015;148(2):324–333.e5",
+      pmid: "25448925", doi: "10.1053/j.gastro.2014.10.009",
+      design: "rct", landmark: true, practiceChanging: true,
+      pcBasis: "ASGE 2025: in confirmed GERD with hiatal hernia ≤2 cm and Hill grade I–II meeting specific criteria, suggests evaluation for TIF as an alternative to chronic medical management. AGA 2022 CPU (advice 12): TIF effective in carefully selected patients.",
+      question: "Does transoral fundoplication control regurgitation better than PPIs?",
+      population: "Troublesome regurgitation despite daily PPI, confirmed GERD, hiatal hernia ≤2 cm.",
+      n: "129", intervention: "Transoral fundoplication then 6 months placebo", comparator: "Sham procedure then 6 months omeprazole",
+      findings: [
+        { text: "Troublesome regurgitation eliminated in 67% after TIF vs 45% with omeprazole (P=.023).", endpoint: "primary" },
+        { text: "Acid exposure fell after TIF (9.3% to 6.3%; P<.001) but not after sham. Severe complications were rare (3 vs 1).", endpoint: "secondary" }
+      ],
+      significance: "Sham-controlled evidence for an incisionless endoscopic antireflux procedure.",
+      impact: "TIF is an option for selected patients with small hernias.",
+      limitations: "6-month follow-up; small hernias only; acid exposure often not normalized.",
+      keywords: "RESPECT transoral incisionless fundoplication TIF EsophyX regurgitation sham endoscopic",
+      related: [{ id: "ganz-2013", rel: "Device alternative" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "Acronym from the trial's common name; not stated in the abstract." }
+    },
+    {
+      id: "spechler-2019", topic: "gerd", theme: "proc", year: 2019,
+      title: "Randomized trial of medical versus surgical treatment for refractory heartburn",
+      acronym: "", short: "Refractory heartburn", authors: "Spechler SJ, Hunter JG, Jones KM, et al.",
+      journal: "N Engl J Med", citation: "N Engl J Med 2019;381(16):1513–1523",
+      pmid: "31618539", doi: "10.1056/NEJMoa1811424",
+      design: "rct", landmark: true, practiceChanging: true,
+      pcBasis: "AGA 2022 CPU (advice 12 and 14): laparoscopic fundoplication is effective in proven GERD, and candidacy for invasive antireflux procedures requires confirmatory evidence of pathologic GERD.",
+      question: "For PPI-refractory heartburn, is surgery or medical therapy better?",
+      population: "Veterans referred for PPI-refractory heartburn; randomized only if a full workup showed reflux-related heartburn.",
+      n: "366 enrolled; 78 randomized", intervention: "Laparoscopic Nissen fundoplication", comparator: "Omeprazole + baclofen (± desipramine), or omeprazole + placebo",
+      findings: [
+        { text: "Treatment success at 1 year: surgery 67% vs active medical 28% (P=0.007) vs control medical 12% (P<0.001).", endpoint: "primary" },
+        { text: "Of 366 enrolled, 99 had functional heartburn and 42 responded to 2 weeks of twice-daily omeprazole; only 78 had truly refractory reflux-related heartburn.", endpoint: "secondary" }
+      ],
+      significance: "Showed most 'refractory' heartburn is not reflux, and that surgery helps the minority who have proven reflux-related symptoms.",
+      impact: "Reinforced systematic testing before antireflux surgery.",
+      limitations: "Small randomized group; mostly men; VA setting.",
+      keywords: "refractory heartburn PPI-refractory Nissen fundoplication baclofen desipramine functional heartburn VA",
+      related: [{ id: "gyawali-2018", rel: "Objective testing" }, { id: "grant-2008", rel: "Surgery vs medication" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "lagergren-1999", topic: "gerd", theme: "be", year: 1999,
+      title: "Symptomatic gastroesophageal reflux as a risk factor for esophageal adenocarcinoma",
+      acronym: "", short: "Reflux and adenocarcinoma (Lagergren)", authors: "Lagergren J, Bergström R, Lindgren A, et al.",
+      journal: "N Engl J Med", citation: "N Engl J Med 1999;340(11):825–31",
+      pmid: "10080844", doi: "10.1056/NEJM199903183401101",
+      design: "obs", landmark: true, practiceChanging: false, pcBasis: "",
+      question: "Is reflux a risk factor for adenocarcinoma of the esophagus and gastric cardia?",
+      population: "Nationwide population-based case-control study in Sweden, 1995–1997.",
+      n: "189 esophageal + 262 cardia adenocarcinomas; 820 controls", intervention: "Recurrent reflux symptoms", comparator: "No reflux symptoms",
+      findings: [
+        { text: "Recurrent reflux symptoms: odds ratio 7.7 (95% CI 5.3–11.4) for esophageal adenocarcinoma and 2.0 for cardia adenocarcinoma.", endpoint: "primary" },
+        { text: "Long-standing, severe symptoms: odds ratio 43.5 for esophageal adenocarcinoma. Reflux was not associated with squamous-cell carcinoma.", endpoint: "secondary" }
+      ],
+      significance: "Established a strong, probably causal link between reflux and esophageal adenocarcinoma.",
+      impact: "Underpins chronic GERD as a criterion for Barrett's screening.",
+      limitations: "Case-control design with recalled symptoms.",
+      keywords: "esophageal adenocarcinoma reflux risk factor case-control Sweden cardia",
+      related: [{ id: "hvidjensen-2011", rel: "Cancer risk in Barrett's" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "shaheen-2009", topic: "gerd", theme: "be", year: 2009,
+      title: "Radiofrequency ablation in Barrett's esophagus with dysplasia",
+      acronym: "AIM Dysplasia", short: "RFA for dysplastic Barrett's", authors: "Shaheen NJ, Sharma P, Overholt BF, et al.",
+      journal: "N Engl J Med", citation: "N Engl J Med 2009;360(22):2277–88",
+      pmid: "19474425", doi: "10.1056/NEJMoa0808145",
+      design: "rct", landmark: true, practiceChanging: true,
+      pcBasis: "AGA 2024: strong recommendation for endoscopic eradication therapy in Barrett's with high-grade dysplasia; ESGE 2023: ablation for confirmed high-grade dysplasia without visible lesions (strong recommendation).",
+      question: "Can radiofrequency ablation eradicate dysplastic Barrett's and reduce progression?",
+      population: "Dysplastic Barrett's, randomized 2:1, stratified by dysplasia grade and length.",
+      n: "127", intervention: "Radiofrequency ablation", comparator: "Sham procedure",
+      findings: [
+        { text: "Complete eradication of dysplasia at 12 months: low-grade 90.5% vs 22.7%; high-grade 81.0% vs 19.0% (both P<0.001).", endpoint: "primary" },
+        { text: "Complete eradication of intestinal metaplasia 77.4% vs 2.3%. Less progression (3.6% vs 16.3%) and fewer cancers (1.2% vs 9.3%).", endpoint: "secondary" },
+        { text: "Stricture in 6.0% after ablation; more chest pain than sham.", endpoint: "other" }
+      ],
+      significance: "First sham-controlled trial showing ablation eradicates dysplastic Barrett's.",
+      impact: "Made endoscopic eradication standard for high-grade dysplasia.",
+      limitations: "12-month primary endpoint; small numbers of cancer events.",
+      keywords: "AIM dysplasia radiofrequency ablation RFA Barrett's high-grade low-grade dysplasia sham endoscopic eradication",
+      related: [{ id: "phoa-2014", rel: "Low-grade dysplasia" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "Acronym from the trial's common name; not stated in the abstract." }
+    },
+    {
+      id: "hvidjensen-2011", topic: "gerd", theme: "be", year: 2011,
+      title: "Incidence of adenocarcinoma among patients with Barrett's esophagus",
+      acronym: "", short: "Danish Barrett's cohort", authors: "Hvid-Jensen F, Pedersen L, Drewes AM, et al.",
+      journal: "N Engl J Med", citation: "N Engl J Med 2011;365(15):1375–83",
+      pmid: "21995385", doi: "10.1056/NEJMoa1103042",
+      design: "cohort", landmark: true, practiceChanging: false, pcBasis: "",
+      question: "What is the true cancer risk in Barrett's esophagus?",
+      population: "All patients with Barrett's in Denmark, 1992–2009 (pathology and cancer registries); median follow-up 5.2 years.",
+      n: "11,028", intervention: "Barrett's esophagus", comparator: "General population",
+      findings: [
+        { text: "Annual risk of esophageal adenocarcinoma 0.12% (95% CI 0.09–0.15), or 1.2 per 1000 person-years after the first year; relative risk 11.3.", endpoint: "primary" },
+        { text: "Low-grade dysplasia at index: 5.1 per 1000 person-years; no dysplasia: 1.0 per 1000 person-years.", endpoint: "secondary" }
+      ],
+      significance: "Showed the absolute risk is much lower than the assumed 0.5% that surveillance intervals were based on.",
+      impact: "Fed into longer surveillance intervals and risk stratification for nondysplastic Barrett's.",
+      limitations: "Registry data; Barrett's definition and biopsy practices varied.",
+      keywords: "Barrett's esophagus cancer incidence annual risk 0.12% Denmark cohort surveillance",
+      related: [{ id: "lagergren-1999", rel: "Reflux and cancer" }, { id: "phoa-2014", rel: "Dysplasia raises risk" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "phoa-2014", topic: "gerd", theme: "be", year: 2014,
+      title: "Radiofrequency ablation vs endoscopic surveillance for patients with Barrett esophagus and low-grade dysplasia: a randomized clinical trial",
+      acronym: "SURF", short: "RFA for low-grade dysplasia", authors: "Phoa KN, van Vilsteren FG, Weusten BL, et al.",
+      journal: "JAMA", citation: "JAMA 2014;311(12):1209–17",
+      pmid: "24668102", doi: "10.1001/jama.2014.2511",
+      design: "rct", landmark: true, practiceChanging: true,
+      pcBasis: "ESGE 2023: offer ablation for low-grade dysplasia on at least two endoscopies confirmed by a second pathologist (strong recommendation, high-level evidence); AGA 2024: conditional recommendation for endoscopic eradication in low-grade dysplasia.",
+      question: "Does ablation reduce progression in confirmed low-grade dysplasia?",
+      population: "Barrett's with confirmed low-grade dysplasia at 9 European sites.",
+      n: "136", intervention: "Radiofrequency ablation (up to 5 sessions)", comparator: "Endoscopic surveillance",
+      findings: [
+        { text: "Progression to high-grade dysplasia or cancer over 3 years: 1.5% vs 26.5% (risk reduction 25.0%, P<.001).", endpoint: "primary" },
+        { text: "Progression to adenocarcinoma 1.5% vs 8.8% (P=.03). Complete eradication of dysplasia 92.6% vs 27.9%.", endpoint: "secondary" },
+        { text: "Treatment-related adverse events 19.1%; stricture in 11.8%, all dilated. Stopped early for superiority.", endpoint: "other" }
+      ],
+      significance: "Showed ablation prevents progression in confirmed low-grade dysplasia.",
+      impact: "Supports offering ablation, rather than surveillance alone, for confirmed low-grade dysplasia.",
+      limitations: "Stopped early; expert centers and expert-confirmed pathology; progression rate in controls higher than in many cohorts.",
+      keywords: "SURF radiofrequency ablation low-grade dysplasia Barrett's surveillance progression randomized",
+      related: [{ id: "shaheen-2009", rel: "Dysplasia trial" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "Acronym from the trial's common name; not stated in the abstract." }
+    },
+    {
+      id: "jankowski-2018", topic: "gerd", theme: "be", year: 2018,
+      title: "Esomeprazole and aspirin in Barrett's oesophagus (AspECT): a randomised factorial trial",
+      acronym: "AspECT", short: "AspECT", authors: "Jankowski JAZ, de Caestecker J, Love SB, et al.",
+      journal: "Lancet", citation: "Lancet 2018;392(10145):400–408",
+      pmid: "30057104", doi: "10.1016/S0140-6736(18)31388-6",
+      design: "rct", landmark: true, practiceChanging: false, pcBasis: "",
+      question: "Do high-dose PPI and aspirin improve outcomes in Barrett's?",
+      population: "Barrett's ≥1 cm at 84 UK centers and 1 in Canada; 2 × 2 factorial, unblinded.",
+      n: "2557", intervention: "Esomeprazole 40 mg twice daily; aspirin 300–325 mg daily", comparator: "Esomeprazole 20 mg daily; no aspirin",
+      findings: [
+        { text: "High-dose PPI was superior to low-dose for the composite of death, adenocarcinoma or high-grade dysplasia (time ratio 1.27, 95% CI 1.01–1.58; p=0.038).", endpoint: "primary" },
+        { text: "Aspirin was not significantly better than no aspirin (time ratio 1.24, p=0.068); high-dose PPI plus aspirin had the strongest effect (time ratio 1.59).", endpoint: "secondary" }
+      ],
+      significance: "Largest chemoprevention trial in Barrett's.",
+      impact: "Daily PPI is recommended in Barrett's, but guidelines have not adopted high-dose PPI or aspirin for chemoprevention.",
+      limitations: "Unblinded; composite endpoint driven partly by all-cause mortality. A correction was published (Lancet 2018;392:2552).",
+      keywords: "AspECT esomeprazole aspirin chemoprevention Barrett's high-dose PPI factorial trial",
+      related: [{ id: "hvidjensen-2011", rel: "Baseline risk" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "Correction: PMID 30563642." }
+    },
+    {
+      id: "fitzgerald-2020", topic: "gerd", theme: "be", year: 2020,
+      title: "Cytosponge-trefoil factor 3 versus usual care to identify Barrett's oesophagus in a primary care setting: a multicentre, pragmatic, randomised controlled trial",
+      acronym: "BEST3", short: "Cytosponge screening (BEST3)", authors: "Fitzgerald RC, di Pietro M, O'Donovan M, et al.",
+      journal: "Lancet", citation: "Lancet 2020;396(10247):333–344",
+      pmid: "32738955", doi: "10.1016/S0140-6736(20)31099-0",
+      design: "rct", landmark: true, practiceChanging: true,
+      pcBasis: "AGA 2022 CPU (best practice advice 2): nonendoscopic cell-collection devices may be considered to screen for Barrett's. ACG 2022 broadened acceptable screening modalities to include nonendoscopic methods.",
+      question: "Does offering a swallowed cell-collection test in primary care find more Barrett's?",
+      population: "Adults ≥50 years on acid suppressants for reflux >6 months without endoscopy in 5 years, 109 English general practices.",
+      n: "13,514", intervention: "Offer of Cytosponge-TFF3, endoscopy if positive", comparator: "Usual care",
+      findings: [
+        { text: "Barrett's diagnosed in 140 (2%) vs 13 (<1%) over about 12 months (absolute difference 18.3 per 1000 person-years; adjusted rate ratio 10.6).", endpoint: "primary" },
+        { text: "Nine dysplastic Barrett's or stage I cancers in the intervention group vs none with usual care. Of 1654 who swallowed the device, 221 had endoscopy and 131 had Barrett's or cancer.", endpoint: "secondary" }
+      ],
+      significance: "First randomized evidence that nonendoscopic screening increases Barrett's detection.",
+      impact: "Nonendoscopic devices entered guidance as a screening option.",
+      limitations: "Only 39% of those offered expressed interest; no data on cancer mortality; generates extra endoscopies including false positives.",
+      keywords: "BEST3 Cytosponge TFF3 nonendoscopic screening Barrett's primary care capsule sponge",
+      related: [{ id: "lagergren-1999", rel: "Reflux and cancer" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
     }
   ],
 
@@ -2834,6 +3288,265 @@ window.RESEARCH = {
       citation: "McDonald LC, Gerding DN, Johnson S, et al. Clin Infect Dis 2018;66(7):e1–e48",
       pmid: "29462280", doi: "10.1093/cid/cix1085", lastVerified: "2026-12-17",
       verification: { status: "partial", note: "Bibliographic record and abstract verified in PubMed." }
+    },
+    {
+      id: "aga-be-surv-2025", topic: "gerd",
+      title: "AGA Clinical Practice Guideline on Surveillance of Barrett's Esophagus",
+      org: "American Gastroenterological Association (AGA)", region: "United States", year: 2025, lastUpdate: "2025",
+      status: "current", supersededBy: "",
+      scope: "Endoscopic surveillance in Barrett's: overall role, columnar-lined esophagus <1 cm, imaging, adjunctive sampling, biomarkers, chemoprevention and antireflux procedures.",
+      grading: "GRADE; 8 recommendations. Endorsed by the Canadian Association of Gastroenterology.",
+      recommendations: [
+        { text: "Surveillance for patients with nondysplastic Barrett's esophagus.", strength: "Conditional, in favor", quality: "See full text" },
+        { text: "No endoscopic surveillance for columnar-lined esophagus <1 cm.", strength: "Conditional, against", quality: "See full text" },
+        { text: "High-definition white light endoscopy combined with chromoendoscopy rather than white light endoscopy alone.", strength: "Strong", quality: "See full text" },
+        { text: "No recommendation on enhanced sampling (e.g., wide-area transepithelial sampling) or biomarkers (p53, TissueCypher) to predict progression.", strength: "No recommendation", quality: "Evidence gap" },
+        { text: "Daily PPI therapy to prevent progression, compared with no therapy and compared with antireflux surgery.", strength: "Conditional, in favor", quality: "See full text" }
+      ],
+      recNote: "Paraphrased from the results section of the abstract, which describes the recommendations without individual evidence ratings. Surveillance intervals are in the full text.",
+      citation: "Wani S, Zhou MJ, Sawas T, et al. Gastroenterology 2025;169(6):1184–1231",
+      pmid: "41125322", doi: "10.1053/j.gastro.2025.09.012", lastVerified: "2026-12-17",
+      verification: { status: "verified", note: "Bibliographic record and abstract verified in PubMed." }
+    },
+    {
+      id: "asge-gerd-2025", topic: "gerd",
+      title: "American Society for Gastrointestinal Endoscopy guideline on the diagnosis and management of GERD: summary and recommendations",
+      org: "American Society for Gastrointestinal Endoscopy (ASGE)", region: "United States", year: 2025, lastUpdate: "February 2025",
+      status: "current", supersededBy: "",
+      scope: "Indications for endoscopy (including after sleeve gastrectomy or POEM), evaluating the gastroesophageal junction, lifestyle, PPIs and endoscopic antireflux therapy (TIF, radiofrequency, cTIF). Updates the 2014 ASGE guideline.",
+      grading: "GRADE.",
+      recommendations: [
+        { text: "Upper endoscopy for GERD with alarm symptoms, multiple risk factors for Barrett's, or a history of sleeve gastrectomy.", strength: "Suggests", quality: "See full text" },
+        { text: "Careful endoscopic evaluation, reporting and photo-documentation of objective GERD findings and gastroesophageal junction integrity.", strength: "Recommends", quality: "See full text" },
+        { text: "Lifestyle modifications for GERD symptoms.", strength: "Recommends", quality: "See full text" },
+        { text: "Confirmed GERD with predominant heartburn: PPIs at the lowest dose for the shortest duration, while discussing long-term management options.", strength: "Recommends", quality: "See full text" },
+        { text: "Confirmed GERD with hiatal hernia ≤2 cm and Hill grade I–II meeting specific criteria: evaluation for TIF as an alternative to chronic medical management.", strength: "Suggests", quality: "See full text" },
+        { text: "Persistent GERD with hernia >2 cm and Hill grade III–IV: cTIF or surgery based on multidisciplinary review.", strength: "Suggests", quality: "See full text" }
+      ],
+      recNote: "Paraphrased from the abstract, which states recommend/suggest wording but not evidence ratings.",
+      citation: "Desai M, Ruan W, et al. Gastrointest Endosc 2025;101(2):267–284",
+      pmid: "39692638", doi: "10.1016/j.gie.2024.10.008", lastVerified: "2026-12-17",
+      verification: { status: "verified", note: "Bibliographic record and abstract verified in PubMed." }
+    },
+    {
+      id: "italian-gerd-2025", topic: "gerd",
+      title: "Italian guidelines for the diagnosis and management of gastro-esophageal reflux disease: joint consensus from SIGE, SINGEM, AIGO, SIED and SIMG",
+      org: "Five Italian societies (SIGE, SINGEM, AIGO, SIED, SIMG)", region: "Italy", year: 2025, lastUpdate: "August 2025",
+      status: "current", supersededBy: "",
+      scope: "Diagnosis (symptom-based strategy, endoscopy, reflux monitoring) and treatment (PPIs, add-on agents, P-CABs, surgery, endoscopic procedures) of GERD.",
+      grading: "Delphi consensus on 27 statements with GRADE; consensus ≥80% agreement.",
+      recommendations: [
+        { text: "Endoscopy for alarm features or no response to PPIs.", strength: "Consensus statement", quality: "GRADE (see full text)" },
+        { text: "pH-metry or impedance-pH for refractory symptoms, extraesophageal symptoms, before antireflux procedures, belching disorders, and to diagnose functional heartburn and reflux hypersensitivity.", strength: "Consensus statement", quality: "GRADE (see full text)" },
+        { text: "Standard PPI course of 4–8 weeks for heartburn and regurgitation without alarm symptoms; 8 weeks for erosive esophagitis.", strength: "Strongly supported", quality: "GRADE (see full text)" },
+        { text: "Twice-daily PPI only with concomitant Barrett's, laryngopharyngeal reflux, or no or incomplete response to once daily.", strength: "Consensus statement", quality: "GRADE (see full text)" },
+        { text: "Bedtime H2RA add-on for persistent nocturnal symptoms; prokinetics for coexisting delayed gastric emptying.", strength: "Suggested", quality: "GRADE (see full text)" },
+        { text: "P-CABs, antacids, alginates, neuromodulators and antireflux surgery for refractory GERD.", strength: "Voted in favor", quality: "GRADE (see full text)" },
+        { text: "Against antireflux surgery for PPI-unresponsive extraesophageal symptoms, and against MUSE, Stretta and anti-reflux mucosectomy outside trials.", strength: "Voted against", quality: "GRADE (see full text)" }
+      ],
+      recNote: "Paraphrased from the abstract; individual GRADE ratings are in the full text.",
+      citation: "Savarino EV, Barberio B, Scarpignato C, et al. Dig Liver Dis 2025;57(8):1550–1577",
+      pmid: "40450492", doi: "10.1016/j.dld.2025.04.020", lastVerified: "2026-12-17",
+      verification: { status: "verified", note: "Bibliographic record and abstract verified in PubMed." }
+    },
+    {
+      id: "seoul-gerd-2025", topic: "gerd",
+      title: "2025 Focused Update of the Seoul Consensus on Gastroesophageal Reflux Disease: evidence-based recommendations on acid suppressive therapy",
+      org: "Seoul Consensus group", region: "South Korea", year: 2025, lastUpdate: "2025",
+      status: "current", supersededBy: "",
+      scope: "Definition and classification of GERD (aligned with Lyon 2.0) and acid-suppressive therapy, including P-CABs, by phenotype (NERD, mild and severe erosive esophagitis) and long-term dose optimization.",
+      grading: "PICO-based questions informed by systematic reviews and meta-analyses; 6 key statements.",
+      recommendations: [],
+      recNote: "The abstract names the topics of the 6 statements but not their text. Not reproduced: unverified on this site.",
+      citation: "Huh CW, Chang JW, Son NH, et al. J Neurogastroenterol Motil 2026;32(1):7–18",
+      pmid: "41017123", doi: "10.5056/jnm25128", lastVerified: "2026-12-17",
+      verification: { status: "partial", note: "Bibliographic record and abstract verified in PubMed; statement text not in the abstract." }
+    },
+    {
+      id: "aga-pcab-2024", topic: "gerd", alsoTopics: ["hp", "pud"],
+      title: "AGA Clinical Practice Update on Integrating Potassium-Competitive Acid Blockers Into Clinical Practice: Expert Review",
+      org: "American Gastroenterological Association (AGA)", region: "United States", year: 2024, lastUpdate: "2024",
+      status: "current", supersededBy: "",
+      scope: "Use of P-CABs (vonoprazan) in GERD, erosive esophagitis, H. pylori eradication and peptic ulcer disease.",
+      grading: "Expert review; 9 best practice advice statements without formal evidence or strength ratings.",
+      recommendations: [
+        { text: "Generally do not use P-CABs as initial therapy where clinical superiority has not been shown (cost, access, fewer long-term safety data); even modest superiority over double-dose PPIs may not be cost-effective first line.", strength: "Best practice advice 1–2", quality: "Expert review" },
+        { text: "Not first line for uninvestigated heartburn or NERD; may use in documented acid-related reflux failing twice-daily PPI. Insufficient evidence for first-line on-demand use.", strength: "Best practice advice 3–4", quality: "Expert review" },
+        { text: "Not first line for LA grade A/B esophagitis; may use for healing and maintenance in LA grade C/D esophagitis.", strength: "Best practice advice 5–6", quality: "Expert review" },
+        { text: "Use P-CABs in place of PPIs in H. pylori eradication regimens for most patients.", strength: "Best practice advice 7", quality: "Expert review" },
+        { text: "Not first line for treating or preventing peptic ulcer disease; insufficient evidence for bleeding ulcers with high-risk stigmata.", strength: "Best practice advice 8–9", quality: "Expert review" }
+      ],
+      recNote: "Paraphrased from the 9 best practice advice statements in the abstract; related items share a row.",
+      citation: "Patel A, Laine L, Moayyedi P, et al. Gastroenterology 2024;167(6):1228–1238",
+      pmid: "39269391", doi: "10.1053/j.gastro.2024.06.038", lastVerified: "2026-12-17",
+      verification: { status: "verified", note: "Bibliographic record and abstract verified in PubMed." }
+    },
+    {
+      id: "aga-eet-be-2024", topic: "gerd",
+      title: "AGA Clinical Practice Guideline on Endoscopic Eradication Therapy of Barrett's Esophagus and Related Neoplasia",
+      org: "American Gastroenterological Association (AGA)", region: "United States", year: 2024, lastUpdate: "2024",
+      status: "current", supersededBy: "",
+      scope: "Endoscopic eradication therapy for Barrett's with high-grade, low-grade or no dysplasia; stepwise vs focal EMR; ESD vs EMR.",
+      grading: "GRADE; 5 recommendations.",
+      recommendations: [
+        { text: "Endoscopic eradication therapy for Barrett's with high-grade dysplasia.", strength: "Strong", quality: "See full text" },
+        { text: "Endoscopic eradication therapy for low-grade dysplasia; patients who value potential harms more than uncertain benefits could reasonably choose surveillance.", strength: "Conditional, in favor", quality: "See full text" },
+        { text: "No endoscopic eradication therapy for Barrett's without dysplasia.", strength: "Conditional, against", quality: "See full text" },
+        { text: "Visible lesions: focal EMR plus ablation rather than stepwise EMR.", strength: "Conditional", quality: "See full text" },
+        { text: "Resection of visible neoplastic lesions: EMR or ESD based on lesion characteristics.", strength: "Suggestion", quality: "See full text" }
+      ],
+      recNote: "Paraphrased from the results section of the abstract.",
+      citation: "Rubenstein JH, Sawas T, Wani S, et al. Gastroenterology 2024;166(6):1020–1055",
+      pmid: "38763697", doi: "10.1053/j.gastro.2024.03.019", lastVerified: "2026-12-17",
+      verification: { status: "verified", note: "Bibliographic record and abstract verified in PubMed." }
+    },
+    {
+      id: "esge-be-2023", topic: "gerd",
+      title: "Diagnosis and management of Barrett esophagus: European Society of Gastrointestinal Endoscopy (ESGE) Guideline",
+      org: "European Society of Gastrointestinal Endoscopy (ESGE)", region: "Europe", year: 2023, lastUpdate: "December 2023",
+      status: "current", supersededBy: "",
+      scope: "Surveillance standards and intervals, stopping surveillance, endoscopic eradication of dysplasia, endoscopic resection of early cancer, and follow-up after eradication.",
+      grading: "GRADE; 11 main recommendations (MR1–MR11).",
+      recommendations: [
+        { text: "Surveillance standards: ≥1 minute inspection per cm, photo-documentation, Prague and Paris classifications, biopsies of visible abnormalities then four-quadrant biopsies every 2 cm.", strength: "Strong", quality: "Weak" },
+        { text: "Surveillance every 5 years for 1–<3 cm and every 3 years for 3–<10 cm; refer ≥10 cm to an expert center. No routine biopsies or surveillance for irregular Z-line or <1 cm.", strength: "Weak", quality: "Low" },
+        { text: "Consider stopping surveillance at age 75 at the last endoscopy and/or life expectancy <5 years.", strength: "Weak", quality: "Very low" },
+        { text: "Offer ablation for low-grade dysplasia found on at least two endoscopies, both confirmed by a second experienced pathologist.", strength: "Strong", quality: "High" },
+        { text: "Ablation for confirmed high-grade dysplasia without visible lesions.", strength: "Strong", quality: "High" },
+        { text: "After resection of visible dysplasia or cancer, ablate all remaining Barrett's epithelium.", strength: "Strong", quality: "Moderate" },
+        { text: "Endoscopic resection is curative for T1a cancer with well/moderate differentiation and no lymphovascular invasion; low-risk T1b (≤500 µm) may be resected in expert centers.", strength: "Strong (T1a); weak (T1b)", quality: "High (T1a); low (T1b)" },
+        { text: "After successful eradication: first follow-up in an expert center; surveillance at 1, 2, 3, 4, 5, 7 and 10 years for baseline HGD/cancer, and at 1, 3 and 5 years for baseline LGD.", strength: "Strong", quality: "Very low to low" }
+      ],
+      recNote: "Paraphrased from MR1–MR11 in the abstract; MR9–MR10 are condensed.",
+      citation: "Weusten BLAM, Bisschops R, Dinis-Ribeiro M, et al. Endoscopy 2023;55(12):1124–1146",
+      pmid: "37813356", doi: "10.1055/a-2176-2440", lastVerified: "2026-12-17",
+      verification: { status: "verified", note: "Bibliographic record and abstract verified in PubMed." }
+    },
+    {
+      id: "aga-eer-2023", topic: "gerd",
+      title: "AGA Clinical Practice Update on the Diagnosis and Management of Extraesophageal Gastroesophageal Reflux Disease: Expert Review",
+      org: "American Gastroenterological Association (AGA)", region: "United States", year: 2023, lastUpdate: "2023",
+      status: "current", supersededBy: "",
+      scope: "Suspected extraesophageal reflux: laryngitis, chronic cough, asthma and dental erosions.",
+      grading: "Expert review; 10 best practice advice statements without formal ratings.",
+      recommendations: [
+        { text: "Ask GERD patients about laryngitis, chronic cough, asthma and dental erosions; use a multidisciplinary approach.", strength: "Best practice advice 1–2", quality: "Expert review" },
+        { text: "No single test proves reflux causes extraesophageal symptoms; judge from symptoms, treatment response, endoscopy and reflux testing.", strength: "Best practice advice 3", quality: "Expert review" },
+        { text: "Consider reflux testing before PPIs when extraesophageal symptoms occur without typical GERD symptoms; a single-dose PPI trial is reasonable with typical symptoms.", strength: "Best practice advice 4", quality: "Expert review" },
+        { text: "Symptom improvement on PPI does not confirm GERD. After one failed trial of up to 12 weeks, test objectively rather than try other PPIs.", strength: "Best practice advice 5–6", quality: "Expert review" },
+        { text: "Alternatives to acid suppression (lifestyle, alginates, external upper esophageal sphincter compression, CBT, neuromodulators) may have a role.", strength: "Best practice advice 9", quality: "Expert review" },
+        { text: "Lack of response to PPI predicts lack of response to antireflux surgery; use shared decision-making before referral.", strength: "Best practice advice 10", quality: "Expert review" }
+      ],
+      recNote: "Paraphrased from the 10 best practice advice statements in the abstract; advice 7–8 (choice of test, testing on therapy) are not shown.",
+      citation: "Chen JW, Vela MF, Peterson KA, et al. Clin Gastroenterol Hepatol 2023;21(6):1414–1421.e3",
+      pmid: "37061897", doi: "10.1016/j.cgh.2023.01.040", lastVerified: "2026-12-17",
+      verification: { status: "verified", note: "Bibliographic record and abstract verified in PubMed." }
+    },
+    {
+      id: "aga-gerd-2022", topic: "gerd",
+      title: "AGA Clinical Practice Update on the Personalized Approach to the Evaluation and Management of GERD: Expert Review",
+      org: "American Gastroenterological Association (AGA)", region: "United States", year: 2022, lastUpdate: "2022",
+      status: "current", supersededBy: "",
+      scope: "Personalized diagnosis and treatment of GERD symptoms: PPI trial, reflux testing, endoscopy, adjunctive therapy, behavioral therapy and antireflux procedures.",
+      grading: "Expert review; 14 best practice advice statements without formal ratings.",
+      recommendations: [
+        { text: "Shared care plan, standardized education, and emphasis on PPI safety.", strength: "Best practice advice 1–3", quality: "Expert review" },
+        { text: "Without alarm symptoms: 4–8 week single-dose PPI trial; escalate to twice daily or a more effective agent if inadequate; taper to the lowest effective dose if response.", strength: "Best practice advice 4", quality: "Expert review" },
+        { text: "If PPI is continued in unproven GERD, reassess within 12 months and offer endoscopy with prolonged wireless reflux monitoring off PPI.", strength: "Best practice advice 5", quality: "Expert review" },
+        { text: "No response or alarm symptoms: endoscopy; without LA B+ esophagitis or long-segment Barrett's, prolonged wireless pH monitoring off medication (96-hour preferred).", strength: "Best practice advice 6", quality: "Expert review" },
+        { text: "Grade esophagitis by Los Angeles classification; assess hiatus (Hill grade), hernia length and Barrett's (Prague).", strength: "Best practice advice 7", quality: "Expert review" },
+        { text: "Isolated extraesophageal symptoms: upfront reflux testing off medication rather than an empiric PPI trial.", strength: "Best practice advice 8", quality: "Expert review" },
+        { text: "Personalize adjuncts (alginates, bedtime H2RA, baclofen, prokinetics); neuromodulation or behavioral therapy for functional heartburn or hypersensitivity.", strength: "Best practice advice 10–11", quality: "Expert review" },
+        { text: "Proven GERD: laparoscopic fundoplication and magnetic sphincter augmentation are effective; TIF in carefully selected patients; Roux-en-Y bypass in obesity. Candidacy requires proven GERD, excluded achalasia and assessed peristalsis.", strength: "Best practice advice 12–14", quality: "Expert review" }
+      ],
+      recNote: "Paraphrased from the 14 best practice advice statements in the abstract; advice 9 (pH-impedance on PPI in proven GERD) is not shown. A correction was published (PMID 35820983).",
+      citation: "Yadlapati R, Gyawali CP, Pandolfino JE, et al. Clin Gastroenterol Hepatol 2022;20(5):984–994.e1",
+      pmid: "35123084", doi: "10.1016/j.cgh.2022.01.025", lastVerified: "2026-12-17",
+      verification: { status: "verified", note: "Bibliographic record and abstract verified in PubMed." }
+    },
+    {
+      id: "aga-ppi-2022", topic: "gerd",
+      title: "AGA Clinical Practice Update on De-Prescribing of Proton Pump Inhibitors: Expert Review",
+      org: "American Gastroenterological Association (AGA)", region: "United States", year: 2022, lastUpdate: "2022",
+      status: "current", supersededBy: "",
+      scope: "De-prescribing PPIs in ambulatory patients: documenting indications, choosing candidates and how to stop.",
+      grading: "Expert review; 10 best practice advice statements without formal ratings.",
+      recommendations: [
+        { text: "Regularly review and document the indication for every PPI (primary care responsibility); trial de-prescribing when there is no definitive indication.", strength: "Best practice advice 1–2", quality: "Expert review" },
+        { text: "Most patients on twice-daily PPI with a chronic indication should be considered for step-down to once daily.", strength: "Best practice advice 3", quality: "Expert review" },
+        { text: "Generally do not stop PPIs in complicated GERD (severe erosive esophagitis, ulcer, peptic stricture), Barrett's, eosinophilic esophagitis or idiopathic pulmonary fibrosis.", strength: "Best practice advice 4–5", quality: "Expert review" },
+        { text: "Assess upper GI bleeding risk first; do not de-prescribe in patients at high risk.", strength: "Best practice advice 6–7", quality: "Expert review" },
+        { text: "Warn about transient rebound symptoms; tapering or abrupt discontinuation are both acceptable.", strength: "Best practice advice 8–9", quality: "Expert review" },
+        { text: "Base the decision only on lack of indication, not on concern about PPI-associated adverse events.", strength: "Best practice advice 10", quality: "Expert review" }
+      ],
+      recNote: "Paraphrased from the 10 best practice advice statements in the abstract; related items share a row.",
+      citation: "Targownik LE, Fisher DA, Saini SD, et al. Gastroenterology 2022;162(4):1334–1342",
+      pmid: "35183361", doi: "10.1053/j.gastro.2021.12.247", lastVerified: "2026-12-17",
+      verification: { status: "verified", note: "Bibliographic record and abstract verified in PubMed." }
+    },
+    {
+      id: "aga-be-tech-2022", topic: "gerd",
+      title: "AGA Clinical Practice Update on New Technology and Innovation for Surveillance and Screening in Barrett's Esophagus: Expert Review",
+      org: "American Gastroenterological Association (AGA)", region: "United States", year: 2022, lastUpdate: "2022",
+      status: "current", supersededBy: "",
+      scope: "Screening criteria, nonendoscopic devices, imaging, sampling, risk stratification, pathology review, referral and PPI therapy in Barrett's.",
+      grading: "Expert review; 15 best practice advice statements without formal ratings.",
+      recommendations: [
+        { text: "Screening endoscopy may be considered with ≥3 risk factors: male, non-Hispanic white, age >50, smoking, chronic GERD, obesity, or family history of Barrett's or esophageal adenocarcinoma.", strength: "Best practice advice 1", quality: "Expert review" },
+        { text: "Nonendoscopic cell-collection devices may be considered to screen for Barrett's.", strength: "Best practice advice 2", quality: "Expert review" },
+        { text: "Use high-definition white light and virtual chromoendoscopy with adequate inspection time; document extent by Prague classification; Seattle biopsy protocol.", strength: "Best practice advice 3–4, 6", quality: "Expert review" },
+        { text: "Wide-area transepithelial sampling and a tissue systems pathology assay may be used as adjuncts.", strength: "Best practice advice 7, 9", quality: "Expert review" },
+        { text: "Confirm neoplasia by expert pathology review and refer to endoscopists with expertise in imaging, resection and ablation.", strength: "Best practice advice 11–12", quality: "Expert review" },
+        { text: "All patients with Barrett's should take at least daily PPI; nondysplastic Barrett's should have surveillance in 3 to 5 years.", strength: "Best practice advice 13–14", quality: "Expert review" }
+      ],
+      recNote: "Paraphrased from the 15 best practice advice statements in the abstract; advice 5, 8, 10 and 15 are not shown. Surveillance in nondysplastic Barrett's is now also addressed by the 2025 AGA guideline.",
+      citation: "Muthusamy VR, Wani S, Gyawali CP, et al. Clin Gastroenterol Hepatol 2022;20(12):2696–2706.e1",
+      pmid: "35788412", doi: "10.1016/j.cgh.2022.06.003", lastVerified: "2026-12-17",
+      verification: { status: "verified", note: "Bibliographic record and abstract verified in PubMed." }
+    },
+    {
+      id: "acg-be-2022", topic: "gerd",
+      title: "Diagnosis and Management of Barrett's Esophagus: An Updated ACG Guideline",
+      org: "American College of Gastroenterology (ACG)", region: "United States", year: 2022, lastUpdate: "April 2022",
+      status: "current", supersededBy: "",
+      scope: "Definition and diagnosis, screening, surveillance, and medical and endoscopic treatment of Barrett's and early neoplasia.",
+      grading: "GRADE.",
+      recommendations: [
+        { text: "Endoscopic eradication therapy for Barrett's with high-grade dysplasia and with low-grade dysplasia.", strength: "Recommendation", quality: "See full text" },
+        { text: "Structured surveillance intervals after successful ablation based on the baseline degree of dysplasia.", strength: "Proposal", quality: "See full text" }
+      ],
+      recNote: "Only the recommendations stated in the abstract are shown. The abstract also notes nonendoscopic screening methods are now acceptable, short-segment surveillance intervals are liberalized, and no recommendation is made on chemoprevention or biomarkers.",
+      citation: "Shaheen NJ, Falk GW, Iyer PG, et al. Am J Gastroenterol 2022;117(4):559–587",
+      pmid: "35354777", doi: "10.14309/ajg.0000000000001680", lastVerified: "2026-12-17",
+      verification: { status: "partial", note: "Bibliographic record and abstract verified in PubMed; most recommendation text is in the full text only." }
+    },
+    {
+      id: "acg-gerd-2022", topic: "gerd",
+      title: "ACG Clinical Guideline for the Diagnosis and Management of Gastroesophageal Reflux Disease",
+      org: "American College of Gastroenterology (ACG)", region: "United States", year: 2022, lastUpdate: "January 2022",
+      status: "current", supersededBy: "",
+      scope: "Evaluation and pharmacologic, lifestyle, surgical and endoscopic management of GERD.",
+      grading: "GRADE, plus ungraded key concepts.",
+      recommendations: [],
+      recNote: "The abstract does not list recommendations. Not reproduced: unverified on this site.",
+      citation: "Katz PO, Dunbar KB, Schnoll-Sussman FH, et al. Am J Gastroenterol 2022;117(1):27–56",
+      pmid: "34807007", doi: "10.14309/ajg.0000000000001538", lastVerified: "2026-12-17",
+      verification: { status: "partial", note: "Bibliographic record and abstract verified in PubMed; recommendation text not in the abstract." }
+    },
+    {
+      id: "bsg-be-2014", topic: "gerd",
+      title: "British Society of Gastroenterology guidelines on the diagnosis and management of Barrett's oesophagus",
+      org: "British Society of Gastroenterology (BSG)", region: "United Kingdom", year: 2014, lastUpdate: "January 2014",
+      status: "partial", supersededBy: "",
+      scope: "Definition, screening and diagnosis, surveillance, dysplasia grading, management of dysplasia and early cancer, training.",
+      grading: "AGREE II; SIGN checklist; >80% author agreement.",
+      recommendations: [
+        { text: "Endoscopic therapy for high-grade dysplasia and early cancer, performed in high-volume centers.", strength: "Advocated", quality: "See full text" }
+      ],
+      recNote: "Only the position stated in the abstract is shown. The abstract also introduces risk stratification and minimum reporting datasets. Older than the European (ESGE 2023) guidance; check for a UK update.",
+      citation: "Fitzgerald RC, di Pietro M, Ragunath K, et al. Gut 2014;63(1):7–42",
+      pmid: "24165758", doi: "10.1136/gutjnl-2013-305372", lastVerified: "2026-12-17",
+      verification: { status: "partial", note: "Bibliographic record and abstract verified in PubMed; whether a newer BSG edition exists was not checked in PubMed." }
     }
   ],
 
@@ -2894,6 +3607,20 @@ window.RESEARCH = {
         positions: [["aga-cdi-2026", "Not addressed in the abstract"], ["escmid-cdi-2021", "With antibiotics for recurrence; ancillary to vancomycin in high-risk episodes without fidaxomicin"]] },
       { question: "Severe or fulminant infection not responding",
         positions: [["aga-cdi-2026", "High-dose vancomycin plus IV metronidazole (rectal vancomycin if ileus); consider multi-dose FMT by lower endoscopy"], ["aga-fmt-2024", "Select use of conventional FMT"]] }
+    ],
+    gerd: [
+      { question: "Nondysplastic Barrett's surveillance",
+        positions: [["aga-be-surv-2025", "Conditional recommendation in favor of surveillance"], ["esge-be-2023", "Every 5 years (1–<3 cm) or 3 years (3–<10 cm); ≥10 cm to an expert center"], ["aga-be-tech-2022", "Every 3 to 5 years"]] },
+      { question: "Columnar-lined esophagus <1 cm",
+        positions: [["aga-be-surv-2025", "Conditional recommendation against surveillance"], ["esge-be-2023", "No routine biopsies or surveillance"]] },
+      { question: "Low-grade dysplasia",
+        positions: [["aga-eet-be-2024", "Conditional for eradication; surveillance a reasonable choice"], ["esge-be-2023", "Offer ablation if on ≥2 endoscopies and confirmed by a second pathologist (strong)"], ["acg-be-2022", "Endoscopic eradication therapy recommended"]] },
+      { question: "PPI in Barrett's",
+        positions: [["aga-be-surv-2025", "Daily PPI to prevent progression (conditional)"], ["aga-be-tech-2022", "At least daily PPI for all patients"], ["aga-ppi-2022", "Generally do not de-prescribe"]] },
+      { question: "P-CABs (vonoprazan)",
+        positions: [["aga-pcab-2024", "Not first line for NERD or LA A/B; option for LA C/D or failure of twice-daily PPI"], ["italian-gerd-2025", "Voted in favor for refractory GERD"]] },
+      { question: "Endoscopic antireflux procedures",
+        positions: [["asge-gerd-2025", "Suggests TIF for hernia ≤2 cm, Hill I–II; cTIF or surgery for larger hernias"], ["aga-gerd-2022", "TIF effective in carefully selected patients"], ["italian-gerd-2025", "Against MUSE, Stretta and anti-reflux mucosectomy outside trials"]] }
     ]
   },
 
@@ -2904,6 +3631,8 @@ window.RESEARCH = {
     panc: { title: "Necrotizing pancreatitis: ESGE 2018 vs AGA 2020",
             note: "These are the only acute pancreatitis guidelines whose PubMed abstracts list their recommendations, so this table compares them on necrotizing pancreatitis. IAP 2025, ACG 2024 and iLATAM 2026 positions are not reproduced." },
     cdi: { title: "How guidelines differ on treating C. difficile",
-           note: "Compares guidelines whose PubMed abstracts state their positions: AGA 2026 (adults and IBD), AGA 2024 on microbiota therapies, ESCMID 2021 and ASID 2025. IDSA/SHEA 2021, ACG 2021 and BSG/HIS 2024 positions are not reproduced." }
+           note: "Compares guidelines whose PubMed abstracts state their positions: AGA 2026 (adults and IBD), AGA 2024 on microbiota therapies, ESCMID 2021 and ASID 2025. IDSA/SHEA 2021, ACG 2021 and BSG/HIS 2024 positions are not reproduced." },
+    gerd: { title: "How guidelines differ on GERD and Barrett's esophagus",
+           note: "Compares guidelines whose PubMed abstracts state their positions: AGA 2022–2025 guidelines and practice updates, ESGE 2023, ACG 2022 (Barrett's), ASGE 2025 and the Italian 2025 consensus. ACG 2022 (GERD) and Seoul 2025 positions are not reproduced." }
   }
 };
