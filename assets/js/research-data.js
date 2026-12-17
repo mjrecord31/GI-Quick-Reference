@@ -200,6 +200,92 @@ window.RESEARCH = {
           open: ["Who could safely skip top-down therapy: the biomarker tested in PROFILE did not identify them.", "Whether the benefit holds for advanced therapies other than infliximab."]
         }
       ]
+    },
+    cirr: {
+      intro: "How the evidence for managing cirrhosis was built: from prognostic scores (Child-Pugh, MELD, MELD-Na), through preventing decompensation, encephalopathy, infection and kidney failure, to defining acute-on-chronic liver failure. Variceal bleeding trials are under GI bleeding. No study here is flagged as practice-changing, because none of the cirrhosis guidelines' recommendation texts could be verified from PubMed.",
+      themes: [
+        { id: "prog",  label: "Staging & prognosis" },
+        { id: "csph",  label: "Preventing decompensation" },
+        { id: "he",    label: "Hepatic encephalopathy" },
+        { id: "inf",   label: "Infection & albumin" },
+        { id: "aclf",  label: "ACLF & hepatorenal syndrome" }
+      ],
+      evolution: [
+        {
+          title: "Measuring severity: from Child-Pugh to MELD-Na",
+          studies: ["pugh-1973", "kamath-2001", "damico-2006", "kim-2008"],
+          text: "Pugh's 1973 paper on oesophageal transection is the origin of the Child-Pugh classification. MELD (bilirubin, creatinine, INR and etiology) was first built to predict survival after TIPS; Kamath 2001 showed it predicted 3-month mortality across 4 independent cohorts (c-statistic 0.78–0.87). D'Amico's 2006 systematic review of 118 studies collected the natural history and prognostic indicators of survival (PubMed has no abstract, so its findings are not summarized here). Kim 2008 added serum sodium: in 2006 data, MELD-Na was considerably higher than MELD alone in 7% of waiting-list deaths."
+        },
+        {
+          title: "Preventing the first decompensation",
+          studies: ["groszmann-2005", "predesci-2019"],
+          text: "In unselected patients with portal hypertension, timolol did not prevent varices (39% vs 40%) and caused more serious adverse events (Groszmann 2005); varices developed less often when HVPG was below 10 mm Hg. PREDESCI (2019) targeted patients with clinically significant portal hypertension (HVPG ≥10 mm Hg) and found that beta-blockers reduced decompensation or death (16% vs 27%), mainly by preventing ascites."
+        },
+        {
+          title: "Preventing hepatic encephalopathy from coming back",
+          studies: ["sharma-2009", "bass-2010"],
+          text: "After an episode of overt HE, lactulose cut recurrence from 46.8% to 19.6% (Sharma 2009). Rifaximin, given with lactulose in more than 90% of patients, then halved breakthrough episodes (22.1% vs 45.9%) and reduced HE hospitalizations (Bass 2010)."
+        },
+        {
+          title: "Infection, kidney failure and the albumin question",
+          studies: ["sort-1999", "fernandez-2007", "answer-2018", "attire-2021"],
+          text: "Adding IV albumin to cefotaxime in SBP reduced renal impairment (10% vs 33%) and in-hospital death (10% vs 29%) (Sort 1999). In advanced cirrhosis with low ascitic protein, norfloxacin prophylaxis reduced SBP and hepatorenal syndrome and improved 3-month survival (Fernández 2007). Longer-term albumin has given mixed results: weekly outpatient albumin improved 18-month survival in ANSWER (2018), but targeted daily albumin in hospitalized patients did not reduce infection, kidney dysfunction or death in ATTIRE (2021)."
+        },
+        {
+          title: "Organ failure: defining ACLF and treating HRS",
+          studies: ["moreau-2013", "confirm-2021"],
+          text: "CANONIC (2013) defined acute-on-chronic liver failure as a distinct syndrome: 28-day mortality was 33.9% with ACLF at enrollment vs 1.9% without. For hepatorenal syndrome type 1, terlipressin plus albumin doubled verified HRS reversal (32% vs 17%), but caused more respiratory failure (CONFIRM 2021)."
+        }
+      ],
+      future: [
+        {
+          id: "carv", status: "entering", title: "Carvedilol to prevent decompensation",
+          summary: "After PREDESCI, the question shifted from whether beta-blockers help in compensated cirrhosis to which drug and which patients. Carvedilol also lowers hepatic vascular resistance, so it may be the better choice.",
+          evidence: [
+            { text: "Individual patient data meta-analysis (4 RCTs, 352 patients with compensated cirrhosis and CSPH): carvedilol reduced decompensation (SHR 0.506, 95% CI 0.289–0.887), mainly ascites, and death (SHR 0.417, 95% CI 0.194–0.896) vs controls.", cite: "J Hepatol 2022;77(4):1014–1025", pmid: "35661713", doi: "10.1016/j.jhep.2022.05.021" }
+          ],
+          guideline: "Baveno VII/VIII address beta-blockers in compensated cirrhosis; their recommendation text is not reproduced on this site.",
+          open: ["How to identify clinically significant portal hypertension without measuring HVPG (the authors suggest screening compensated patients for CSPH).", "Long-term safety in patients who later decompensate."]
+        },
+        {
+          id: "albumin", status: "debate", title: "Long-term albumin: who benefits?",
+          summary: "Albumin works in SBP and large-volume paracentesis. Whether it should be given regularly to change the course of decompensated cirrhosis is unresolved.",
+          evidence: [
+            { text: "ANSWER (open-label RCT, 431 outpatients with uncomplicated ascites on diuretics): 18-month survival 77% with weekly albumin vs 66% with standard care (HR 0.62, 95% CI 0.40–0.95).", cite: "Lancet 2018;391(10138):2417–2429", pmid: "29861076", doi: "10.1016/S0140-6736(18)30840-7" },
+            { text: "ATTIRE (open-label RCT, 777 hospitalized patients with albumin <30 g/L): targeted daily albumin did not reduce new infection, kidney dysfunction or death (29.7% vs 30.2%; OR 0.98) and caused more severe adverse events.", cite: "N Engl J Med 2021;384(9):808–817", pmid: "33657293", doi: "10.1056/NEJMoa2022166" }
+          ],
+          guideline: "Guideline positions on long-term albumin were not verified for this site.",
+          open: ["Whether the difference reflects the setting (stable outpatients vs hospitalized patients), the dose or the duration.", "Cost and access for weekly infusions."]
+        },
+        {
+          id: "statin", status: "debate", title: "Statins and other disease-modifying drugs",
+          summary: "Statins improve vascular and inflammatory pathways in preclinical models of cirrhosis. Combining one with rifaximin was tested as a way to prevent organ failure.",
+          evidence: [
+            { text: "LIVERHOPE (double-blind phase 3 RCT, 237 patients with decompensated cirrhosis): simvastatin 20 mg plus rifaximin for 12 months did not reduce ACLF (17.9% vs 14.2%; HR 1.23, 95% CI 0.65–2.34), transplant or death, or complications. 3 treated patients (2.6%) developed rhabdomyolysis.", cite: "JAMA 2025;333(10):864–874", pmid: "39908052", doi: "10.1001/jama.2024.27441" }
+          ],
+          guideline: "No guideline recommends statins to prevent complications of cirrhosis on the basis of this evidence.",
+          open: ["Whether statins help earlier, in compensated cirrhosis, rather than after decompensation.", "Safe dosing: rhabdomyolysis occurred even at 20 mg/day."]
+        },
+        {
+          id: "fmt", status: "early", title: "Fecal microbiota transplant for encephalopathy",
+          summary: "Recurrent HE is linked to gut dysbiosis. FMT aims to restore a healthier microbiome in patients who relapse despite lactulose and rifaximin.",
+          evidence: [
+            { text: "Open-label RCT (20 men with recurrent HE): no FMT participant developed further HE vs 5 on standard care (P=0.03); serious adverse events 20% vs 80%.", cite: "Hepatology 2017;66(6):1727–1738", pmid: "28586116", doi: "10.1002/hep.29306" },
+            { text: "THEMATIC (phase 2 double-blind RCT, 60 patients on lactulose and rifaximin): no FMT-related adverse events. On post hoc analysis, HE recurrence was 40% with placebo only vs 9% with any FMT (OR 0.15, 95% CI 0.04–0.64), regardless of capsule or enema route.", cite: "J Hepatol 2025;83(1):81–91", pmid: "39800192", doi: "10.1016/j.jhep.2024.12.047" }
+          ],
+          guideline: "No guideline recommends FMT for hepatic encephalopathy.",
+          open: ["A phase 3 trial with HE recurrence as the primary endpoint; current evidence is small and the efficacy signal is post hoc.", "Donor selection and standardized products."]
+        },
+        {
+          id: "aclfdef", status: "entering", title: "One global definition of ACLF",
+          summary: "European, North American and Asian groups defined ACLF differently, which made trials hard to compare. A multisociety effort now aims for one framework.",
+          evidence: [
+            { text: "EASL, AASLD, APASL, ALEH and SOLDA published a global consensus on ACLF definitions, diagnosis and grading, with standardized endpoints for future phase II/III trials.", cite: "J Hepatol 2027;86(1):149–175 (online October 2026)", pmid: "42962929", doi: "10.1016/j.jhep.2026.09.005" }
+          ],
+          guideline: "The global consensus is listed under Current Guidelines. Its specific criteria are not reproduced on this site.",
+          open: ["Validating the harmonized definition prospectively across regions.", "Whether a common definition speeds up effective ACLF treatments."]
+        }
+      ]
     }
   },
 
@@ -895,6 +981,306 @@ window.RESEARCH = {
       keywords: "SEQUENCE risankizumab ustekinumab IL-23 head-to-head anti-TNF failure Crohn's disease",
       related: [{ id: "uniti-2016", rel: "Ustekinumab vs placebo" }, { id: "seavue-2022", rel: "Ustekinumab vs adalimumab" }],
       verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "pugh-1973", topic: "cirr", theme: "prog", year: 1973,
+      title: "Transection of the oesophagus for bleeding oesophageal varices",
+      acronym: "", short: "Pugh (Child-Pugh)", authors: "Pugh RN, Murray-Lyon IM, Dawson JL, Pietroni MC, Williams R",
+      journal: "Br J Surg", citation: "Br J Surg 1973;60(8):646–9",
+      pmid: "4541913", doi: "10.1002/bjs.1800600817",
+      design: "obs", landmark: true, practiceChanging: false, pcBasis: "",
+      question: "How can liver function be graded to predict outcome in patients undergoing oesophageal transection for bleeding varices?",
+      population: "Patients with bleeding oesophageal varices undergoing oesophageal transection (details not available in the PubMed record).",
+      n: "Not stated in the PubMed record", intervention: "Oesophageal transection", comparator: "None stated",
+      findings: [
+        { text: "This paper is the origin of the Child-Pugh (Child-Turcotte-Pugh) classification of liver disease severity. PubMed has no abstract, so this site does not reproduce numerical results.", endpoint: "other" }
+      ],
+      significance: "Gave clinicians a bedside grade of cirrhosis severity that is still used for prognosis, drug dosing and procedure risk.",
+      impact: "Child-Pugh class remains a core prognostic and selection tool, for example in trials and guidance on pre-emptive TIPS.",
+      limitations: "No abstract in PubMed; design and sample size not verified for this site. Child-Pugh includes subjective items (ascites, encephalopathy).",
+      keywords: "Child-Pugh Child-Turcotte-Pugh classification cirrhosis severity score bilirubin albumin ascites encephalopathy prothrombin",
+      related: [{ id: "kamath-2001", rel: "MELD as an objective alternative" }],
+      verification: { status: "partial", date: "2026-12-17", source: "PubMed record (citation, PMID, DOI)", note: "Bibliographic details verified. No abstract available, so no numbers are shown." }
+    },
+    {
+      id: "sort-1999", topic: "cirr", theme: "inf", year: 1999,
+      title: "Effect of intravenous albumin on renal impairment and mortality in patients with cirrhosis and spontaneous bacterial peritonitis",
+      acronym: "", short: "Sort albumin in SBP", authors: "Sort P, Navasa M, Arroyo V, et al.",
+      journal: "N Engl J Med", citation: "N Engl J Med 1999;341(6):403–9",
+      pmid: "10432325", doi: "10.1056/NEJM199908053410603",
+      design: "rct", landmark: true, practiceChanging: false, pcBasis: "",
+      question: "Does plasma volume expansion with IV albumin prevent renal impairment and death in SBP?",
+      population: "Cirrhosis with spontaneous bacterial peritonitis.",
+      n: "126 (63 per arm)", intervention: "Cefotaxime plus IV albumin (1.5 g/kg at diagnosis, 1 g/kg on day 3)", comparator: "Cefotaxime alone",
+      findings: [
+        { text: "Renal impairment: 10% with albumin vs 33% without (P=0.002).", endpoint: "primary" },
+        { text: "In-hospital mortality: 10% vs 29% (P=0.01). Three-month mortality: 22% vs 41% (P=0.03).", endpoint: "secondary" },
+        { text: "Infection resolved in 98% vs 94% (P=0.36).", endpoint: "other" }
+      ],
+      significance: "Showed that the danger in SBP is circulatory and renal, not just infectious, and that albumin can prevent it.",
+      impact: "Albumin with antibiotics became standard treatment for SBP.",
+      limitations: "Open design details not stated in the abstract; single dosing regimen; did not identify which patients benefit most.",
+      keywords: "spontaneous bacterial peritonitis SBP albumin cefotaxime renal impairment hepatorenal syndrome mortality",
+      related: [{ id: "fernandez-2007", rel: "Preventing SBP" }, { id: "answer-2018", rel: "Long-term albumin" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "kamath-2001", topic: "cirr", theme: "prog", year: 2001,
+      title: "A model to predict survival in patients with end-stage liver disease",
+      acronym: "MELD", short: "MELD (Kamath)", authors: "Kamath PS, Wiesner RH, Malinchoc M, et al.",
+      journal: "Hepatology", citation: "Hepatology 2001;33(2):464–70",
+      pmid: "11172350", doi: "10.1053/jhep.2001.22172",
+      design: "obs", landmark: true, practiceChanging: false, pcBasis: "",
+      question: "Does the MELD model, created for TIPS patients, predict mortality across the range of liver disease severity and etiology?",
+      population: "Four independent cohorts: hospitalized decompensated patients, ambulatory noncholestatic cirrhosis, primary biliary cirrhosis, and unselected historical cirrhosis patients.",
+      n: "4 independent data sets (sizes not given in the abstract)", intervention: "MELD: bilirubin, creatinine, INR and etiology", comparator: "None",
+      findings: [
+        { text: "C-statistic for 3-month mortality: 0.87 (hospitalized), 0.80 (ambulatory noncholestatic), 0.87 (PBC), 0.78 (historical cohort).", endpoint: "primary" },
+        { text: "Adding complications of portal hypertension barely improved prediction (c-statistic gain <0.01 for SBP and variceal bleeding; 0.01–0.03 for ascites).", endpoint: "secondary" }
+      ],
+      significance: "Established an objective, laboratory-based severity score suitable for organ allocation.",
+      impact: "MELD became the basis for liver transplant allocation and is widely used for prognosis.",
+      limitations: "Developed in TIPS patients; does not capture sodium, sarcopenia or frailty.",
+      keywords: "MELD model for end-stage liver disease bilirubin creatinine INR transplant allocation prognosis c-statistic",
+      related: [{ id: "pugh-1973", rel: "Earlier severity score" }, { id: "kim-2008", rel: "Adding sodium (MELD-Na)" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "groszmann-2005", topic: "cirr", theme: "csph", year: 2005,
+      title: "Beta-blockers to prevent gastroesophageal varices in patients with cirrhosis",
+      acronym: "", short: "Groszmann timolol", authors: "Groszmann RJ, Garcia-Tsao G, Bosch J, et al.",
+      journal: "N Engl J Med", citation: "N Engl J Med 2005;353(21):2254–61",
+      pmid: "16306522", doi: "10.1056/NEJMoa044456",
+      design: "rct", landmark: true, practiceChanging: false, pcBasis: "",
+      question: "Do nonselective beta-blockers prevent the development of varices in cirrhosis with portal hypertension?",
+      population: "Cirrhosis with portal hypertension (HVPG ≥6 mm Hg) and no varices.",
+      n: "213 (108 timolol, 105 placebo)", intervention: "Timolol", comparator: "Placebo",
+      findings: [
+        { text: "Varices or variceal hemorrhage over a median 54.9 months: 39% with timolol vs 40% with placebo (P=0.89).", endpoint: "primary" },
+        { text: "No significant differences in ascites, encephalopathy, transplantation or death. Serious adverse events: 18% vs 6% (P=0.006).", endpoint: "secondary" },
+        { text: "Varices developed less often with baseline HVPG <10 mm Hg or an HVPG fall of >10% at one year.", endpoint: "other" }
+      ],
+      significance: "A negative trial that pointed to HVPG ≥10 mm Hg (clinically significant portal hypertension) as the threshold that matters.",
+      impact: "Beta-blockers were not adopted to prevent varices in unselected patients; later trials targeted CSPH.",
+      limitations: "Unselected population including patients without CSPH; timolol only.",
+      keywords: "timolol nonselective beta-blocker pre-primary prophylaxis varices HVPG portal hypertension",
+      related: [{ id: "predesci-2019", rel: "Beta-blockers in CSPH" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "damico-2006", topic: "cirr", theme: "prog", year: 2006,
+      title: "Natural history and prognostic indicators of survival in cirrhosis: a systematic review of 118 studies",
+      acronym: "", short: "D'Amico natural history", authors: "D'Amico G, Garcia-Tsao G, Pagliaro L",
+      journal: "J Hepatol", citation: "J Hepatol 2006;44(1):217–31",
+      pmid: "16298014", doi: "10.1016/j.jhep.2005.10.013",
+      design: "sr", landmark: true, practiceChanging: false, pcBasis: "",
+      question: "What is the natural history of cirrhosis, and which factors predict survival?",
+      population: "118 published studies of cirrhosis prognosis.",
+      n: "118 studies", intervention: "Systematic review", comparator: "None",
+      findings: [
+        { text: "PubMed has no abstract for this review, so this site does not reproduce its findings.", endpoint: "other" }
+      ],
+      significance: "A widely cited synthesis of how cirrhosis progresses and which factors predict death.",
+      impact: "Frequently cited as the basis for staging cirrhosis by clinical events.",
+      limitations: "No abstract in PubMed; findings not verified for this site.",
+      keywords: "natural history cirrhosis prognosis survival compensated decompensated stages systematic review",
+      related: [{ id: "kamath-2001", rel: "Prognostic scoring" }],
+      verification: { status: "partial", date: "2026-12-17", source: "PubMed record (citation, PMID, DOI)", note: "Bibliographic details verified. No abstract available, so no findings are shown." }
+    },
+    {
+      id: "fernandez-2007", topic: "cirr", theme: "inf", year: 2007,
+      title: "Primary prophylaxis of spontaneous bacterial peritonitis delays hepatorenal syndrome and improves survival in cirrhosis",
+      acronym: "", short: "Fernández norfloxacin", authors: "Fernández J, Navasa M, Planas R, et al.",
+      journal: "Gastroenterology", citation: "Gastroenterology 2007;133(3):818–24",
+      pmid: "17854593", doi: "10.1053/j.gastro.2007.06.065",
+      design: "rct", landmark: true, practiceChanging: false, pcBasis: "",
+      question: "Does norfloxacin primary prophylaxis improve survival in high-risk cirrhosis without prior SBP?",
+      population: "Cirrhosis with ascitic protein <15 g/L plus advanced liver failure (Child-Pugh ≥9 with bilirubin ≥3 mg/dL) or impaired renal function/hyponatremia.",
+      n: "68 (35 norfloxacin, 33 placebo)", intervention: "Norfloxacin", comparator: "Placebo",
+      findings: [
+        { text: "Survival at 3 months: 94% vs 62% (P=0.003); at 1 year: 60% vs 48% (P=0.05).", endpoint: "primary" },
+        { text: "1-year SBP: 7% vs 61% (P<0.001). 1-year hepatorenal syndrome: 28% vs 41% (P=0.02).", endpoint: "secondary" }
+      ],
+      significance: "Defined a high-risk group in whom antibiotic prophylaxis before a first SBP improves survival.",
+      impact: "Its entry criteria became a widely used definition of high risk for primary SBP prophylaxis.",
+      limitations: "Small trial; antibiotic resistance not addressed in the abstract.",
+      keywords: "norfloxacin primary prophylaxis spontaneous bacterial peritonitis low ascitic protein hepatorenal syndrome survival",
+      related: [{ id: "sort-1999", rel: "Treating SBP" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "kim-2008", topic: "cirr", theme: "prog", year: 2008,
+      title: "Hyponatremia and mortality among patients on the liver-transplant waiting list",
+      acronym: "MELD-Na", short: "MELD-Na (Kim)", authors: "Kim WR, Biggins SW, Kremers WK, et al.",
+      journal: "N Engl J Med", citation: "N Engl J Med 2008;359(10):1018–26",
+      pmid: "18768945", doi: "10.1056/NEJMoa0801209",
+      design: "cohort", landmark: true, practiceChanging: false, pcBasis: "",
+      question: "Does adding serum sodium to MELD better predict waiting-list mortality?",
+      population: "All adult candidates for primary liver transplantation registered with the US Organ Procurement and Transplantation Network in 2005 (development) and 2006 (validation).",
+      n: "6769 registrants in 2005", intervention: "MELD plus serum sodium", comparator: "MELD alone",
+      findings: [
+        { text: "Both predicted 90-day mortality: HR 1.21 per MELD point and 1.05 per 1 mmol/L fall in sodium (125–140 mmol/L), both P<0.001.", endpoint: "primary" },
+        { text: "Sodium mattered more at low MELD scores (significant interaction).", endpoint: "secondary" },
+        { text: "In 2006, MELD-Na was considerably higher than MELD alone in 32 of 477 waiting-list deaths (7%).", endpoint: "other" }
+      ],
+      significance: "Showed that hyponatremia adds independent mortality risk, especially when MELD is low.",
+      impact: "Led to sodium being incorporated into MELD for transplant prioritization.",
+      limitations: "Registry data; retrospective model development.",
+      keywords: "MELD-Na hyponatremia serum sodium waiting list mortality liver transplant allocation",
+      related: [{ id: "kamath-2001", rel: "Original MELD" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "sharma-2009", topic: "cirr", theme: "he", year: 2009,
+      title: "Secondary prophylaxis of hepatic encephalopathy: an open-label randomized controlled trial of lactulose versus placebo",
+      acronym: "", short: "Sharma lactulose", authors: "Sharma BC, Sharma P, Agrawal A, Sarin SK",
+      journal: "Gastroenterology", citation: "Gastroenterology 2009;137(3):885–91",
+      pmid: "19501587", doi: "10.1053/j.gastro.2009.05.056",
+      design: "rct", landmark: true, practiceChanging: false, pcBasis: "",
+      question: "Does lactulose prevent recurrence of overt hepatic encephalopathy?",
+      population: "Patients with cirrhosis who had recovered from an episode of HE.",
+      n: "140 included; 125 analyzed (61 lactulose, 64 placebo)", intervention: "Lactulose", comparator: "Placebo (open-label)",
+      findings: [
+        { text: "Overt HE recurrence over a median 14 months: 19.6% (12/61) with lactulose vs 46.8% (30/64) without (P=0.001).", endpoint: "primary" },
+        { text: "Deaths 5 vs 11 (P=0.18); readmissions for other causes similar.", endpoint: "secondary" },
+        { text: "Recurrence was associated with 2 or more abnormal psychometric tests after recovery.", endpoint: "other" }
+      ],
+      significance: "First RCT evidence for lactulose as secondary prophylaxis after overt HE.",
+      impact: "Lactulose became first-line secondary prophylaxis after an episode of overt HE.",
+      limitations: "Open-label, single center; not powered for mortality.",
+      keywords: "lactulose secondary prophylaxis hepatic encephalopathy recurrence psychometric tests",
+      related: [{ id: "bass-2010", rel: "Adding rifaximin" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "bass-2010", topic: "cirr", theme: "he", year: 2010,
+      title: "Rifaximin treatment in hepatic encephalopathy",
+      acronym: "", short: "Bass rifaximin", authors: "Bass NM, Mullen KD, Sanyal A, et al.",
+      journal: "N Engl J Med", citation: "N Engl J Med 2010;362(12):1071–81",
+      pmid: "20335583", doi: "10.1056/NEJMoa0907893",
+      design: "rct", landmark: true, practiceChanging: false, pcBasis: "",
+      question: "Does rifaximin maintain remission from recurrent hepatic encephalopathy?",
+      population: "Patients in remission from recurrent HE due to chronic liver disease.",
+      n: "299 (140 rifaximin, 159 placebo)", intervention: "Rifaximin 550 mg twice daily for 6 months", comparator: "Placebo",
+      findings: [
+        { text: "Breakthrough HE: 22.1% vs 45.9% (HR 0.42, 95% CI 0.28–0.64; P<0.001).", endpoint: "primary" },
+        { text: "HE-related hospitalization: 13.6% vs 22.6% (HR 0.50, 95% CI 0.29–0.87; P=0.01).", endpoint: "secondary" },
+        { text: "More than 90% of patients also took lactulose. Adverse events were similar.", endpoint: "other" }
+      ],
+      significance: "Established rifaximin as add-on therapy to prevent recurrent HE.",
+      impact: "Rifaximin added to lactulose became standard after recurrent HE.",
+      limitations: "6-month follow-up; industry-funded; nearly all patients on lactulose, so rifaximin monotherapy was not tested.",
+      keywords: "rifaximin hepatic encephalopathy recurrence breakthrough lactulose hospitalization",
+      related: [{ id: "sharma-2009", rel: "Lactulose prophylaxis" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "moreau-2013", topic: "cirr", theme: "aclf", year: 2013,
+      title: "Acute-on-chronic liver failure is a distinct syndrome that develops in patients with acute decompensation of cirrhosis",
+      acronym: "CANONIC", short: "CANONIC (ACLF)", authors: "Moreau R, Jalan R, Gines P, et al.",
+      journal: "Gastroenterology", citation: "Gastroenterology 2013;144(7):1426–37",
+      pmid: "23474284", doi: "10.1053/j.gastro.2013.02.042",
+      design: "cohort", landmark: true, practiceChanging: false, pcBasis: "",
+      question: "What are the diagnostic criteria for acute-on-chronic liver failure, and how does it differ from acute decompensation?",
+      population: "Hospitalized patients with cirrhosis and acute decompensation at 29 liver units in 8 European countries (2011).",
+      n: "1343", intervention: "Prospective observation; organ failure defined by CLIF-SOFA", comparator: "Acute decompensation without ACLF",
+      findings: [
+        { text: "28-day mortality: 33.9% with ACLF at enrollment, 29.7% in those who developed ACLF, 1.9% without ACLF.", endpoint: "primary" },
+        { text: "ACLF patients were younger, more often alcohol-related, had more bacterial infections and higher leukocyte counts and CRP (P<0.001).", endpoint: "secondary" },
+        { text: "ACLF was more severe in patients without a prior history of acute decompensation.", endpoint: "other" }
+      ],
+      significance: "Gave ACLF its first evidence-based definition and grading.",
+      impact: "The EASL-CLIF definition underpins the 2023 EASL ACLF guidelines and later harmonization efforts.",
+      limitations: "European cohort; definitions differ from other regions (later harmonized by a 2026 global consensus).",
+      keywords: "ACLF acute-on-chronic liver failure CANONIC CLIF-SOFA organ failure acute decompensation systemic inflammation",
+      related: [{ id: "confirm-2021", rel: "Treating kidney failure (HRS)" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "answer-2018", topic: "cirr", theme: "inf", year: 2018,
+      title: "Long-term albumin administration in decompensated cirrhosis (ANSWER): an open-label randomised trial",
+      acronym: "ANSWER", short: "ANSWER", authors: "Caraceni P, Riggio O, Angeli P, et al.",
+      journal: "Lancet", citation: "Lancet 2018;391(10138):2417–2429",
+      pmid: "29861076", doi: "10.1016/S0140-6736(18)30840-7",
+      design: "rct", landmark: true, practiceChanging: false, pcBasis: "",
+      question: "Does long-term weekly albumin improve survival in decompensated cirrhosis with ascites?",
+      population: "Cirrhosis with uncomplicated ascites on spironolactone ≥200 mg/day and furosemide ≥25 mg/day, at 33 Italian hospitals.",
+      n: "440 randomized; 431 analyzed", intervention: "Standard care plus albumin 40 g twice weekly for 2 weeks, then 40 g weekly, up to 18 months", comparator: "Standard medical treatment",
+      findings: [
+        { text: "18-month survival: 77% with albumin vs 66% (p=0.028); HR 0.62 (95% CI 0.40–0.95).", endpoint: "primary" },
+        { text: "Grade 3–4 non-liver adverse events: 22% in both groups.", endpoint: "other" }
+      ],
+      significance: "First large trial suggesting long-term albumin may modify the course of decompensated cirrhosis.",
+      impact: "Started the debate on long-term albumin as disease-modifying therapy.",
+      limitations: "Open-label, pragmatic, Italian centers only. A correction was published (PMID 30102172).",
+      keywords: "ANSWER long-term albumin decompensated cirrhosis ascites survival disease-modifying",
+      related: [{ id: "attire-2021", rel: "Albumin in hospitalized patients" }, { id: "sort-1999", rel: "Albumin in SBP" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "Correction noted: PMID 30102172." }
+    },
+    {
+      id: "predesci-2019", topic: "cirr", theme: "csph", year: 2019,
+      title: "β blockers to prevent decompensation of cirrhosis in patients with clinically significant portal hypertension (PREDESCI): a randomised, double-blind, placebo-controlled, multicentre trial",
+      acronym: "PREDESCI", short: "PREDESCI", authors: "Villanueva C, Albillos A, Genescà J, et al.",
+      journal: "Lancet", citation: "Lancet 2019;393(10181):1597–1608",
+      pmid: "30910320", doi: "10.1016/S0140-6736(18)31875-0",
+      design: "rct", landmark: true, practiceChanging: false, pcBasis: "",
+      question: "Do beta-blockers prevent decompensation or death in compensated cirrhosis with clinically significant portal hypertension?",
+      population: "Compensated cirrhosis with CSPH (HVPG ≥10 mm Hg) without high-risk varices, at 8 Spanish hospitals.",
+      n: "201 (100 beta-blocker: 67 propranolol, 33 carvedilol; 101 placebo)", intervention: "Propranolol (acute HVPG responders) or carvedilol (non-responders)", comparator: "Placebo",
+      findings: [
+        { text: "Decompensation (ascites, bleeding or overt HE) or death: 16% vs 27% (HR 0.51, 95% CI 0.26–0.97; p=0.041).", endpoint: "primary" },
+        { text: "The difference was driven by less ascites (HR 0.44, 95% CI 0.20–0.97).", endpoint: "secondary" },
+        { text: "Adverse events were similar overall.", endpoint: "other" }
+      ],
+      significance: "Shifted the goal of beta-blockers in compensated cirrhosis from preventing bleeding to preventing decompensation.",
+      impact: "Underpins Baveno VII/VIII consensus on treating CSPH (recommendation text not reproduced here).",
+      limitations: "Required HVPG measurement; modest sample size. A correction was published (PMID 31232370).",
+      keywords: "PREDESCI beta-blockers propranolol carvedilol clinically significant portal hypertension CSPH HVPG decompensation ascites",
+      related: [{ id: "groszmann-2005", rel: "Earlier negative trial" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "Correction noted: PMID 31232370." }
+    },
+    {
+      id: "attire-2021", topic: "cirr", theme: "inf", year: 2021,
+      title: "A randomized trial of albumin infusions in hospitalized patients with cirrhosis",
+      acronym: "ATTIRE", short: "ATTIRE", authors: "China L, Freemantle N, Forrest E, et al.",
+      journal: "N Engl J Med", citation: "N Engl J Med 2021;384(9):808–817",
+      pmid: "33657293", doi: "10.1056/NEJMoa2022166",
+      design: "rct", landmark: true, practiceChanging: false, pcBasis: "",
+      question: "In hospitalized decompensated cirrhosis, does targeting serum albumin ≥30 g/L reduce infection, kidney dysfunction or death?",
+      population: "Hospitalized decompensated cirrhosis with serum albumin <30 g/L (UK; alcohol was the cause in most).",
+      n: "777", intervention: "Targeted 20% albumin for up to 14 days or discharge (median 200 g)", comparator: "Standard care (median 20 g)",
+      findings: [
+        { text: "New infection, kidney dysfunction or death (days 3–15): 29.7% vs 30.2% (adjusted OR 0.98, 95% CI 0.71–1.33; P=0.87).", endpoint: "primary" },
+        { text: "More severe or life-threatening serious adverse events with albumin.", endpoint: "other" }
+      ],
+      significance: "A large negative trial: raising albumin levels in hospitalized patients did not help and caused harm.",
+      impact: "Argues against routine targeted albumin infusions in hospitalized patients.",
+      limitations: "Open-label; short treatment window; mostly alcohol-related cirrhosis; compared with UK standard care.",
+      keywords: "ATTIRE albumin infusion hospitalized decompensated cirrhosis infection kidney dysfunction pulmonary edema",
+      related: [{ id: "answer-2018", rel: "Long-term outpatient albumin" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "confirm-2021", topic: "cirr", theme: "aclf", year: 2021,
+      title: "Terlipressin plus albumin for the treatment of type 1 hepatorenal syndrome",
+      acronym: "CONFIRM", short: "CONFIRM", authors: "Wong F, Pappas SC, Curry MP, et al.",
+      journal: "N Engl J Med", citation: "N Engl J Med 2021;384(9):818–828",
+      pmid: "33657294", doi: "10.1056/NEJMoa2008290",
+      design: "rct", landmark: true, practiceChanging: false, pcBasis: "",
+      question: "Is terlipressin plus albumin effective and safe for type 1 hepatorenal syndrome?",
+      population: "Adults with cirrhosis and HRS type 1.",
+      n: "300 (199 terlipressin, 101 placebo; 2:1)", intervention: "Terlipressin up to 14 days, with albumin strongly recommended", comparator: "Placebo with albumin strongly recommended",
+      findings: [
+        { text: "Verified HRS reversal: 32% vs 17% (P=0.006).", endpoint: "primary" },
+        { text: "Any HRS reversal: 39% vs 18% (P<0.001); reversal without renal-replacement therapy by day 30: 34% vs 17% (P=0.001).", endpoint: "secondary" },
+        { text: "Death by day 90: 51% vs 45%. Death from respiratory disorders within 90 days: 11% vs 2%.", endpoint: "other" }
+      ],
+      significance: "Confirmed that terlipressin improves kidney function in HRS but revealed a serious respiratory safety signal.",
+      impact: "Terlipressin use now requires careful patient selection and monitoring for respiratory failure.",
+      limitations: "No mortality benefit; industry-funded.",
+      keywords: "CONFIRM terlipressin albumin hepatorenal syndrome HRS-AKI type 1 respiratory failure vasoconstrictor",
+      related: [{ id: "sort-1999", rel: "Albumin prevents renal impairment in SBP" }, { id: "moreau-2013", rel: "Organ failure in ACLF" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
     }
   ],
 
@@ -1046,7 +1432,7 @@ window.RESEARCH = {
       verification: { status: "partial", note: "Bibliographic record and abstract verified. Strength and quality not stated in the abstract." }
     },
     {
-      id: "baveno-8", topic: "gib",
+      id: "baveno-8", topic: "gib", alsoTopics: ["cirr"],
       title: "Baveno VIII – Advancing consensus in portal hypertension",
       org: "Baveno VIII Faculty (Baveno Cooperation with VALDIG)", region: "International", year: 2026, lastUpdate: "2026 (conference March 2026; online August 2026)",
       status: "current", supersededBy: "",
@@ -1072,7 +1458,7 @@ window.RESEARCH = {
       verification: { status: "partial", note: "Bibliographic record verified in PubMed. A correction (doi:10.1016/j.jhep.2022.03.024) is listed." }
     },
     {
-      id: "aasld-2024", topic: "gib",
+      id: "aasld-2024", topic: "gib", alsoTopics: ["cirr"],
       title: "AASLD Practice Guidance on risk stratification and management of portal hypertension and varices in cirrhosis",
       org: "American Association for the Study of Liver Diseases (AASLD)", region: "United States", year: 2024, lastUpdate: "2024",
       status: "current", supersededBy: "",
@@ -1299,6 +1685,84 @@ window.RESEARCH = {
       citation: "Lichtenstein GR, Loftus EV, Isaacs KL, et al. Am J Gastroenterol 2018;113(4):481–517",
       pmid: "29610508", doi: "10.1038/ajg.2018.27", lastVerified: "2026-12-17",
       verification: { status: "partial", note: "Bibliographic details and grading verified. Recommendations not listed in the abstract. Correction: PMID 29895986." }
+    },
+    {
+      id: "aclf-global-2026", topic: "cirr",
+      title: "Acute-on-chronic liver failure: a global multisociety consensus on definitions",
+      org: "EASL, AASLD, APASL, ALEH and SOLDA", region: "International", year: 2026, lastUpdate: "Online October 2026 (J Hepatol January 2027 issue)",
+      status: "current", supersededBy: "",
+      scope: "A harmonized global framework for the definition, diagnosis, grading and management of ACLF, including organ failure assessment, critical care, liver transplantation and endpoints for future phase II/III trials.",
+      grading: "Consensus process (Delphi panel listed among the keywords). Grading of individual statements is not stated in the abstract.",
+      recommendations: [],
+      recNote: "The abstract describes the framework but does not list the definitions or statements. Not reproduced: unverified on this site.",
+      citation: "EASL, AASLD, APASL, ALEH, SOLDA. J Hepatol 2027;86(1):149–175",
+      pmid: "42962929", doi: "10.1016/j.jhep.2026.09.005", lastVerified: "2026-12-17",
+      verification: { status: "partial", note: "Bibliographic record and abstract verified in PubMed." }
+    },
+    {
+      id: "easl-aclf-2023", topic: "cirr",
+      title: "EASL Clinical Practice Guidelines on acute-on-chronic liver failure",
+      org: "European Association for the Study of the Liver (EASL)", region: "Europe", year: 2023, lastUpdate: "2023 (correction published 2024)",
+      status: "current", supersededBy: "",
+      scope: "Recognizing ACLF, ICU triage, managing precipitants, organ support, criteria for futility of intensive care, and indications for liver transplantation.",
+      grading: "Oxford Centre for Evidence-Based Medicine levels; recommendations categorized as weak or strong.",
+      recommendations: [],
+      recNote: "The abstract describes the scope but does not list recommendations. Not reproduced: unverified on this site. See also the 2026 global multisociety consensus on ACLF definitions.",
+      citation: "EASL. J Hepatol 2023;79(2):461–491",
+      pmid: "37364789", doi: "10.1016/j.jhep.2023.04.021", lastVerified: "2026-12-17",
+      verification: { status: "partial", note: "Bibliographic record and abstract verified in PubMed. Correction: PMID 38772794." }
+    },
+    {
+      id: "easl-he-2022", topic: "cirr",
+      title: "EASL Clinical Practice Guidelines on the management of hepatic encephalopathy",
+      org: "European Association for the Study of the Liver (EASL)", region: "Europe", year: 2022, lastUpdate: "2022 (correction published 2023)",
+      status: "current", supersededBy: "",
+      scope: "Definition, diagnosis, differential diagnosis and treatment of hepatic encephalopathy. Does not cover pathophysiology or every treatment option.",
+      grading: "Evidence-based answers to questions in PICO format where possible. Grading system not stated in the abstract.",
+      recommendations: [],
+      recNote: "The abstract does not list recommendations. Not reproduced: unverified on this site.",
+      citation: "EASL. J Hepatol 2022;77(3):807–824",
+      pmid: "35724930", doi: "10.1016/j.jhep.2022.06.001", lastVerified: "2026-12-17",
+      verification: { status: "partial", note: "Bibliographic record and abstract verified in PubMed. Correction: PMID 37758523." }
+    },
+    {
+      id: "aasld-ascites-2021", topic: "cirr",
+      title: "Diagnosis, evaluation, and management of ascites, spontaneous bacterial peritonitis and hepatorenal syndrome: 2021 Practice Guidance by the AASLD",
+      org: "American Association for the Study of Liver Diseases (AASLD)", region: "United States", year: 2021, lastUpdate: "2021 (correction published 2024)",
+      status: "current", supersededBy: "",
+      scope: "Ascites, spontaneous bacterial peritonitis and hepatorenal syndrome in cirrhosis.",
+      grading: "Not stated in the PubMed record (no abstract).",
+      recommendations: [],
+      recNote: "PubMed has no abstract, so no recommendations are reproduced on this site.",
+      citation: "Biggins SW, Angeli P, Garcia-Tsao G, et al. Hepatology 2021;74(2):1014–1048",
+      pmid: "33942342", doi: "10.1002/hep.31884", lastVerified: "2026-12-17",
+      verification: { status: "partial", note: "Bibliographic record verified in PubMed (no abstract). Correction: PMID 39436229." }
+    },
+    {
+      id: "easl-decomp-2018", topic: "cirr",
+      title: "EASL Clinical Practice Guidelines for the management of patients with decompensated cirrhosis",
+      org: "European Association for the Study of the Liver (EASL)", region: "Europe", year: 2018, lastUpdate: "2018 (correction published)",
+      status: "partial", supersededBy: "",
+      scope: "Management of decompensated cirrhosis (PubMed indexes it under ascites-related topics, acute-on-chronic liver failure and prognosis).",
+      grading: "Not stated in the PubMed record (no abstract).",
+      recommendations: [],
+      recNote: "PubMed has no abstract, so no recommendations are reproduced. Whether a newer EASL update replaces it was not verified; parts are covered by the 2022 HE and 2023 ACLF guidelines.",
+      citation: "EASL. J Hepatol 2018;69(2):406–460",
+      pmid: "29653741", doi: "10.1016/j.jhep.2018.03.024", lastVerified: "2026-12-17",
+      verification: { status: "partial", note: "Bibliographic record verified in PubMed (no abstract). Correction: PMID 30172388." }
+    },
+    {
+      id: "aasld-easl-he-2014", topic: "cirr",
+      title: "Hepatic encephalopathy in chronic liver disease: 2014 Practice Guideline by the AASLD and the EASL",
+      org: "AASLD and EASL", region: "United States and Europe", year: 2014, lastUpdate: "2014",
+      status: "partial", supersededBy: "easl-he-2022",
+      scope: "Hepatic encephalopathy in chronic liver disease.",
+      grading: "Not stated in the PubMed record (no abstract).",
+      recommendations: [],
+      recNote: "PubMed has no abstract. For Europe it is updated by the 2022 EASL guideline; whether AASLD has published its own update was not verified.",
+      citation: "Vilstrup H, Amodio P, Bajaj J, et al. Hepatology 2014;60(2):715–35",
+      pmid: "25042402", doi: "10.1002/hep.27210", lastVerified: "2026-12-17",
+      verification: { status: "partial", note: "Bibliographic record verified in PubMed (no abstract)." }
     }
   ],
 

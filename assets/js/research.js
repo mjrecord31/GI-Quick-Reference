@@ -27,7 +27,8 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function norm(s) { return String(s || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, ''); }
   function studiesFor(k) { return R.studies.filter(function (s) { return s.topic === k; }).sort(function (a, b) { return a.year - b.year || a.short.localeCompare(b.short); }); }
-  function guidelinesFor(k) { return R.guidelines.filter(function (g) { return g.topic === k; }); }
+  function inTopic(g, k) { return g.topic === k || (g.alsoTopics || []).indexOf(k) > -1; }
+  function guidelinesFor(k) { return R.guidelines.filter(function (g) { return inTopic(g, k); }); }
   function topicName(k) { return T.topics[k] ? T.topics[k].name : k; }
   function glShort(g) { var m = /\(([^)]+)\)/.exec(g.org); return (m ? m[1] : g.org) + ' ' + g.year; }
   function doiLink(doi) { return doi ? '<a href="https://doi.org/' + esc(doi) + '" target="_blank" rel="noopener">doi:' + esc(doi) + '</a>' : '<span class="rx-badge warn">DOI not available</span>'; }
@@ -56,19 +57,21 @@
     if ((m = /^rt-(.+)$/.exec(h)) && T.topics[m[1]]) return { view: 'topic', topic: m[1], tab: 'research' };
     if ((m = /^rf-(.+)$/.exec(h)) && T.topics[m[1]]) return { view: 'topic', topic: m[1], tab: 'research', anchor: 'rx-future' };
     if ((m = /^rs-(.+)$/.exec(h)) && STUDY[m[1]]) return { view: 'topic', topic: STUDY[m[1]].topic, tab: 'research', study: m[1] };
-    if ((m = /^rg-(.+)$/.exec(h)) && GL[m[1]]) return { view: 'topic', topic: GL[m[1]].topic, tab: 'guidelines', guideline: m[1] };
+    if ((m = /^rg-(.+)$/.exec(h)) && GL[m[1]]) return { view: 'topic', topic: (st.topic && inTopic(GL[m[1]], st.topic)) ? st.topic : GL[m[1]].topic, tab: 'guidelines', guideline: m[1] };
     if ((m = /^rxg-(.+)$/.exec(h)) && GROUP[m[1]]) return { view: 'landing', group: m[1] };
     return { view: 'landing' };
   }
   function route(scrollTop) {
     var r = parse(location.hash);
     if (r.view === 'landing') {
+      if (st.tlFs) fsState(false);
       st.view = 'landing'; st.topic = null; renderLanding();
       var g = r.group && document.getElementById('rxg-' + r.group);
       if (g) scrollToEl(g); else if (scrollTop) window.scrollTo(0, 0);
       return;
     }
     var newTopic = st.topic !== r.topic || st.view !== 'topic';
+    if (st.tlFs && (newTopic || r.tab !== 'research')) fsState(false);
     st.view = 'topic'; st.tab = r.tab;
     if (newTopic) { st.topic = r.topic; st.sel = null; st.chain = null; st.f = freshFilters(studiesFor(r.topic)); }
     if (r.study) { st.sel = r.study; st.chain = null; ensureVisible(STUDY[r.study]); }
@@ -305,9 +308,59 @@
     if (!st.sel && vis.length && !narrow.matches) st.sel = vis.filter(function (s) { return s.landmark; })[0] ? vis.filter(function (s) { return s.landmark; })[0].id : vis[0].id;
     var c = document.getElementById('rx-count'); if (c) c.textContent = 'Showing ' + vis.length + ' of ' + list.length + ' studies';
     var wrap = document.getElementById('rx-tlwrap');
-    if (narrow.matches) { wrap.innerHTML = vertical(vis); document.getElementById('rx-detail').innerHTML = ''; document.getElementById('rx-list').hidden = true; wireCards(wrap); }
-    else { document.getElementById('rx-list').hidden = false; horizontal(wrap, list, vis); drawDetail(vis); drawList(vis); }
+    fsSync();
+    if (narrow.matches && !st.tlFs) { wrap.innerHTML = fsBar() + vertical(vis); document.getElementById('rx-detail').innerHTML = ''; document.getElementById('rx-list').hidden = true; wireCards(wrap); wireBar(wrap); }
+    else { document.getElementById('rx-list').hidden = narrow.matches; horizontal(wrap, list, vis); drawDetail(vis); if (!narrow.matches) drawList(vis); }
   }
+
+  /* timeline view controls: zoom and full screen */
+  function fsBar() {
+    return '<button type="button" class="btn rx-fsbtn" data-z="fs" aria-pressed="' + !!st.tlFs + '">' + (st.tlFs ? 'Exit full screen' : 'Full screen') + '</button>';
+  }
+  function wireBar(wrap) {
+    wrap.querySelectorAll('[data-z]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var z = b.getAttribute('data-z');
+        if (z === 'fs') { setFs(!st.tlFs); return; }
+        zoomTo(z);
+      });
+    });
+  }
+  function zoomTo(z) {
+    var info = st.tlInfo; if (!info) return;
+    var zs = st.tlZoom || (st.tlZoom = {}), cur = info.ppy / info.base, minF = Math.min(info.fit / info.base, 1), next;
+    if (z === 'fit') next = 'fit';
+    else if (z === 'reset') next = 1;
+    else if (z === 'in') next = Math.min(cur * 1.25, 4);
+    else next = cur / 1.25 <= minF + 0.001 ? 'fit' : cur / 1.25;
+    if (next !== 'fit' && Math.abs(next - 1) < 0.03) next = 1;
+    /* keep the year at the centre of the view in place */
+    var sc = document.querySelector('#rx-tlwrap .rx-tl-scroll');
+    if (sc) st.tlCenter = info.y0 + (sc.scrollLeft + sc.clientWidth / 2 - PAD_L) / info.ppy;
+    zs[st.topic] = next; drawStudies();
+    var again = document.querySelector('#rx-tlwrap [data-z="' + z + '"]');
+    if (again && !again.disabled) again.focus(); else { var any = document.querySelector('#rx-tlwrap [data-z]:not([disabled])'); if (any) any.focus(); }
+  }
+  function fsState(on) { st.tlFs = on; document.documentElement.classList.toggle('rx-fs-open', on); }
+  function fsSync() {
+    var sec = document.getElementById('rx-timeline'), on = !!st.tlFs; if (!sec) return;
+    sec.classList.toggle('rx-fs', on);
+    if (on) { sec.setAttribute('role', 'dialog'); sec.setAttribute('aria-modal', 'true'); sec.setAttribute('aria-label', 'Evidence timeline, full screen'); }
+    else { sec.removeAttribute('role'); sec.removeAttribute('aria-modal'); sec.removeAttribute('aria-label'); }
+  }
+  function setFs(on) {
+    var sec = document.getElementById('rx-timeline'); if (!sec) return;
+    fsState(on);
+    if (st.tlScroll) delete st.tlScroll[st.topic];
+    drawStudies();
+    var bar = sec.querySelector('.rx-tlbar, .rx-fsbtn');
+    sec.scrollTop = on && bar ? Math.max(bar.offsetTop - 8, 0) : 0; /* open on the timeline; filters stay above */
+    var b = sec.querySelector('[data-z="fs"]'); if (b) b.focus({ preventScroll: true });
+    if (!on) sec.scrollIntoView({ block: 'start' });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && st.tlFs) { e.preventDefault(); setFs(false); }
+  });
 
   /* horizontal timeline */
   var LANE_H = 128, LINE_Y = 78, PAD_L = 44, PAD_R = 56, AXIS_H = 30;
@@ -321,11 +374,23 @@
       var ys = all.filter(function (s) { return s.theme === th.id; }).map(function (s) { return s.year; }).sort(function (a, b) { return a - b; });
       for (var i = 1; i < ys.length; i++) if (ys[i] > ys[i - 1]) minGap = Math.min(minGap, ys[i] - ys[i - 1]);
     });
-    var avail = Math.max(wrap.clientWidth - 2, 320), ppy = Math.max((avail - PAD_L - PAD_R) / (y1 - y0), 14, Math.min(42 / minGap, 44)), W = PAD_L + PAD_R + (y1 - y0) * ppy;
+    var avail = Math.max(wrap.clientWidth - 2, 280), fit = Math.max((avail - PAD_L - PAD_R) / (y1 - y0), 3),
+        base = Math.max(fit, 14, Math.min(42 / minGap, 44)), zf = (st.tlZoom || {})[st.topic];
+    var ppy = zf === 'fit' ? fit : zf ? base * zf : base, W = PAD_L + PAD_R + (y1 - y0) * ppy;
+    var center = st.tlCenter; st.tlCenter = null;
+    st.tlInfo = { base: base, fit: fit, ppy: ppy, y0: y0 };
+    var pct = Math.round(ppy / base * 100), canOut = ppy > fit + 0.5, canIn = ppy < base * 4 - 0.01, fits = W <= avail + 1;
+    var bar = '<div class="rx-tlbar" role="toolbar" aria-label="Timeline view">' +
+      '<span class="rx-tlbar-grp"><button type="button" class="btn rx-zbtn" data-z="out" aria-label="Zoom out"' + (canOut ? '' : ' disabled') + '>−</button>' +
+      '<span class="rx-zval" aria-live="polite"><span class="sr-only">Zoom </span>' + pct + '%</span>' +
+      '<button type="button" class="btn rx-zbtn" data-z="in" aria-label="Zoom in"' + (canIn ? '' : ' disabled') + '>+</button></span>' +
+      '<button type="button" class="btn" data-z="fit" aria-pressed="' + (zf === 'fit') + '">Fit to screen</button>' +
+      (pct !== 100 ? '<button type="button" class="btn" data-z="reset">Reset zoom</button>' : '') +
+      fsBar() + '</div>';
     var H = themes.length * LANE_H + AXIS_H, X = function (yr) { return PAD_L + (yr - y0) * ppy; };
     var visIds = {}; vis.forEach(function (s) { visIds[s.id] = 1; });
     var pos = {};
-    var html = '<div class="rx-tl"><div class="rx-tl-scroll" tabindex="-1"><div class="rx-tl-inner" style="width:' + W + 'px;height:' + H + 'px">';
+    var html = bar + '<div class="rx-tl' + (ppy < base * 0.85 ? ' rx-tl-compact' : '') + '"><div class="rx-tl-scroll" tabindex="-1"><div class="rx-tl-inner" style="width:' + W + 'px;height:' + H + 'px">';
     themes.forEach(function (th, i) {
       var top = i * LANE_H;
       html += '<div class="rx-lane" style="top:' + top + 'px;height:' + LANE_H + 'px"><span class="rx-lane-label">' + esc(th.label) + '</span><div class="rx-lane-line" style="top:' + LINE_Y + 'px;left:12px"></div></div>';
@@ -356,13 +421,20 @@
     html += svg + '<div class="rx-axis">';
     var step = ppy * 5 < 60 ? 10 : 5;
     for (var t = y0; t <= y1; t += step) html += '<span class="rx-tick" style="left:' + X(t) + 'px">' + t + '</span>';
-    html += '</div></div></div></div><p class="rx-tl-hint">Tip: use Tab to reach a study, then ← / → to move through studies in date order. Scroll sideways if the timeline is wider than the screen.</p>';
+    html += '</div></div></div></div><p class="rx-tl-hint">Tip: use Tab to reach a study, then ← / → to move through studies in date order. Press + or − to zoom' + (fits ? '' : ', or scroll sideways to see the rest') + (st.tlFs ? '. Press Esc to leave full screen.' : '.') + (ppy < base * 0.85 ? ' Zoomed out: study names show on hover or focus.' : '') + '</p>';
     wrap.innerHTML = html.replace(/<title><\/title>/g, '');
     var sc = wrap.querySelector('.rx-tl-scroll');
-    if (prevScroll != null) sc.scrollLeft = prevScroll;
+    if (center != null) sc.scrollLeft = X(center) - sc.clientWidth / 2;
+    else if (prevScroll != null) sc.scrollLeft = prevScroll;
     else if (st.sel && pos[st.sel] && pos[st.sel].x > sc.clientWidth - 80) sc.scrollLeft = pos[st.sel].x - sc.clientWidth / 2;
     else if (!st.sel && W > sc.clientWidth) sc.scrollLeft = W; /* wide timeline: open on the most recent studies */
     sc.addEventListener('scroll', function () { tlScroll[st.topic] = sc.scrollLeft; }, { passive: true });
+    wireBar(wrap);
+    wrap.querySelector('.rx-tl').addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === '+' || e.key === '=') { e.preventDefault(); zoomTo('in'); }
+      else if (e.key === '-' || e.key === '_') { e.preventDefault(); zoomTo('out'); }
+    });
     wrap.querySelectorAll('.rx-m').forEach(function (b) {
       b.addEventListener('click', function () { select(b.getAttribute('data-id'), true); });
       b.addEventListener('keydown', function (e) {

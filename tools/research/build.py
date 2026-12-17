@@ -112,7 +112,7 @@ def sync_search_index(topics):
                      "body": t["intro"] + " " + " ".join(e["title"] + " " + e["text"] for e in t["evolution"]),
                      "id": "rt-" + k, "w": 2.4, "page": "research"})
         docs.append({"kind": "section", "title": n + ": current clinical guidelines", "crumb": "Research & Evidence",
-                     "body": " ".join(g["org"] + " " + g["title"] for g in R["guidelines"] if g["topic"] == k),
+                     "body": " ".join(g["org"] + " " + g["title"] for g in R["guidelines"] if g["topic"] == k or k in g.get("alsoTopics", [])),
                      "id": "rt-" + k + "-guidelines", "w": 2.2, "page": "research"})
         if t.get("future"):
             docs.append({"kind": "section", "title": n + ": future directions", "crumb": "Research & Evidence",
