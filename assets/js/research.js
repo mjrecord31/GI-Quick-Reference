@@ -395,8 +395,11 @@
       var top = i * LANE_H;
       html += '<div class="rx-lane" style="top:' + top + 'px;height:' + LANE_H + 'px"><span class="rx-lane-label">' + esc(th.label) + '</span><div class="rx-lane-line" style="top:' + LINE_Y + 'px;left:12px"></div></div>';
       var lastX = -1e9, flip = false;
-      all.filter(function (s) { return s.theme === th.id; }).forEach(function (s) {
-        var x = X(s.year), yy = top + LINE_Y;
+      var lane = all.filter(function (s) { return s.theme === th.id; }), perYear = {}, seen = {};
+      lane.forEach(function (s) { perYear[s.year] = (perYear[s.year] || 0) + 1; });
+      lane.forEach(function (s) {
+        /* studies from the same year in the same row sit side by side, 32px apart */
+        var k = seen[s.year] = (seen[s.year] || 0) + 1, x = X(s.year) + (k - (perYear[s.year] + 1) / 2) * 32, yy = top + LINE_Y;
         if (visIds[s.id]) { flip = (x - lastX < 120) ? !flip : false; lastX = x; }
         pos[s.id] = { x: x, y: yy };
         var cls = 'rx-m d-' + s.design + (s.landmark ? ' land' : '') + (flip ? ' lab-above' : ' lab-below') + (visIds[s.id] ? '' : ' hidden') + (st.sel === s.id ? ' sel' : '') +
@@ -579,7 +582,7 @@
       '<span class="rx-gl-yr">' + g.year + '</span><span class="rx-stitle"><b>' + esc(g.title) + '</b><span class="rx-cite">' + esc(g.org) + '</span><span class="rx-badges">' +
       '<span class="rx-badge ' + s[1] + '">' + s[0] + '</span><span class="rx-badge">' + esc(g.region) + '</span>' +
       (ver ? '<span class="rx-badge ok">Verified</span>' : '<span class="rx-badge warn">' + (g.recommendations.length ? 'Partially verified' : 'Recommendations unverified') + '</span>') +
-      (g.recommendations.length ? '<span class="rx-badge">' + g.recommendations.length + ' recommendations</span>' : '') + '</span></span><span class="rx-chev" aria-hidden="true"></span></button>' +
+      (g.recommendations.length ? '<span class="rx-badge">' + g.recommendations.length + (g.recommendations.length === 1 ? ' recommendation' : ' recommendations') + '</span>' : '') + '</span></span><span class="rx-chev" aria-hidden="true"></span></button>' +
       '<div class="rx-sbody" id="rg-' + g.id + '-b" hidden>' + body + '</div></article>';
   }
   app.addEventListener('click', function (e) {

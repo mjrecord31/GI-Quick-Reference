@@ -371,6 +371,77 @@ window.RESEARCH = {
           open: ["Whether any subgroup (for example a dilated dorsal duct) benefits.", "What to offer instead for unexplained recurrent pancreatitis."]
         }
       ]
+    },
+    cdi: {
+      intro: "How the evidence for C. difficile infection was built: from the epidemic NAP1 strain and the national burden, through diagnostic testing, to replacing metronidazole with vancomycin and fidaxomicin, and finally restoring the gut microbiome to prevent recurrence with fecal transplant, an anti-toxin antibody and approved microbiota products. Studies are flagged as practice-changing only when a current guideline recommendation that matches the finding could be verified from PubMed.",
+      themes: [
+        { id: "epi", label: "Epidemiology & diagnosis" },
+        { id: "tx",  label: "Treating the infection" },
+        { id: "fmt", label: "Fecal microbiota transplant" },
+        { id: "rec", label: "Preventing recurrence" }
+      ],
+      evolution: [
+        {
+          title: "An epidemic strain, a national burden and overdiagnosis",
+          studies: ["mcdonald-2005", "loo-2005", "lessa-2015", "polage-2015"],
+          text: "In 2005, two NEJM papers described a previously uncommon, fluoroquinolone-resistant strain (BI/NAP1) with binary toxin and a tcdC deletion causing outbreaks in US facilities (McDonald) and in 12 Quebec hospitals, where 30-day attributable mortality was 6.9% (Loo). US surveillance in 2011 estimated about 453,000 infections and 29,300 deaths (Lessa 2015). As molecular tests spread, Polage 2015 showed that hospitalized patients who were PCR-positive but toxin-negative had outcomes similar to patients without C. difficile, with no CDI-related complications."
+        },
+        {
+          title: "Retiring metronidazole",
+          studies: ["zar-2007", "johnson-2014"],
+          text: "In a double-blind trial stratified by severity, vancomycin and metronidazole cured mild disease similarly (98% vs 90%), but vancomycin was better in severe disease (97% vs 76%; Zar 2007). Two larger multinational trials then showed metronidazole was inferior to vancomycin overall (clinical success 72.7% vs 81.1%; Johnson 2014). Current guidance no longer uses metronidazole for non-fulminant infection."
+        },
+        {
+          title: "Fidaxomicin and fewer recurrences",
+          studies: ["louie-2011", "cornely-2012", "guery-2018"],
+          text: "Two phase 3 trials showed fidaxomicin was non-inferior to vancomycin for clinical cure (mITT 88.2% vs 85.8% and 87.7% vs 86.8%). In the first, recurrence was lower with fidaxomicin (15.4% vs 25.3%; Louie 2011). An extended-pulsed fidaxomicin regimen in hospitalized patients aged 60 and over then gave more sustained cures than standard vancomycin (70% vs 59%; EXTEND 2018)."
+        },
+        {
+          title: "Restoring the microbiome",
+          studies: ["vannood-2013", "kelly-2016", "wilcox-2017", "feuerstadt-2022", "khanna-2022"],
+          text: "Donor feces by nasoduodenal tube resolved recurrent infection in 81% after one infusion vs 31% with vancomycin (van Nood 2013), and a double-blind trial confirmed donor FMT beat the patient's own stool (90.9% vs 62.5%; Kelly 2016). A toxin B antibody, bezlotoxumab, lowered recurrence by about 10 percentage points in two trials (MODIFY 2017). Standardized microbiome products followed: oral purified Firmicutes spores (SER-109) cut recurrence from 40% to 12%, and a stool-derived enema (RBX2660) raised treatment success from about 58% to 71% on a Bayesian analysis."
+        }
+      ],
+      future: [
+        {
+          id: "earlier", status: "entering", title: "Microbiome therapy earlier in the course",
+          summary: "Microbiota-based therapy has been reserved for multiple recurrences. Newer guidance allows it earlier for patients at high risk.",
+          evidence: [
+            { text: "PUNCH CD3 (phase 3 RCT, adults with ≥1 recurrence): a single RBX2660 enema after antibiotics gave model-estimated treatment success of 70.6% vs 57.5% with placebo (posterior probability of superiority 0.991).", cite: "Drugs 2022;82(15):1527–1538", pmid: "36287379", doi: "10.1007/s40265-022-01797-x" },
+            { text: "AGA 2026 adult update: microbiota restoration may be considered after an initial infection or first recurrence in patients at high risk of further recurrence. AGA 2026 IBD update: offer microbiome-based therapies to patients with IBD after at least 1 recurrence.", cite: "Clin Gastroenterol Hepatol 2026;24(9):2359–2369", pmid: "42383946", doi: "10.1016/j.cgh.2026.05.007" }
+          ],
+          guideline: "AGA 2026 best practice advice 8 (adults) and 10 (IBD).",
+          open: ["How to define 'high risk' consistently.", "Cost and access compared with antibiotics alone."]
+        },
+        {
+          id: "consortia", status: "early", title: "Defined bacterial consortia",
+          summary: "Instead of whole stool, defined mixtures of a few commensal strains could give a standardized, donor-free product.",
+          evidence: [
+            { text: "Phase 2 dose-ranging RCT (79 adults at high risk of recurrence): high-dose VE303, 8 commensal Clostridia strains, reduced recurrence at 8 weeks to 13.8% vs 45.5% with placebo (P=.006). Low dose: 37.0%.", cite: "JAMA 2023;329(16):1356–1366", pmid: "37060545", doi: "10.1001/jama.2023.4314" }
+          ],
+          guideline: "No guideline recommendation for defined consortia; the authors state a phase 3 trial is needed.",
+          open: ["Phase 3 confirmation.", "Whether defined consortia work as well as donor-derived products."]
+        },
+        {
+          id: "vaccine", status: "open", title: "A vaccine to prevent the first episode",
+          summary: "A toxoid vaccine could protect older adults at increased risk before they ever get infected.",
+          evidence: [
+            { text: "CLOVER (phase 3, 17,535 adults ≥50 at increased risk): the primary endpoint was not met (vaccine efficacy 31.0%, 96.4% CI −38.7% to 66.6%). Among those infected, none of the vaccine group vs 11 placebo recipients needed CDI-related medical attention (post hoc).", cite: "Clin Infect Dis 2024;79(6):1503–1511", pmid: "39180325", doi: "10.1093/cid/ciae410" },
+            { text: "Phase 1 trial of a different, adjuvanted toxin A/B candidate: immunogenicity was substantially higher with the AS01 adjuvant, with an acceptable safety profile.", cite: "J Infect Dis 2025;231(3):e511–e520", pmid: "39447053", doi: "10.1093/infdis/jiae466" }
+          ],
+          guideline: "No guideline recommends a C. difficile vaccine.",
+          open: ["Whether preventing severe disease rather than any infection is the right goal.", "Which populations have enough risk to benefit."]
+        },
+        {
+          id: "protect", status: "early", title: "Protecting the microbiome during antibiotics",
+          summary: "Rather than treating C. difficile after the microbiome is damaged, an oral enzyme could inactivate antibiotic in the gut before it does harm.",
+          evidence: [
+            { text: "Phase 2b RCT (413 patients on IV ceftriaxone): ribaxamase, an oral β-lactamase, reduced C. difficile infection (1.0% vs 3.4%; one-sided p=0.045). More deaths occurred with ribaxamase (11 vs 5), mostly cardiac; the authors attributed this to underlying health.", cite: "Lancet Infect Dis 2019;19(5):487–496", pmid: "30885591", doi: "10.1016/S1473-3099(18)30731-X" }
+          ],
+          guideline: "Guidelines advise against oral vancomycin prophylaxis during systemic antibiotics in general (AGA 2026); ribaxamase is not addressed.",
+          open: ["The death imbalance needs explanation in larger trials.", "Whether it works with antibiotics other than ceftriaxone."]
+        }
+      ]
     }
   },
 
@@ -1672,6 +1743,320 @@ window.RESEARCH = {
       keywords: "WATERFALL aggressive moderate fluid resuscitation lactated Ringer's fluid overload acute pancreatitis",
       related: [{ id: "wu-2011", rel: "Which fluid" }, { id: "bakker-2014", rel: "Feeding" }],
       verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "mcdonald-2005", topic: "cdi", theme: "epi", year: 2005,
+      title: "An epidemic, toxin gene-variant strain of Clostridium difficile",
+      acronym: "", short: "NAP1 strain (McDonald)", authors: "McDonald LC, Killgore GE, Thompson A, et al.",
+      journal: "N Engl J Med", citation: "N Engl J Med 2005;353(23):2433–41",
+      pmid: "16322603", doi: "10.1056/NEJMoa051590",
+      design: "obs", landmark: true, practiceChanging: false, pcBasis: "",
+      question: "Is a new, more virulent or resistant strain behind rising C. difficile disease in the US?",
+      population: "187 isolates from 8 US healthcare facilities in 6 states with outbreaks (2000–2003), compared with >6000 historic isolates.",
+      n: "187 isolates", intervention: "Molecular typing (REA, PFGE, toxinotyping), binary toxin and tcdC testing", comparator: "Historic isolate database",
+      findings: [
+        { text: "One strain (REA group BI, PFGE type NAP1) was found at all 8 facilities and made up at least half the isolates at 5.", endpoint: "primary" },
+        { text: "BI/NAP1 isolates carried binary toxin CDT and an 18-bp tcdC deletion. All current, but no historic, BI/NAP1 isolates were resistant to gatifloxacin and moxifloxacin.", endpoint: "secondary" }
+      ],
+      significance: "Identified the BI/NAP1/027 strain behind geographically dispersed outbreaks.",
+      impact: "Shaped surveillance, infection control and the link between fluoroquinolone use and C. difficile.",
+      limitations: "Isolates from outbreak facilities only; laboratory study without clinical outcomes.",
+      keywords: "NAP1 BI 027 ribotype epidemic strain binary toxin tcdC fluoroquinolone resistance outbreak",
+      related: [{ id: "loo-2005", rel: "Quebec outbreak" }, { id: "lessa-2015", rel: "National burden" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "loo-2005", topic: "cdi", theme: "epi", year: 2005,
+      title: "A predominantly clonal multi-institutional outbreak of Clostridium difficile-associated diarrhea with high morbidity and mortality",
+      acronym: "", short: "Quebec outbreak (Loo)", authors: "Loo VG, Poirier L, Miller MA, et al.",
+      journal: "N Engl J Med", citation: "N Engl J Med 2005;353(23):2442–9",
+      pmid: "16322602", doi: "10.1056/NEJMoa051639",
+      design: "cohort", landmark: true, practiceChanging: false, pcBasis: "",
+      question: "How common and how deadly was the 2004 Quebec C. difficile outbreak, and what drove it?",
+      population: "Nosocomial C. difficile diarrhea at 12 Quebec hospitals in 2004, with a case-control study of risk factors.",
+      n: "1703 patients (1719 episodes)", intervention: "Prospective surveillance; strain typing", comparator: "Matched controls",
+      findings: [
+        { text: "Incidence 22.5 per 1000 admissions; 30-day attributable mortality 6.9%.", endpoint: "primary" },
+        { text: "Risk factors: fluoroquinolones (OR 3.9) and cephalosporins (OR 3.8).", endpoint: "secondary" },
+        { text: "A fluoroquinolone-resistant strain with binary toxin and tcdC deletion made up 82.2% of typed isolates.", endpoint: "other" }
+      ],
+      significance: "Showed the clinical toll of the new strain and tied it to fluoroquinolone and cephalosporin use.",
+      impact: "Reinforced antibiotic stewardship as C. difficile prevention.",
+      limitations: "Single province during an outbreak. A correction was published.",
+      keywords: "Quebec outbreak nosocomial attributable mortality fluoroquinolones cephalosporins NAP1 binary toxin",
+      related: [{ id: "mcdonald-2005", rel: "Strain characterization" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "A correction was published (NEJM 2006;354(20):2200)." }
+    },
+    {
+      id: "zar-2007", topic: "cdi", theme: "tx", year: 2007,
+      title: "A comparison of vancomycin and metronidazole for the treatment of Clostridium difficile-associated diarrhea, stratified by disease severity",
+      acronym: "", short: "Zar vanc vs metro", authors: "Zar FA, Bakkanagari SR, Moorthi KM, et al.",
+      journal: "Clin Infect Dis", citation: "Clin Infect Dis 2007;45(3):302–7",
+      pmid: "17599306", doi: "10.1086/519265",
+      design: "rct", landmark: true, practiceChanging: true,
+      pcBasis: "AGA 2026: vancomycin (or preferably fidaxomicin) for non-fulminant infection; metronidazole should not be used outside fulminant disease.",
+      question: "Is vancomycin or metronidazole better for mild or severe C. difficile diarrhea?",
+      population: "Patients with C. difficile-associated diarrhea, stratified as mild or severe (1994–2002).",
+      n: "172 enrolled; 150 completed", intervention: "Oral vancomycin 125 mg four times daily for 10 days", comparator: "Oral metronidazole 250 mg four times daily for 10 days",
+      findings: [
+        { text: "Mild disease: cure 98% with vancomycin vs 90% with metronidazole (P=.36).", endpoint: "primary" },
+        { text: "Severe disease: cure 97% vs 76% (P=.02).", endpoint: "primary" },
+        { text: "Recurrence 14% with vancomycin vs 15% with metronidazole.", endpoint: "secondary" }
+      ],
+      significance: "First double-blind, placebo-controlled comparison; vancomycin was superior in severe disease.",
+      impact: "Vancomycin became standard for severe disease, a step toward abandoning metronidazole.",
+      limitations: "Single center over 8 years; 22 of 172 did not complete the trial.",
+      keywords: "vancomycin metronidazole severity mild severe CDAD randomized double-blind",
+      related: [{ id: "johnson-2014", rel: "Larger trials" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "louie-2011", topic: "cdi", theme: "tx", year: 2011,
+      title: "Fidaxomicin versus vancomycin for Clostridium difficile infection",
+      acronym: "", short: "Louie fidaxomicin", authors: "Louie TJ, Miller MA, Mullane KM, et al.",
+      journal: "N Engl J Med", citation: "N Engl J Med 2011;364(5):422–31",
+      pmid: "21288078", doi: "10.1056/NEJMoa0910812",
+      design: "rct", landmark: true, practiceChanging: true,
+      pcBasis: "AGA 2026 favors fidaxomicin as first-line therapy for non-fulminant infection given lower recurrence rates; ESCMID 2021 prefers fidaxomicin for initial infection when available.",
+      question: "Is fidaxomicin as effective and safe as vancomycin?",
+      population: "Adults with acute toxin-positive C. difficile infection.",
+      n: "629 enrolled; 548 per protocol", intervention: "Fidaxomicin 200 mg twice daily for 10 days", comparator: "Vancomycin 125 mg four times daily for 10 days",
+      findings: [
+        { text: "Clinical cure non-inferior: 88.2% vs 85.8% (mITT); 92.1% vs 89.8% (per protocol).", endpoint: "primary" },
+        { text: "Recurrence: 15.4% vs 25.3% (mITT, P=0.005).", endpoint: "secondary" },
+        { text: "The lower recurrence rate was seen with non-NAP1 strains. Adverse events were similar.", endpoint: "other" }
+      ],
+      significance: "Fidaxomicin matched vancomycin for cure and reduced recurrence.",
+      impact: "Fidaxomicin is now favored for first-line treatment where available.",
+      limitations: "Industry-funded; no recurrence benefit with NAP1 strains.",
+      keywords: "fidaxomicin vancomycin recurrence clinical cure phase 3 NAP1",
+      related: [{ id: "cornely-2012", rel: "Second phase 3 trial" }, { id: "guery-2018", rel: "Extended-pulsed regimen" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "cornely-2012", topic: "cdi", theme: "tx", year: 2012,
+      title: "Fidaxomicin versus vancomycin for infection with Clostridium difficile in Europe, Canada, and the USA: a double-blind, non-inferiority, randomised controlled trial",
+      acronym: "", short: "Cornely fidaxomicin", authors: "Cornely OA, Crook DW, Esposito R, et al.",
+      journal: "Lancet Infect Dis", citation: "Lancet Infect Dis 2012;12(4):281–9",
+      pmid: "22321770", doi: "10.1016/S1473-3099(11)70374-7",
+      design: "rct", landmark: true, practiceChanging: true,
+      pcBasis: "AGA 2026 favors fidaxomicin as first-line therapy for non-fulminant infection; ESCMID 2021 prefers fidaxomicin for initial infection when available.",
+      question: "Is fidaxomicin non-inferior to vancomycin in Europe, Canada and the USA?",
+      population: "Patients ≥16 years with acute toxin-positive infection at 86 sites.",
+      n: "535 enrolled; 509 mITT", intervention: "Fidaxomicin 200 mg every 12 h for 10 days", comparator: "Vancomycin 125 mg every 6 h for 10 days",
+      findings: [
+        { text: "Clinical cure (per protocol): 91.7% vs 90.6%, meeting non-inferiority; mITT 87.7% vs 86.8%.", endpoint: "primary" },
+        { text: "With concomitant antibiotics for other infections, cure was higher with fidaxomicin (90.2% vs 73.3%; p=0.031).", endpoint: "secondary" },
+        { text: "Adverse events did not differ; deaths 7.6% vs 6.5%.", endpoint: "other" }
+      ],
+      significance: "Confirmed the first phase 3 trial in a second, largely European population.",
+      impact: "Together with Louie 2011, supported fidaxomicin approval and guideline adoption.",
+      limitations: "Industry-funded; recurrence results are not in the abstract.",
+      keywords: "fidaxomicin vancomycin non-inferiority Europe Canada concomitant antibiotics",
+      related: [{ id: "louie-2011", rel: "First phase 3 trial" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "vannood-2013", topic: "cdi", theme: "fmt", year: 2013,
+      title: "Duodenal infusion of donor feces for recurrent Clostridium difficile",
+      acronym: "", short: "van Nood FMT", authors: "van Nood E, Vrieze A, Nieuwdorp M, et al.",
+      journal: "N Engl J Med", citation: "N Engl J Med 2013;368(5):407–15",
+      pmid: "23323867", doi: "10.1056/NEJMoa1205037",
+      design: "rct", landmark: true, practiceChanging: true,
+      pcBasis: "AGA 2026 advises offering fecal microbiota-based therapies, including conventional FMT, after treatment of a second recurrence; AGA 2024 suggests select use after standard antibiotics in immunocompetent adults.",
+      question: "Is donor feces infusion better than vancomycin for recurrent C. difficile?",
+      population: "Patients with recurrent C. difficile infection.",
+      n: "42 (16 FMT, 13 vancomycin, 13 vancomycin with bowel lavage); stopped at interim analysis", intervention: "Short vancomycin course, bowel lavage, then donor feces by nasoduodenal tube", comparator: "Standard vancomycin, with or without bowel lavage",
+      findings: [
+        { text: "Resolution without relapse at 10 weeks: 81% (13/16) after one infusion vs 31% with vancomycin and 23% with vancomycin plus lavage (P<0.001).", endpoint: "primary" },
+        { text: "2 of the 3 remaining patients resolved after a second infusion from another donor.", endpoint: "secondary" },
+        { text: "Fecal bacterial diversity increased to resemble healthy donors.", endpoint: "other" }
+      ],
+      significance: "First randomized trial of FMT; stopped early because it worked so much better.",
+      impact: "Moved FMT from case series into mainstream care for recurrent infection.",
+      limitations: "Small, open-label and stopped early.",
+      keywords: "fecal microbiota transplantation FMT donor feces nasoduodenal recurrent C difficile vancomycin",
+      related: [{ id: "kelly-2016", rel: "Double-blind FMT trial" }, { id: "feuerstadt-2022", rel: "Standardized spore product" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "johnson-2014", topic: "cdi", theme: "tx", year: 2014,
+      title: "Vancomycin, metronidazole, or tolevamer for Clostridium difficile infection: results from two multinational, randomized, controlled trials",
+      acronym: "", short: "Johnson vanc vs metro", authors: "Johnson S, Louie TJ, Gerding DN, et al.",
+      journal: "Clin Infect Dis", citation: "Clin Infect Dis 2014;59(3):345–54",
+      pmid: "24799326", doi: "10.1093/cid/ciu313",
+      design: "rct", landmark: true, practiceChanging: true,
+      pcBasis: "AGA 2026: metronidazole should not be used outside fulminant disease; ESCMID 2021 no longer recommends metronidazole when fidaxomicin or vancomycin are available.",
+      question: "How do tolevamer, vancomycin and metronidazole compare?",
+      population: "Patients with C. difficile infection in two multinational trials (pooled).",
+      n: "1118 (563 tolevamer, 289 metronidazole, 266 vancomycin)", intervention: "Vancomycin 125 mg every 6 h for 10 days", comparator: "Metronidazole 375 mg every 6 h; tolevamer (toxin-binding polymer)",
+      findings: [
+        { text: "Clinical success: vancomycin 81.1%, metronidazole 72.7% (metronidazole inferior, P=.02), tolevamer 44.2% (inferior to both, P<.001).", endpoint: "primary" },
+        { text: "Severe infection: 78.5% with vancomycin vs 66.3% with metronidazole (P=.059).", endpoint: "secondary" }
+      ],
+      significance: "The largest randomized evidence that metronidazole is inferior to vancomycin.",
+      impact: "Contributed to removing metronidazole as first-line treatment.",
+      limitations: "Designed to test tolevamer; vancomycin vs metronidazole was a secondary comparison.",
+      keywords: "vancomycin metronidazole tolevamer clinical success multinational pooled",
+      related: [{ id: "zar-2007", rel: "Earlier trial by severity" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "lessa-2015", topic: "cdi", theme: "epi", year: 2015,
+      title: "Burden of Clostridium difficile infection in the United States",
+      acronym: "", short: "US burden (Lessa)", authors: "Lessa FC, Mu Y, Bamberg WM, et al.",
+      journal: "N Engl J Med", citation: "N Engl J Med 2015;372(9):825–34",
+      pmid: "25714160", doi: "10.1056/NEJMoa1408913",
+      design: "obs", landmark: true, practiceChanging: false, pcBasis: "",
+      question: "How many C. difficile infections, recurrences and deaths occur in the US?",
+      population: "Active population- and laboratory-based surveillance in 10 US areas in 2011.",
+      n: "15,461 cases", intervention: "Surveillance with national modeling", comparator: "None",
+      findings: [
+        { text: "Estimated 453,000 infections (95% CI 397,100–508,500), 83,000 first recurrences and 29,300 deaths within 30 days in 2011.", endpoint: "primary" },
+        { text: "65.8% were health care-associated, but only 24.2% began in hospital. Incidence was higher in people ≥65 (rate ratio 8.65).", endpoint: "secondary" },
+        { text: "NAP1 was more common in health care-associated than community-associated cases (30.7% vs 18.8%).", endpoint: "other" }
+      ],
+      significance: "Quantified C. difficile as a major national health burden, much of it outside hospitals.",
+      impact: "Underpins prevention targets and stewardship programs.",
+      limitations: "Cases defined by toxin or molecular tests, which may include colonization.",
+      keywords: "burden incidence United States surveillance recurrence deaths community-associated health care-associated",
+      related: [{ id: "polage-2015", rel: "Overdiagnosis with molecular tests" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "polage-2015", topic: "cdi", theme: "epi", year: 2015,
+      title: "Overdiagnosis of Clostridium difficile infection in the molecular test era",
+      acronym: "", short: "Polage toxin vs PCR", authors: "Polage CR, Gyorke CE, Kennedy MA, et al.",
+      journal: "JAMA Intern Med", citation: "JAMA Intern Med 2015;175(11):1792–801",
+      pmid: "26348734", doi: "10.1001/jamainternmed.2015.4114",
+      design: "cohort", landmark: true, practiceChanging: true,
+      pcBasis: "AGA 2026 prefers multistep testing for the best diagnostic accuracy; AGA 2026 IBD update recommends a multistep toxin-based assay.",
+      question: "Do PCR-positive, toxin-negative patients need treatment?",
+      population: "Hospitalized adults tested ≥72 hours after admission at one academic center (2010–2012).",
+      n: "1416", intervention: "Toxin immunoassay and PCR (PCR not reported clinically)", comparator: "Toxin-positive and test-negative groups",
+      findings: [
+        { text: "21% were PCR-positive, but only 44.7% of these had detectable toxin.", endpoint: "primary" },
+        { text: "No CDI complications in toxin-negative/PCR-positive patients vs 7.6% in toxin-positive patients (P<.001); CDI-related deaths 0.6% vs 8.4%.", endpoint: "secondary" },
+        { text: "Diarrhea lasted a median 2 days in toxin-negative/PCR-positive patients, similar to PCR-negative patients.", endpoint: "other" }
+      ],
+      significance: "Showed that PCR alone overdiagnoses infection by detecting colonization.",
+      impact: "Supports multistep, toxin-based testing.",
+      limitations: "Single center; hospital-onset testing only.",
+      keywords: "overdiagnosis PCR toxin immunoassay molecular testing colonization multistep testing",
+      related: [{ id: "lessa-2015", rel: "Burden estimates" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "kelly-2016", topic: "cdi", theme: "fmt", year: 2016,
+      title: "Effect of fecal microbiota transplantation on recurrence in multiply recurrent Clostridium difficile infection: a randomized trial",
+      acronym: "", short: "Kelly donor vs autologous FMT", authors: "Kelly CR, Khoruts A, Staley C, et al.",
+      journal: "Ann Intern Med", citation: "Ann Intern Med 2016;165(9):609–616",
+      pmid: "27547925", doi: "10.7326/M16-0271",
+      design: "rct", landmark: true, practiceChanging: true,
+      pcBasis: "AGA 2026 advises offering fecal microbiota-based therapies, including conventional FMT, after treatment of a second recurrence.",
+      question: "Is donor FMT better than the patient's own stool in a double-blind trial?",
+      population: "Patients with ≥3 recurrences after a full vancomycin course, at 2 academic centers.",
+      n: "46 (22 donor, 24 autologous)", intervention: "Donor FMT by colonoscopy", comparator: "Autologous (own stool) FMT",
+      findings: [
+        { text: "Clinical cure at 8 weeks: 90.9% donor vs 62.5% autologous (P=0.042).", endpoint: "primary" },
+        { text: "All 9 patients who recurred after autologous FMT were cured by later donor FMT. No serious adverse events related to FMT.", endpoint: "secondary" }
+      ],
+      significance: "A double-blind randomized trial of FMT, using the patient's own stool as the control; earlier evidence was case series and open-label trials.",
+      impact: "Strengthened the evidence base for FMT in multiply recurrent infection.",
+      limitations: "Excluded immunocompromised patients and those aged 75 or older; autologous cure varied by site.",
+      keywords: "FMT donor autologous colonoscopy multiply recurrent double-blind",
+      related: [{ id: "vannood-2013", rel: "First FMT RCT" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "wilcox-2017", topic: "cdi", theme: "rec", year: 2017,
+      title: "Bezlotoxumab for prevention of recurrent Clostridium difficile infection",
+      acronym: "MODIFY I/II", short: "MODIFY", authors: "Wilcox MH, Gerding DN, Poxton IR, et al.",
+      journal: "N Engl J Med", citation: "N Engl J Med 2017;376(4):305–317",
+      pmid: "28121498", doi: "10.1056/NEJMoa1602615",
+      design: "rct", landmark: true, practiceChanging: true,
+      pcBasis: "ESCMID 2021 prefers FMT or bezlotoxumab with standard antibiotics for a second or further recurrence, and recommends bezlotoxumab for a first recurrence when fidaxomicin treated the initial episode.",
+      question: "Do monoclonal antibodies against C. difficile toxins prevent recurrence?",
+      population: "Adults on standard antibiotics for primary or recurrent infection.",
+      n: "2655 (two trials)", intervention: "Bezlotoxumab 10 mg/kg (anti-toxin B), alone or with actoxumab", comparator: "Placebo infusion",
+      findings: [
+        { text: "Recurrence within 12 weeks: 17% vs 28% (MODIFY I) and 16% vs 26% (MODIFY II) with bezlotoxumab vs placebo (both P<0.001).", endpoint: "primary" },
+        { text: "Sustained cure 64% with bezlotoxumab vs 54% with placebo. Adding actoxumab did not improve efficacy.", endpoint: "secondary" },
+        { text: "Adverse event rates similar to placebo.", endpoint: "other" }
+      ],
+      significance: "First non-antibiotic, non-microbiome therapy shown to prevent recurrence.",
+      impact: "Bezlotoxumab entered ESCMID 2021 guidance; the IDSA/SHEA 2021 focused update also addressed it.",
+      limitations: "Industry-funded; did not improve initial cure. Not addressed in the AGA 2026 abstract.",
+      keywords: "bezlotoxumab actoxumab monoclonal antibody toxin B recurrence MODIFY",
+      related: [{ id: "feuerstadt-2022", rel: "Microbiome product" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "guery-2018", topic: "cdi", theme: "tx", year: 2018,
+      title: "Extended-pulsed fidaxomicin versus vancomycin for Clostridium difficile infection in patients 60 years and older (EXTEND): a randomised, controlled, open-label, phase 3b/4 trial",
+      acronym: "EXTEND", short: "EXTEND", authors: "Guery B, Menichetti F, Anttila VJ, et al.",
+      journal: "Lancet Infect Dis", citation: "Lancet Infect Dis 2018;18(3):296–307",
+      pmid: "29273269", doi: "10.1016/S1473-3099(17)30751-X",
+      design: "rct", landmark: true, practiceChanging: false, pcBasis: "",
+      question: "Does extended-pulsed fidaxomicin give more sustained cures than standard vancomycin in older inpatients?",
+      population: "Hospitalized adults ≥60 years at 86 European hospitals.",
+      n: "364 randomized; 356 analyzed", intervention: "Fidaxomicin 200 mg twice daily days 1–5, then once on alternate days to day 25", comparator: "Vancomycin 125 mg four times daily for 10 days",
+      findings: [
+        { text: "Sustained cure 30 days after treatment: 70% vs 59% (difference 11%, 95% CI 1.0–20.7; p=0.030).", endpoint: "primary" },
+        { text: "Treatment-emergent adverse events 67% vs 71%.", endpoint: "other" }
+      ],
+      significance: "An extended-pulsed regimen improved sustained cure in a high-risk older population.",
+      impact: "Introduced extended-pulsed dosing as an option to reduce recurrence.",
+      limitations: "Open-label; different follow-up timing for the two arms (day 55 vs day 40).",
+      keywords: "EXTEND extended-pulsed fidaxomicin vancomycin older adults sustained cure",
+      related: [{ id: "louie-2011", rel: "Standard fidaxomicin" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "feuerstadt-2022", topic: "cdi", theme: "rec", year: 2022,
+      title: "SER-109, an oral microbiome therapy for recurrent Clostridioides difficile infection",
+      acronym: "ECOSPOR III", short: "ECOSPOR III (SER-109)", authors: "Feuerstadt P, Louie TJ, Lashner B, et al.",
+      journal: "N Engl J Med", citation: "N Engl J Med 2022;386(3):220–229",
+      pmid: "35045228", doi: "10.1056/NEJMoa2106516",
+      design: "rct", landmark: true, practiceChanging: true,
+      pcBasis: "AGA 2024 suggests select use of fecal microbiota-based therapies after standard antibiotics to prevent recurrence in immunocompetent adults; AGA 2026 advises offering them after a second recurrence.",
+      question: "Does an oral capsule of purified Firmicutes spores prevent recurrence?",
+      population: "Patients with ≥3 episodes (including the qualifying one) whose symptoms resolved on standard antibiotics.",
+      n: "182", intervention: "SER-109, 4 capsules daily for 3 days", comparator: "Placebo",
+      findings: [
+        { text: "Recurrence up to 8 weeks: 12% vs 40% (RR 0.32, 95% CI 0.18–0.58; P<0.001).", endpoint: "primary" },
+        { text: "Benefit held across age strata and after vancomycin (RR 0.41) or fidaxomicin (RR 0.09).", endpoint: "secondary" },
+        { text: "Adverse events, mostly mild gastrointestinal, were similar to placebo.", endpoint: "other" }
+      ],
+      significance: "Showed that a purified, oral spore product can work like FMT without whole stool.",
+      impact: "Part of the shift to standardized, regulated microbiome therapeutics.",
+      limitations: "Industry-funded; 8-week primary endpoint.",
+      keywords: "SER-109 Firmicutes spores oral microbiome therapy ECOSPOR recurrence capsules",
+      related: [{ id: "khanna-2022", rel: "Stool-derived enema product" }, { id: "vannood-2013", rel: "Conventional FMT" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "khanna-2022", topic: "cdi", theme: "rec", year: 2022,
+      title: "Efficacy and safety of RBX2660 in PUNCH CD3, a phase III, randomized, double-blind, placebo-controlled trial with a Bayesian primary analysis for the prevention of recurrent Clostridioides difficile infection",
+      acronym: "PUNCH CD3", short: "PUNCH CD3 (RBX2660)", authors: "Khanna S, Assi M, Lee C, et al.",
+      journal: "Drugs", citation: "Drugs 2022;82(15):1527–1538",
+      pmid: "36287379", doi: "10.1007/s40265-022-01797-x",
+      design: "rct", landmark: true, practiceChanging: true,
+      pcBasis: "AGA 2024 suggests select use of fecal microbiota-based therapies after standard antibiotics to prevent recurrence in immunocompetent adults.",
+      question: "Does a single enema of a stool-derived microbial consortium prevent recurrence?",
+      population: "Adults with ≥1 recurrence treated with standard antibiotics.",
+      n: "289 randomized; 267 treated (180 RBX2660, 87 placebo)", intervention: "Single RBX2660 enema", comparator: "Placebo enema",
+      findings: [
+        { text: "Model-estimated treatment success at 8 weeks: 70.6% vs 57.5% (treatment effect 13.1%; posterior probability of superiority 0.991).", endpoint: "primary" },
+        { text: "More than 90% of responders stayed free of recurrence through 6 months in both groups.", endpoint: "secondary" },
+        { text: "More treatment-emergent adverse events with RBX2660, mostly mild gastrointestinal.", endpoint: "other" }
+      ],
+      significance: "Phase 3 evidence for a standardized stool-derived product given after the first recurrence.",
+      impact: "Part of the move to regulated microbiota products earlier in the disease course.",
+      limitations: "Bayesian analysis borrowing phase 2b data; high placebo response. A correction was published.",
+      keywords: "RBX2660 PUNCH CD3 live biotherapeutic enema microbiota recurrence Bayesian",
+      related: [{ id: "feuerstadt-2022", rel: "Oral spore product" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "Correction: PMID 36342618." }
     }
   ],
 
@@ -2300,6 +2685,155 @@ window.RESEARCH = {
       citation: "IAP/APA. Pancreatology 2013;13(4 Suppl 2):e1–15",
       pmid: "24054878", doi: "10.1016/j.pan.2013.07.063", lastVerified: "2026-12-17",
       verification: { status: "partial", note: "Bibliographic record and abstract verified in PubMed." }
+    },
+    {
+      id: "aga-cdi-2026", topic: "cdi",
+      title: "AGA Clinical Practice Update on management of Clostridioides difficile infection in adults: expert review",
+      org: "American Gastroenterological Association (AGA)", region: "United States", year: 2026, lastUpdate: "2026",
+      status: "current", supersededBy: "",
+      scope: "Prevention, diagnosis, severity, first-line treatment, recurrence, microbiota-based therapy, fulminant infection, PPIs and antibiotic counseling in adults.",
+      grading: "Expert review with 14 best practice advice statements; no formal evidence or strength ratings.",
+      recommendations: [
+        { text: "Prevent spread with barrier protection and EPA-approved sporicidal disinfection; counsel patients on handwashing and home disinfection.", strength: "Best practice advice 1", quality: "Expert review" },
+        { text: "Diagnose on compatible symptoms plus testing; multistep testing preferred. Treat discordant results if clinical suspicion is high.", strength: "Best practice advice 2", quality: "Expert review" },
+        { text: "Classify inpatients as nonsevere, severe (WBC >15,000/µL and/or creatinine >1.5× baseline) or fulminant (shock, ileus or megacolon).", strength: "Best practice advice 3", quality: "Expert review" },
+        { text: "Fidaxomicin 200 mg twice daily for 10 days favored first line; oral vancomycin 125 mg four times daily for 10 days acceptable. No metronidazole outside fulminant disease.", strength: "Best practice advice 4", quality: "Expert review" },
+        { text: "No bile acid binders as monotherapy or with vancomycin or fidaxomicin; no routine test of cure.", strength: "Best practice advice 5–6", quality: "Expert review" },
+        { text: "First recurrence within 8 weeks: tapering vancomycin or fidaxomicin, with a recurrence risk assessment and consideration of microbiota restoration.", strength: "Best practice advice 7", quality: "Expert review" },
+        { text: "Offer fecal microbiota-based therapy (approved products or conventional FMT) after a second recurrence; consider earlier if high risk or the episode was particularly severe.", strength: "Best practice advice 8", quality: "Expert review" },
+        { text: "Low-dose suppressive vancomycin (125 mg daily) may be considered for multiple recurrences when microbiota-based therapy is not an option.", strength: "Best practice advice 9", quality: "Expert review" },
+        { text: "Fulminant infection: multidisciplinary team; oral or enteral vancomycin 500 mg every 6 h plus IV metronidazole 500 mg every 8 h, adding rectal vancomycin if ileus. Consider multi-dose FMT by lower endoscopy.", strength: "Best practice advice 10–11", quality: "Expert review" },
+        { text: "No prophylactic vancomycin during systemic antibiotics and no probiotics for prevention; continue PPIs only if there is a legitimate indication; avoid unnecessary antibiotics.", strength: "Best practice advice 12–14", quality: "Expert review" }
+      ],
+      recNote: "Paraphrased from the 14 best practice advice statements in the abstract; closely related items share a row.",
+      citation: "Fischer M, Vaughn BP, Peery AF, et al. Clin Gastroenterol Hepatol 2026;24(9):2359–2369",
+      pmid: "42383946", doi: "10.1016/j.cgh.2026.05.007", lastVerified: "2026-12-17",
+      verification: { status: "verified", note: "Checked against the PubMed record and abstract." }
+    },
+    {
+      id: "aga-cdi-ibd-2026", topic: "cdi", alsoTopics: ["ibd"],
+      title: "AGA Clinical Practice Update on management of Clostridioides difficile infection in inflammatory bowel disease: expert review",
+      org: "American Gastroenterological Association (AGA)", region: "United States", year: 2026, lastUpdate: "2026",
+      status: "current", supersededBy: "",
+      scope: "Diagnosis and treatment of C. difficile in patients with IBD, including how to handle IBD therapy during infection.",
+      grading: "Expert review with 12 best practice advice statements; no formal evidence or strength ratings.",
+      recommendations: [
+        { text: "Exclude C. difficile in IBD with new or worsening diarrhea (especially colonic disease), including after ileostomy or ileal pouch; use a multistep toxin-based assay; retest if diarrhea returns after treatment.", strength: "Best practice advice 1–3", quality: "Expert review" },
+        { text: "First episode: fidaxomicin preferred, vancomycin if fidaxomicin is unavailable or cost-prohibitive; no metronidazole.", strength: "Best practice advice 4", quality: "Expert review" },
+        { text: "Strongly consider admission for severe colitis or systemic toxicity.", strength: "Best practice advice 5", quality: "Expert review" },
+        { text: "No IBD drug class carries a differential C. difficile risk; continue needed immunosuppression during infection, and steroids can be used if necessary.", strength: "Best practice advice 6–7", quality: "Expert review" },
+        { text: "If symptoms persist 48–72 h after starting treatment, consider endoscopy to assess IBD activity and exclude cytomegalovirus.", strength: "Best practice advice 8", quality: "Expert review" },
+        { text: "Offer microbiome-based therapies after at least 1 recurrence; no probiotics for prevention; oral vancomycin prophylaxis may be considered during systemic antibiotics in patients with prior infection.", strength: "Best practice advice 10–12", quality: "Expert review" }
+      ],
+      recNote: "Paraphrased from the 12 best practice advice statements in the abstract; advice 9 (loperamide once inflammation and infection are improving) is not shown.",
+      citation: "Khanna S, Allegretti JR, Hashash JG, et al. Gastroenterology 2026;171(1):184–192",
+      pmid: "42138670", doi: "10.1053/j.gastro.2026.03.008", lastVerified: "2026-12-17",
+      verification: { status: "verified", note: "Checked against the PubMed record and abstract." }
+    },
+    {
+      id: "asid-cdi-2025", topic: "cdi",
+      title: "Australasian Society of Infectious Diseases updated guidelines for the management of Clostridioides difficile infection in adults and children in Australia and New Zealand",
+      org: "Australasian Society of Infectious Diseases (ASID)", region: "Australia and New Zealand", year: 2025, lastUpdate: "March 2025",
+      status: "current", supersededBy: "",
+      scope: "Management of C. difficile infection in adults and children; updates the 2016 Australasian guidelines.",
+      grading: "Not stated in the abstract.",
+      recommendations: [
+        { text: "Oral vancomycin replaces oral metronidazole for initial infection; fidaxomicin and fecal microbiota transplant have an emerging role.", strength: "Key change (strength not stated in abstract)", quality: "Not stated in abstract" }
+      ],
+      recNote: "Only the key change stated in the abstract is shown. Full recommendations are in the full text.",
+      citation: "Longhitano A, Roder C, Blackmore T, et al. Intern Med J 2025;55(3):503–513",
+      pmid: "40035163", doi: "10.1111/imj.16638", lastVerified: "2026-12-17",
+      verification: { status: "partial", note: "Bibliographic record and abstract verified in PubMed; only the headline change is reproduced." }
+    },
+    {
+      id: "bsg-fmt-2024", topic: "cdi",
+      title: "Faecal microbiota transplant for recurrent or refractory Clostridioides difficile infection and other potential indications: second edition of joint BSG and HIS guidelines",
+      org: "British Society of Gastroenterology (BSG) and Healthcare Infection Society (HIS)", region: "United Kingdom", year: 2024, lastUpdate: "June 2024",
+      status: "current", supersededBy: "",
+      scope: "FMT for C. difficile (timing, encapsulated FMT, donor screening) and other indications, compassionate use and the wider microbiome-therapeutics landscape.",
+      grading: "NICE-accredited methodology; recommendations, good practice points and recommendations against certain practices.",
+      recommendations: [],
+      recNote: "The abstract describes focus areas but not the recommendation text. Not reproduced: unverified on this site. Also published in J Hosp Infect (PMID 38609760).",
+      citation: "Mullish BH, Merrick B, Quraishi MN, et al. Gut 2024;73(7):1052–1075",
+      pmid: "38609165", doi: "10.1136/gutjnl-2023-331550", lastVerified: "2026-12-17",
+      verification: { status: "partial", note: "Bibliographic record and abstract verified in PubMed." }
+    },
+    {
+      id: "aga-fmt-2024", topic: "cdi",
+      title: "AGA Clinical Practice Guideline on fecal microbiota-based therapies for select gastrointestinal diseases",
+      org: "American Gastroenterological Association (AGA)", region: "United States", year: 2024, lastUpdate: "2024",
+      status: "current", supersededBy: "",
+      scope: "Conventional FMT and FDA-approved fecal microbiota products in recurrent and severe or fulminant C. difficile, IBD (including pouchitis) and IBS.",
+      grading: "GRADE with the Evidence-to-Decision framework; 7 recommendations.",
+      recommendations: [
+        { text: "Immunocompetent adults with recurrent infection: select use of fecal microbiota-based therapies after standard antibiotics to prevent recurrence.", strength: "Suggests (conditional)", quality: "Not stated in abstract" },
+        { text: "Mildly or moderately immunocompromised adults with recurrent infection: select use of conventional FMT.", strength: "Suggests (conditional)", quality: "Not stated in abstract" },
+        { text: "Severely immunocompromised adults: against any fecal microbiota-based therapy to prevent recurrence.", strength: "Suggests against", quality: "Not stated in abstract" },
+        { text: "Hospitalized adults with severe or fulminant infection not responding to standard antibiotics: select use of conventional FMT.", strength: "Suggests (conditional)", quality: "Not stated in abstract" },
+        { text: "Against conventional FMT for IBD or IBS except in clinical trials.", strength: "Suggests against", quality: "Not stated in abstract" }
+      ],
+      recNote: "Paraphrased from the abstract, which summarizes 7 recommendations in 5 statements.",
+      citation: "Peery AF, Kelly CR, Kao D, et al. Gastroenterology 2024;166(3):409–434",
+      pmid: "38395525", doi: "10.1053/j.gastro.2024.01.008", lastVerified: "2026-12-17",
+      verification: { status: "verified", note: "Checked against the PubMed record and abstract." }
+    },
+    {
+      id: "escmid-cdi-2021", topic: "cdi",
+      title: "European Society of Clinical Microbiology and Infectious Diseases: 2021 update on the treatment guidance document for Clostridioides difficile infection in adults",
+      org: "European Society of Clinical Microbiology and Infectious Diseases (ESCMID)", region: "Europe", year: 2021, lastUpdate: "2021",
+      status: "current", supersededBy: "",
+      scope: "Treatment of initial, severe, severe-complicated, refractory, recurrent and multiple recurrent infection, treatment without oral therapy, prognostic factors and prophylaxis.",
+      grading: "GRADE (strength of recommendation and quality of evidence).",
+      recommendations: [
+        { text: "Metronidazole is no longer recommended when fidaxomicin or vancomycin are available.", strength: "Key change (grade in full text)", quality: "Not stated in abstract" },
+        { text: "Fidaxomicin is preferred for initial infection and the first recurrence, when available and feasible.", strength: "Key change (grade in full text)", quality: "Not stated in abstract" },
+        { text: "FMT or bezlotoxumab with standard antibiotics preferred for a second or further recurrence.", strength: "Key change (grade in full text)", quality: "Not stated in abstract" },
+        { text: "Bezlotoxumab with standard antibiotics for the first recurrence when fidaxomicin treated the initial episode; ancillary to vancomycin for high-risk episodes when fidaxomicin is unavailable.", strength: "Key change (grade in full text)", quality: "Not stated in abstract" },
+        { text: "Recurrence risk, rather than disease severity, guides the treatment strategy.", strength: "Key change", quality: "Not stated in abstract" }
+      ],
+      recNote: "The important changes listed in the abstract, paraphrased. Individual GRADE ratings are in the full text.",
+      citation: "van Prehn J, Reigadas E, Vogelzang EH, et al. Clin Microbiol Infect 2021;27 Suppl 2:S1–S21",
+      pmid: "34678515", doi: "10.1016/j.cmi.2021.09.038", lastVerified: "2026-12-17",
+      verification: { status: "verified", note: "Checked against the PubMed record and abstract." }
+    },
+    {
+      id: "acg-cdi-2021", topic: "cdi",
+      title: "ACG Clinical Guidelines: prevention, diagnosis, and treatment of Clostridioides difficile infections",
+      org: "American College of Gastroenterology (ACG)", region: "United States", year: 2021, lastUpdate: "2021 (correction published 2022)",
+      status: "current", supersededBy: "",
+      scope: "Prevention, diagnosis and treatment of C. difficile in adults.",
+      grading: "GRADE, plus key concept statements by expert consensus where GRADE was not appropriate.",
+      recommendations: [],
+      recNote: "The abstract does not list recommendations. Not reproduced: unverified on this site.",
+      citation: "Kelly CR, Fischer M, Allegretti JR, et al. Am J Gastroenterol 2021;116(6):1124–1147",
+      pmid: "34003176", doi: "10.14309/ajg.0000000000001278", lastVerified: "2026-12-17",
+      verification: { status: "partial", note: "Bibliographic record and abstract verified in PubMed. Correction: PMID 34658366." }
+    },
+    {
+      id: "idsa-cdi-2021", topic: "cdi",
+      title: "IDSA/SHEA 2021 focused update guidelines on management of Clostridioides difficile infection in adults",
+      org: "Infectious Diseases Society of America (IDSA) and Society for Healthcare Epidemiology of America (SHEA)", region: "United States", year: 2021, lastUpdate: "2021",
+      status: "current", supersededBy: "",
+      scope: "Focused update on fidaxomicin and bezlotoxumab for adults; other topics remain covered by the 2017 guideline.",
+      grading: "GRADE.",
+      recommendations: [],
+      recNote: "The abstract does not list the recommendations. Not reproduced: unverified on this site.",
+      citation: "Johnson S, Lavergne V, Skinner AM, et al. Clin Infect Dis 2021;73(5):e1029–e1044",
+      pmid: "34164674", doi: "10.1093/cid/ciab549", lastVerified: "2026-12-17",
+      verification: { status: "partial", note: "Bibliographic record and abstract verified in PubMed." }
+    },
+    {
+      id: "idsa-cdi-2017", topic: "cdi",
+      title: "Clinical practice guidelines for Clostridium difficile infection in adults and children: 2017 update by IDSA and SHEA",
+      org: "Infectious Diseases Society of America (IDSA) and Society for Healthcare Epidemiology of America (SHEA)", region: "United States", year: 2017, lastUpdate: "Published 2018; treatment of adults partly updated in 2021",
+      status: "partial", supersededBy: "",
+      scope: "Epidemiology, diagnosis, treatment, infection prevention and environmental management in adults and children.",
+      grading: "Not stated in the abstract.",
+      recommendations: [],
+      recNote: "The abstract does not list recommendations. The 2021 focused update revised fidaxomicin and bezlotoxumab use in adults.",
+      citation: "McDonald LC, Gerding DN, Johnson S, et al. Clin Infect Dis 2018;66(7):e1–e48",
+      pmid: "29462280", doi: "10.1093/cid/cix1085", lastVerified: "2026-12-17",
+      verification: { status: "partial", note: "Bibliographic record and abstract verified in PubMed." }
     }
   ],
 
@@ -2346,6 +2880,20 @@ window.RESEARCH = {
         positions: [["esge-nec-2018", "Endoscopic or percutaneous, by location and local expertise (strong, moderate quality)"], ["aga-nec-2020", "Both appropriate; endoscopic may be preferred because it avoids pancreatocutaneous fistula"]] },
       { question: "Disconnected pancreatic duct",
         positions: [["esge-nec-2018", "Long-term indwelling transluminal plastic stents (strong, low quality)"], ["aga-nec-2020", "Distal pancreatectomy for reasonable operative candidates; insufficient evidence for long-term transenteric stenting"]] }
+    ],
+    cdi: [
+      { question: "First episode",
+        positions: [["aga-cdi-2026", "Fidaxomicin favored; vancomycin acceptable"], ["escmid-cdi-2021", "Fidaxomicin preferred when available and feasible"], ["asid-cdi-2025", "Oral vancomycin replaces metronidazole; emerging role for fidaxomicin"]] },
+      { question: "Metronidazole",
+        positions: [["aga-cdi-2026", "Not outside fulminant disease (then IV, with high-dose vancomycin)"], ["escmid-cdi-2021", "No longer recommended when fidaxomicin or vancomycin are available"], ["asid-cdi-2025", "Replaced by vancomycin for initial infection"]] },
+      { question: "First recurrence",
+        positions: [["aga-cdi-2026", "Tapering vancomycin or fidaxomicin; consider microbiota restoration if high risk"], ["escmid-cdi-2021", "Fidaxomicin preferred; add bezlotoxumab if fidaxomicin treated the first episode"], ["aga-cdi-ibd-2026", "In IBD: offer microbiome-based therapy after at least 1 recurrence"]] },
+      { question: "Second or later recurrence",
+        positions: [["aga-cdi-2026", "Offer fecal microbiota-based therapy (approved products or FMT)"], ["escmid-cdi-2021", "FMT or bezlotoxumab with standard antibiotics"], ["aga-fmt-2024", "Select use of fecal microbiota-based therapy after antibiotics (immunocompetent); against in severe immunocompromise"]] },
+      { question: "Bezlotoxumab",
+        positions: [["aga-cdi-2026", "Not addressed in the abstract"], ["escmid-cdi-2021", "With antibiotics for recurrence; ancillary to vancomycin in high-risk episodes without fidaxomicin"]] },
+      { question: "Severe or fulminant infection not responding",
+        positions: [["aga-cdi-2026", "High-dose vancomycin plus IV metronidazole (rectal vancomycin if ileus); consider multi-dose FMT by lower endoscopy"], ["aga-fmt-2024", "Select use of conventional FMT"]] }
     ]
   },
 
@@ -2354,6 +2902,8 @@ window.RESEARCH = {
     ibd: { title: "How AGA positions drugs in UC vs Crohn's disease",
            note: "The two AGA living guidelines are the only IBD guidelines whose PubMed abstracts list recommendations, so this table compares UC and Crohn's guidance within AGA. ECCO and ACG positions are not reproduced, so cross-society differences are not shown." },
     panc: { title: "Necrotizing pancreatitis: ESGE 2018 vs AGA 2020",
-            note: "These are the only acute pancreatitis guidelines whose PubMed abstracts list their recommendations, so this table compares them on necrotizing pancreatitis. IAP 2025, ACG 2024 and iLATAM 2026 positions are not reproduced." }
+            note: "These are the only acute pancreatitis guidelines whose PubMed abstracts list their recommendations, so this table compares them on necrotizing pancreatitis. IAP 2025, ACG 2024 and iLATAM 2026 positions are not reproduced." },
+    cdi: { title: "How guidelines differ on treating C. difficile",
+           note: "Compares guidelines whose PubMed abstracts state their positions: AGA 2026 (adults and IBD), AGA 2024 on microbiota therapies, ESCMID 2021 and ASID 2025. IDSA/SHEA 2021, ACG 2021 and BSG/HIS 2024 positions are not reproduced." }
   }
 };
