@@ -238,13 +238,20 @@
   }
 
   /* filters */
+  function qExample(list) {
+    var by = list.slice().sort(function (x, y) { return y.year - x.year; });
+    var acr = by.filter(function (s) { return s.acronym; }).slice(0, 1).map(function (s) { return s.acronym; });
+    var old = by.slice(-1).map(function (s) { return s.short; });
+    var kw = by.length ? (by[0].keywords || '').split(' ').slice(-1) : [];
+    return acr.concat(old, kw).filter(Boolean).join(', ');
+  }
   function buildFilters(list) {
     var box = document.getElementById('rx-filters'), f = st.f, yr = yearsOf(list), years = [];
     for (var y = yr[0]; y <= yr[1]; y++) years.push(y);
     var present = Object.keys(DES).filter(function (k) { return list.some(function (s) { return s.design === k; }); });
     var opts = function (sel) { return years.map(function (y) { return '<option' + (y === sel ? ' selected' : '') + '>' + y + '</option>'; }).join(''); };
     box.innerHTML =
-      '<div class="rx-frow"><input type="search" id="rx-q" placeholder="Search title, acronym, author or concept (e.g. HALT-IT, Lau, transfusion)…" aria-label="Search studies" value="' + esc(f.q) + '"></div>' +
+      '<div class="rx-frow"><input type="search" id="rx-q" placeholder="Search title, acronym, author or concept (e.g. ' + esc(qExample(list)) + ')…" aria-label="Search studies" value="' + esc(f.q) + '"></div>' +
       '<div class="rx-frow" role="group" aria-label="Study design">' + present.map(function (k) {
         return '<button type="button" class="rx-chip d-' + k + '" data-design="' + k + '" aria-pressed="' + !!f.designs[k] + '"><i class="sw"></i>' + esc(DES[k].short) + '</button>';
       }).join('') + '</div>' +
@@ -307,8 +314,14 @@
   function horizontal(wrap, all, vis) {
     var themeIds = wrap.getAttribute('data-themes').split(','), themes = R.topics[st.topic].themes.filter(function (t) { return themeIds.indexOf(t.id) > -1; });
     var y = yearsOf(all), y0 = Math.floor((y[0] - 3) / 5) * 5, y1 = Math.ceil((y[1] + 3) / 5) * 5;
-    var prevScroll = wrap.querySelector('.rx-tl-scroll') ? wrap.querySelector('.rx-tl-scroll').scrollLeft : null;
-    var avail = Math.max(wrap.clientWidth - 2, 320), ppy = Math.max((avail - PAD_L - PAD_R) / (y1 - y0), 14), W = PAD_L + PAD_R + (y1 - y0) * ppy;
+    var tlScroll = st.tlScroll || (st.tlScroll = {}), prevScroll = tlScroll[st.topic] != null ? tlScroll[st.topic] : null;
+    /* Smallest gap (in years) between studies in the same lane: scale so adjacent markers do not overlap. */
+    var minGap = 99;
+    themes.forEach(function (th) {
+      var ys = all.filter(function (s) { return s.theme === th.id; }).map(function (s) { return s.year; }).sort(function (a, b) { return a - b; });
+      for (var i = 1; i < ys.length; i++) if (ys[i] > ys[i - 1]) minGap = Math.min(minGap, ys[i] - ys[i - 1]);
+    });
+    var avail = Math.max(wrap.clientWidth - 2, 320), ppy = Math.max((avail - PAD_L - PAD_R) / (y1 - y0), 14, Math.min(42 / minGap, 44)), W = PAD_L + PAD_R + (y1 - y0) * ppy;
     var H = themes.length * LANE_H + AXIS_H, X = function (yr) { return PAD_L + (yr - y0) * ppy; };
     var visIds = {}; vis.forEach(function (s) { visIds[s.id] = 1; });
     var pos = {};
@@ -348,6 +361,8 @@
     var sc = wrap.querySelector('.rx-tl-scroll');
     if (prevScroll != null) sc.scrollLeft = prevScroll;
     else if (st.sel && pos[st.sel] && pos[st.sel].x > sc.clientWidth - 80) sc.scrollLeft = pos[st.sel].x - sc.clientWidth / 2;
+    else if (!st.sel && W > sc.clientWidth) sc.scrollLeft = W; /* wide timeline: open on the most recent studies */
+    sc.addEventListener('scroll', function () { tlScroll[st.topic] = sc.scrollLeft; }, { passive: true });
     wrap.querySelectorAll('.rx-m').forEach(function (b) {
       b.addEventListener('click', function () { select(b.getAttribute('data-id'), true); });
       b.addEventListener('keydown', function (e) {
@@ -463,7 +478,8 @@
       cur.map(glCard).join('') + '</section>';
     var diffs = (R.differences || {})[k] || [];
     if (diffs.length) {
-      html += '<section class="section" id="rx-diff"><h2>Where societies differ</h2><p class="rx-note">Side-by-side positions on the same question, taken from the guideline summaries above. Superseded positions are labeled.</p><div class="rx-diff"><table class="rx-gtable"><thead><tr><th style="width:24%">Question</th><th>Positions</th></tr></thead><tbody>' +
+      var dm = (R.diffMeta || {})[k] || {};
+      html += '<section class="section" id="rx-diff"><h2>' + esc(dm.title || 'Where societies differ') + '</h2><p class="rx-note">' + esc(dm.note || 'Side-by-side positions on the same question, taken from the guideline summaries above. Superseded positions are labeled.') + '</p><div class="rx-diff"><table class="rx-gtable"><thead><tr><th style="width:24%">Question</th><th>Positions</th></tr></thead><tbody>' +
         diffs.map(function (d) {
           return '<tr><td data-l="Question"><b>' + esc(d.question) + '</b></td><td data-l="Positions"><ul style="margin:0;padding-left:16px">' + d.positions.map(function (p) {
             var g = GL[p[0]]; return '<li><a href="#rg-' + g.id + '"><b>' + esc(glShort(g)) + '</b></a>' + (g.status !== 'current' ? ' <span class="rx-badge ' + STATUS[g.status][1] + '">' + STATUS[g.status][0] + '</span>' : '') + ': ' + esc(p[1]) + '</li>';

@@ -123,6 +123,83 @@ window.RESEARCH = {
           open: ["External, multicenter, prospective validation before clinical use (stated by the authors).", "Whether any model changes management or outcomes, rather than just discriminating better."]
         }
       ]
+    },
+    ibd: {
+      intro: "How the evidence for inflammatory bowel disease treatment was built: from the first steroid trial in ulcerative colitis, through anti-TNF therapy and newer mechanisms, to head-to-head trials, early aggressive treatment and treating to objective targets.",
+      themes: [
+        { id: "asuc",  label: "Acute severe UC" },
+        { id: "tnf",   label: "Anti-TNF foundations" },
+        { id: "mech",  label: "New mechanisms" },
+        { id: "pos",   label: "Combination & head-to-head" },
+        { id: "t2t",   label: "Treat-to-target & early therapy" },
+        { id: "surg",  label: "Surgery vs medicine" }
+      ],
+      evolution: [
+        {
+          title: "From steroids to anti-TNF therapy",
+          studies: ["truelove-1955", "targan-1997", "accent1-2002", "act-2005"],
+          text: "Truelove and Witts's 1955 cortisone trial is the origin of the Truelove-Witts severity criteria, which are still used to define acute severe colitis. Four decades later, a single infliximab infusion produced a 4-week response in 81% of patients on 5 mg/kg vs 17% on placebo in Crohn's disease (Targan 1997). ACCENT I (2002) showed that scheduled infliximab maintained remission, and ACT 1 and 2 (2005) extended the benefit to ulcerative colitis."
+        },
+        {
+          title: "Beyond TNF: gut-selective and new pathways",
+          studies: ["gemini1-2013", "uniti-2016", "octave-2017"],
+          text: "Vedolizumab blocks lymphocyte trafficking to the gut, and GEMINI 1 (2013) showed 52-week remission of 41.8–44.8% vs 15.9% with placebo in UC. Ustekinumab (IL-12/23) worked in Crohn's disease, including after anti-TNF failure (UNITI, 2016). The oral JAK inhibitor tofacitinib worked in UC (OCTAVE, 2017), but its trials also flagged more infections, herpes zoster and raised lipids."
+        },
+        {
+          title: "Choosing between drugs: combination therapy and head-to-head trials",
+          studies: ["sonic-2010", "varsity-2019", "seavue-2022", "sequence-2024"],
+          text: "SONIC (2010) found infliximab plus azathioprine better than either drug alone for steroid-free remission. Head-to-head trials came later. Vedolizumab beat adalimumab for clinical remission in UC (VARSITY 2019). Ustekinumab and adalimumab were similar in biologic-naive Crohn's disease (SEAVUE 2022). Risankizumab was superior to ustekinumab for endoscopic remission after anti-TNF failure (SEQUENCE 2024). AGA living guidelines (2024 UC, 2025 CD) now rank drugs by efficacy tier, separately for naive and previously exposed patients."
+        },
+        {
+          title: "Treating to objective targets, and treating early",
+          studies: ["calm-2017", "stride2-2021", "profile-2024"],
+          text: "CALM (2017) showed that escalating therapy on calprotectin and CRP, not just symptoms, improved mucosal healing in Crohn's disease (46% vs 30%). STRIDE-II (2021) set consensus targets: symptomatic relief and normal biomarkers in the short term, endoscopic healing and normal quality of life in the long term. PROFILE (2024) found that starting infliximab plus an immunomodulator at diagnosis gave 79% sustained steroid- and surgery-free remission vs 15% with accelerated step-up. The 2024–2025 AGA guidelines now suggest early advanced therapy over step-up."
+        },
+        {
+          title: "When medicine competes with surgery",
+          studies: ["cysif-2012", "lirc-2017"],
+          text: "In acute severe UC refractory to IV steroids, ciclosporin and infliximab had similar treatment failure rates (CYSIF 2012). In limited ileocecal Crohn's disease, laparoscopic resection gave quality of life similar to infliximab at 12 months (LIR!C 2017), and over a median of 4 years 37% of the infliximab group still needed resection. Resection is therefore a reasonable option to discuss with selected patients."
+        }
+      ],
+      future: [
+        {
+          id: "combo", status: "early", title: "Combining two advanced therapies",
+          summary: "Single advanced therapies reach a ceiling, and most patients do not achieve remission on any one drug. Combining two biologics with different targets is the next strategy being tested.",
+          evidence: [
+            { text: "VEGA (phase 2 proof-of-concept RCT, 214 patients with UC): week-12 clinical response 83% with guselkumab plus golimumab vs 61% with golimumab alone (adjusted difference 22.1%, nominal p=0.0032) and 75% with guselkumab alone (difference 8.5%, nominal p=0.2155). No deaths, malignancies or tuberculosis occurred during combination induction.", cite: "Lancet Gastroenterol Hepatol 2023;8(4):307–320", pmid: "36738762", doi: "10.1016/S2468-1253(22)00427-7" }
+          ],
+          guideline: "No guideline recommends combining two advanced therapies. AGA 2024 makes no recommendation for or against non-TNF biologics combined with an immunomodulator.",
+          open: ["Confirmation in larger trials (stated by the VEGA authors).", "Long-term infection and malignancy risk from combining two advanced therapies."]
+        },
+        {
+          id: "histo", status: "debate", title: "Histologic remission as a treatment target",
+          summary: "Treat-to-target aims for endoscopic healing. A deeper target, histologic remission, may predict fewer relapses, but STRIDE-II did not adopt it as a formal target.",
+          evidence: [
+            { text: "Meta-analysis of 17 studies (2608 patients with UC in clinical remission): Mayo endoscopic subscore 0 vs 1 cut relapse risk by 52% (RR 0.48, 95% CI 0.37–0.62). Among patients already in endoscopic remission, histologic remission cut it by a further 63% (RR 0.37, 95% CI 0.24–0.56); the estimated annual relapse risk was 5.0%.", cite: "Gastroenterology 2020;159(4):1262–1275", pmid: "32585306", doi: "10.1053/j.gastro.2020.06.043" }
+          ],
+          guideline: "STRIDE-II (2021) does not make histologic healing a formal target in UC.",
+          open: ["Whether escalating therapy to reach histologic remission improves outcomes; the meta-analysis was of cohort studies, not treat-to-target trials.", "Which histologic index to use, and how often to biopsy."]
+        },
+        {
+          id: "ius", status: "entering", title: "Intestinal ultrasound for monitoring",
+          summary: "Colonoscopy is invasive and cannot be repeated often. Intestinal ultrasound measures bowel-wall thickness and blood flow at the bedside, and can show transmural response within weeks.",
+          evidence: [
+            { text: "STARDUST intestinal ultrasound substudy (77 patients with Crohn's disease on ustekinumab): ultrasound response was detectable at week 4. At week 48, ultrasound response was 46.3% and transmural remission 24.1%. No ultrasound response at week 4 was associated with no endoscopic response at week 48 (negative predictive value 73%).", cite: "Clin Gastroenterol Hepatol 2023;21(1):153–163", pmid: "35842121", doi: "10.1016/j.cgh.2022.05.055" },
+            { text: "Review of treat-to-target in Crohn's disease: intestinal ultrasound and transmural healing are described as promising, emerging targets alongside fecal calprotectin.", cite: "World J Gastroenterol 2024;30(1):50–69", pmid: "38293329", doi: "10.3748/wjg.v30.i1.50" }
+          ],
+          guideline: "STRIDE-II (2021) does not make transmural healing a formal target in Crohn's disease.",
+          open: ["Whether ultrasound-guided treatment decisions improve long-term outcomes.", "Training and access: point-of-care ultrasound depends on operator skill."]
+        },
+        {
+          id: "topdown", status: "entering", title: "Top-down therapy at diagnosis",
+          summary: "For decades, Crohn's disease therapy was escalated step by step. PROFILE tested starting combination therapy at diagnosis, and also tested whether a blood biomarker could select who needs it.",
+          evidence: [
+            { text: "PROFILE (RCT, 386 patients newly diagnosed with Crohn's disease): sustained steroid- and surgery-free remission to week 48 was 79% with top-down infliximab plus immunomodulator vs 15% with accelerated step-up (difference 64 percentage points, 95% CI 57–72). Fewer patients needed abdominal surgery (1 vs 10). The T-cell biomarker had no treatment interaction and showed no clinical utility.", cite: "Lancet Gastroenterol Hepatol 2024;9(5):415–427", pmid: "38402895", doi: "10.1016/S2468-1253(24)00034-7" }
+          ],
+          guideline: "AGA 2025 suggests initial advanced therapy over step therapy with corticosteroids and/or immunomodulators in moderate-to-severe Crohn's disease.",
+          open: ["Who could safely skip top-down therapy: the biomarker tested in PROFILE did not identify them.", "Whether the benefit holds for advanced therapies other than infliximab."]
+        }
+      ]
     }
   },
 
@@ -463,6 +540,361 @@ window.RESEARCH = {
       keywords: "endoscopy timing urgent early 6 hours 24 hours Glasgow Blatchford high risk",
       related: [],
       verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "truelove-1955", topic: "ibd", theme: "asuc", year: 1955,
+      title: "Cortisone in ulcerative colitis; final report on a therapeutic trial",
+      acronym: "", short: "Truelove & Witts", authors: "Truelove SC, Witts LJ",
+      journal: "Br Med J", citation: "Br Med J 1955;2(4947):1041–8",
+      pmid: "13260656", doi: "10.1136/bmj.2.4947.1041",
+      design: "rct", landmark: true, practiceChanging: false, pcBasis: "",
+      question: "Does cortisone help patients with ulcerative colitis?",
+      population: "Patients with ulcerative colitis (details not available in the PubMed record).",
+      n: "Not stated in the PubMed record", intervention: "Cortisone", comparator: "Not stated in the PubMed record",
+      findings: [
+        { text: "This trial is the origin of the Truelove-Witts criteria for grading ulcerative colitis severity. PubMed has no abstract, so this site does not reproduce numerical results.", endpoint: "other" }
+      ],
+      significance: "An early therapeutic trial of corticosteroids in ulcerative colitis, remembered for the severity classification still used to define acute severe UC.",
+      impact: "Truelove-Witts criteria are still used to identify acute severe ulcerative colitis needing hospital treatment.",
+      limitations: "No abstract in PubMed. The title describes a therapeutic trial; randomization, sample size and results were not verified for this site.",
+      keywords: "Truelove Witts severity criteria cortisone corticosteroids acute severe ulcerative colitis ASUC",
+      related: [{ id: "cysif-2012", rel: "Rescue therapy when IV steroids fail" }],
+      verification: { status: "partial", date: "2026-12-17", source: "PubMed record (citation, PMID, DOI)", note: "Bibliographic details verified. No abstract available, so no numbers are shown." }
+    },
+    {
+      id: "targan-1997", topic: "ibd", theme: "tnf", year: 1997,
+      title: "A short-term study of chimeric monoclonal antibody cA2 to tumor necrosis factor alpha for Crohn's disease",
+      acronym: "", short: "Targan (cA2)", authors: "Targan SR, Hanauer SB, van Deventer SJ, et al.",
+      journal: "N Engl J Med", citation: "N Engl J Med 1997;337(15):1029–35",
+      pmid: "9321530", doi: "10.1056/NEJM199710093371502",
+      design: "rct", landmark: true, practiceChanging: true,
+      pcBasis: "AGA 2025 recommends infliximab over no treatment for moderate-to-severe Crohn's disease.",
+      question: "Does a single infusion of an anti-TNF antibody (cA2, later infliximab) induce response in moderate-to-severe Crohn's disease?",
+      population: "Moderate-to-severe, treatment-resistant Crohn's disease (CDAI 220–400). 12-week, double-blind, multicenter trial.",
+      n: "108", intervention: "Single infusion of cA2 5, 10 or 20 mg/kg", comparator: "Placebo",
+      findings: [
+        { text: "Clinical response at 4 weeks: 81% (22/27) with 5 mg/kg, 50% with 10 mg/kg and 64% with 20 mg/kg vs 17% (4/24) with placebo (P<0.001).", endpoint: "primary" },
+        { text: "Clinical remission at 4 weeks: 33% with cA2 vs 4% with placebo (P=0.005).", endpoint: "secondary" },
+        { text: "Response at 12 weeks: 41% with cA2 vs 12% with placebo (P=0.008).", endpoint: "secondary" }
+      ],
+      significance: "First controlled proof that blocking TNF works in Crohn's disease. It started the biologic era in IBD.",
+      impact: "Infliximab became the first biologic for IBD. Maintenance dosing was established in ACCENT I.",
+      limitations: "Single-infusion, short-term study; small arms. Did not test maintenance therapy.",
+      keywords: "infliximab cA2 anti-TNF tumor necrosis factor Crohn's disease biologic induction",
+      related: [{ id: "accent1-2002", rel: "Maintenance therapy" }, { id: "act-2005", rel: "Infliximab in ulcerative colitis" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "accent1-2002", topic: "ibd", theme: "tnf", year: 2002,
+      title: "Maintenance infliximab for Crohn's disease: the ACCENT I randomised trial",
+      acronym: "ACCENT I", short: "ACCENT I", authors: "Hanauer SB, Feagan BG, Lichtenstein GR, et al.",
+      journal: "Lancet", citation: "Lancet 2002;359(9317):1541–9",
+      pmid: "12047962", doi: "10.1016/S0140-6736(02)08512-4",
+      design: "rct", landmark: true, practiceChanging: true,
+      pcBasis: "AGA 2025 recommends infliximab over no treatment for moderate-to-severe Crohn's disease.",
+      question: "Does scheduled infliximab maintain response and remission in patients with Crohn's disease who respond to a first infusion?",
+      population: "Active Crohn's disease; responders to a single 5 mg/kg infliximab infusion were randomized.",
+      n: "573 enrolled; 335 (58%) responded at week 2", intervention: "Infliximab 5 or 10 mg/kg every 8 weeks", comparator: "Placebo every 8 weeks",
+      findings: [
+        { text: "Remission at week 30 among week-2 responders: 39% (5 mg/kg; p=0.003) and 45% (10 mg/kg; p=0.0002) vs 21% (23/110) with placebo. OR for remission 2.7 (95% CI 1.6–4.6).", endpoint: "primary" },
+        { text: "Median time to loss of response: 38 weeks (5 mg/kg) and more than 54 weeks (10 mg/kg) vs 19 weeks with placebo.", endpoint: "secondary" }
+      ],
+      significance: "Showed that scheduled infliximab maintains benefit, making anti-TNF a long-term therapy rather than a one-off rescue.",
+      impact: "Scheduled maintenance dosing every 8 weeks became standard.",
+      limitations: "Only initial responders (58%) were randomized, so results apply to responders.",
+      keywords: "infliximab maintenance ACCENT Crohn's disease anti-TNF remission loss of response",
+      related: [{ id: "targan-1997", rel: "Induction study" }, { id: "sonic-2010", rel: "Adding azathioprine" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "act-2005", topic: "ibd", theme: "tnf", year: 2005,
+      title: "Infliximab for induction and maintenance therapy for ulcerative colitis",
+      acronym: "ACT 1 & 2", short: "ACT 1 & 2", authors: "Rutgeerts P, Sandborn WJ, Feagan BG, et al.",
+      journal: "N Engl J Med", citation: "N Engl J Med 2005;353(23):2462–76",
+      pmid: "16339095", doi: "10.1056/NEJMoa050516",
+      design: "rct", landmark: true, practiceChanging: true,
+      pcBasis: "AGA 2024 recommends infliximab over no treatment for moderate-to-severe ulcerative colitis.",
+      question: "Is infliximab effective for induction and maintenance in moderate-to-severe ulcerative colitis?",
+      population: "Moderate-to-severe active ulcerative colitis despite conventional therapy, in two trials.",
+      n: "364 in each trial", intervention: "Infliximab 5 or 10 mg/kg", comparator: "Placebo",
+      findings: [
+        { text: "Clinical response at week 8: ACT 1 69% (5 mg/kg) and 61% (10 mg/kg) vs 37% with placebo; ACT 2 64% and 69% vs 29% (P<0.001 for all).", endpoint: "primary" },
+        { text: "ACT 1, clinical response at week 54: 45% and 44% vs 20% with placebo.", endpoint: "secondary" }
+      ],
+      significance: "Extended anti-TNF therapy from Crohn's disease to ulcerative colitis.",
+      impact: "Infliximab became an established option for moderate-to-severe UC.",
+      limitations: "Placebo comparator only. A correction to the article was published (N Engl J Med 2006;354(20):2200).",
+      keywords: "infliximab ulcerative colitis ACT anti-TNF induction maintenance",
+      related: [{ id: "targan-1997", rel: "First infliximab trial (Crohn's)" }, { id: "cysif-2012", rel: "Infliximab as rescue in acute severe UC" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "sonic-2010", topic: "ibd", theme: "pos", year: 2010,
+      title: "Infliximab, azathioprine, or combination therapy for Crohn's disease",
+      acronym: "SONIC", short: "SONIC", authors: "Colombel JF, Sandborn WJ, Reinisch W, et al.",
+      journal: "N Engl J Med", citation: "N Engl J Med 2010;362(15):1383–95",
+      pmid: "20393175", doi: "10.1056/NEJMoa0904492",
+      design: "rct", landmark: true, practiceChanging: true,
+      pcBasis: "AGA 2025 suggests infliximab plus a thiopurine over infliximab monotherapy, particularly in thiopurine-naive patients.",
+      question: "In Crohn's disease not previously treated with immunosuppressants or biologics, is infliximab plus azathioprine better than either alone?",
+      population: "Moderate-to-severe Crohn's disease, naive to immunosuppressants and biologics.",
+      n: "508", intervention: "Infliximab plus azathioprine", comparator: "Infliximab alone; azathioprine alone",
+      findings: [
+        { text: "Corticosteroid-free clinical remission at week 26: 56.8% with combination vs 44.4% with infliximab alone (P=0.02) vs 30.0% with azathioprine alone.", endpoint: "primary" },
+        { text: "Mucosal healing at week 26: 43.9% with combination vs 30.1% with infliximab alone (P=0.06) vs 16.5% with azathioprine alone.", endpoint: "secondary" },
+        { text: "Serious infections: 3.9% (combination), 4.9% (infliximab), 5.6% (azathioprine).", endpoint: "other" }
+      ],
+      significance: "Established combination therapy with an immunomodulator as a way to improve anti-TNF outcomes.",
+      impact: "Infliximab plus thiopurine became a preferred strategy, especially early in disease.",
+      limitations: "26-week primary endpoint; long-term malignancy risk of combination therapy not addressed.",
+      keywords: "SONIC combination therapy infliximab azathioprine thiopurine immunomodulator Crohn's disease",
+      related: [{ id: "accent1-2002", rel: "Infliximab maintenance" }, { id: "profile-2024", rel: "Combination therapy started at diagnosis" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "cysif-2012", topic: "ibd", theme: "asuc", year: 2012,
+      title: "Ciclosporin versus infliximab in patients with severe ulcerative colitis refractory to intravenous steroids: a parallel, open-label randomised controlled trial",
+      acronym: "CYSIF", short: "CYSIF", authors: "Laharie D, Bourreille A, Branche J, et al.",
+      journal: "Lancet", citation: "Lancet 2012;380(9857):1909–15",
+      pmid: "23063316", doi: "10.1016/S0140-6736(12)61084-8",
+      design: "rct", landmark: true, practiceChanging: false, pcBasis: "",
+      question: "In acute severe ulcerative colitis refractory to IV steroids, is ciclosporin or infliximab the better rescue therapy?",
+      population: "Acute severe ulcerative colitis not responding to IV corticosteroids.",
+      n: "115 (58 ciclosporin, 57 infliximab)", intervention: "Ciclosporin", comparator: "Infliximab",
+      findings: [
+        { text: "Treatment failure: 60% with ciclosporin vs 54% with infliximab (absolute risk difference 6%, 95% CI −7 to 19; p=0.52).", endpoint: "primary" },
+        { text: "Severe adverse events: 16% with ciclosporin vs 25% with infliximab.", endpoint: "secondary" }
+      ],
+      significance: "Showed that the two rescue drugs perform similarly, so the choice can rest on experience, monitoring needs and later maintenance plans.",
+      impact: "Both ciclosporin and infliximab remain accepted rescue options in steroid-refractory acute severe UC.",
+      limitations: "Open-label; modest sample size.",
+      keywords: "acute severe ulcerative colitis ASUC ciclosporin cyclosporine infliximab rescue steroid-refractory colectomy",
+      related: [{ id: "truelove-1955", rel: "Defined severe colitis" }, { id: "act-2005", rel: "Infliximab in UC" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "gemini1-2013", topic: "ibd", theme: "mech", year: 2013,
+      title: "Vedolizumab as induction and maintenance therapy for ulcerative colitis",
+      acronym: "GEMINI 1", short: "GEMINI 1", authors: "Feagan BG, Rutgeerts P, Sands BE, et al.",
+      journal: "N Engl J Med", citation: "N Engl J Med 2013;369(8):699–710",
+      pmid: "23964932", doi: "10.1056/NEJMoa1215734",
+      design: "rct", landmark: true, practiceChanging: true,
+      pcBasis: "AGA 2024 recommends vedolizumab over no treatment for moderate-to-severe ulcerative colitis.",
+      question: "Is gut-selective blockade of lymphocyte trafficking with vedolizumab effective for ulcerative colitis?",
+      population: "Active ulcerative colitis.",
+      n: "374 (blinded induction cohort) plus 521 (open-label cohort)", intervention: "Vedolizumab 300 mg IV", comparator: "Placebo",
+      findings: [
+        { text: "Response at week 6: 47.1% vs 25.5% with placebo (difference 21.7 percentage points, 95% CI 11.6–31.7; P<0.001).", endpoint: "primary" },
+        { text: "Clinical remission at week 52: 41.8% (every 8 weeks) and 44.8% (every 4 weeks) vs 15.9% after switching to placebo (P<0.001).", endpoint: "primary" },
+        { text: "Adverse events were similar with vedolizumab and placebo.", endpoint: "other" }
+      ],
+      significance: "First gut-selective biologic for UC, offering a mechanism different from TNF blockade.",
+      impact: "Vedolizumab became a standard advanced therapy for UC.",
+      limitations: "Placebo comparator. Maintenance analysis included only week-6 responders.",
+      keywords: "vedolizumab integrin alpha4beta7 gut-selective ulcerative colitis GEMINI",
+      related: [{ id: "varsity-2019", rel: "Head-to-head vs adalimumab" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "uniti-2016", topic: "ibd", theme: "mech", year: 2016,
+      title: "Ustekinumab as induction and maintenance therapy for Crohn's disease",
+      acronym: "UNITI / IM-UNITI", short: "UNITI", authors: "Feagan BG, Sandborn WJ, Gasink C, et al.",
+      journal: "N Engl J Med", citation: "N Engl J Med 2016;375(20):1946–1960",
+      pmid: "27959607", doi: "10.1056/NEJMoa1602773",
+      design: "rct", landmark: true, practiceChanging: true,
+      pcBasis: "AGA 2025 recommends ustekinumab over no treatment for moderate-to-severe Crohn's disease.",
+      question: "Is ustekinumab (anti-IL-12/23) effective for induction and maintenance in Crohn's disease, including after anti-TNF failure?",
+      population: "Moderate-to-severe Crohn's disease. UNITI-1: prior TNF antagonist failure. UNITI-2: conventional therapy failure.",
+      n: "UNITI-1 741; UNITI-2 628; IM-UNITI 397", intervention: "Ustekinumab IV induction, then subcutaneous maintenance", comparator: "Placebo",
+      findings: [
+        { text: "Clinical response at week 6, UNITI-1: 34.3% and 33.7% (two doses) vs 21.5% with placebo.", endpoint: "primary" },
+        { text: "Clinical response at week 6, UNITI-2: 51.7% and 55.5% vs 28.7% with placebo.", endpoint: "primary" },
+        { text: "IM-UNITI remission at week 44: 53.1% (every 8 weeks) and 48.8% (every 12 weeks) vs 35.9% with placebo.", endpoint: "primary" }
+      ],
+      significance: "Brought IL-12/23 blockade to Crohn's disease, including patients who had failed anti-TNF therapy.",
+      impact: "Ustekinumab became a standard advanced therapy for Crohn's disease.",
+      limitations: "Placebo comparator; lower response in the TNF-failure population.",
+      keywords: "ustekinumab IL-12 IL-23 Crohn's disease UNITI IM-UNITI anti-TNF failure",
+      related: [{ id: "seavue-2022", rel: "Head-to-head vs adalimumab" }, { id: "sequence-2024", rel: "Head-to-head vs risankizumab" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "octave-2017", topic: "ibd", theme: "mech", year: 2017,
+      title: "Tofacitinib as induction and maintenance therapy for ulcerative colitis",
+      acronym: "OCTAVE", short: "OCTAVE", authors: "Sandborn WJ, Su C, Sands BE, et al.",
+      journal: "N Engl J Med", citation: "N Engl J Med 2017;376(18):1723–1736",
+      pmid: "28467869", doi: "10.1056/NEJMoa1606910",
+      design: "rct", landmark: true, practiceChanging: true,
+      pcBasis: "AGA 2024 recommends tofacitinib over no treatment for moderate-to-severe ulcerative colitis.",
+      question: "Is the oral JAK inhibitor tofacitinib effective for induction and maintenance in ulcerative colitis?",
+      population: "Moderate-to-severe ulcerative colitis.",
+      n: "Induction 1: 598; Induction 2: 541; Sustain: 593", intervention: "Tofacitinib 10 mg twice daily (induction); 5 or 10 mg twice daily (maintenance)", comparator: "Placebo",
+      findings: [
+        { text: "Remission at week 8: 18.5% vs 8.2% with placebo in OCTAVE Induction 1 (P=0.007) and 16.6% vs 3.6% in Induction 2.", endpoint: "primary" },
+        { text: "Remission at week 52 (OCTAVE Sustain): 34.3% (5 mg) and 40.6% (10 mg) vs 11.1% with placebo.", endpoint: "primary" },
+        { text: "More infections and herpes zoster with tofacitinib. Nonmelanoma skin cancer 5 vs 1 and cardiovascular events 5 vs 0; lipid levels increased.", endpoint: "other" }
+      ],
+      significance: "Phase 3 evidence for an oral small-molecule JAK inhibitor in UC, with early signals of the safety issues that now shape JAK inhibitor use.",
+      impact: "Opened the class of oral advanced therapies (JAK inhibitors, later S1P modulators) for UC.",
+      limitations: "Placebo comparator. A correction to the article was published (PMID 28767341).",
+      keywords: "tofacitinib JAK inhibitor small molecule oral ulcerative colitis OCTAVE herpes zoster",
+      related: [{ id: "gemini1-2013", rel: "Another non-TNF option in UC" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "Correction noted: PMID 28767341, DOI 10.1056/NEJMc1707500." }
+    },
+    {
+      id: "calm-2017", topic: "ibd", theme: "t2t", year: 2017,
+      title: "Effect of tight control management on Crohn's disease (CALM): a multicentre, randomised, controlled phase 3 trial",
+      acronym: "CALM", short: "CALM", authors: "Colombel JF, Panaccione R, Bossuyt P, et al.",
+      journal: "Lancet", citation: "Lancet 2017;390(10114):2779–2789",
+      pmid: "29096949", doi: "10.1016/S0140-6736(17)32641-7",
+      design: "rct", landmark: true, practiceChanging: false, pcBasis: "",
+      question: "Does escalating therapy based on biomarkers (calprotectin, CRP) plus symptoms improve outcomes compared with symptom-based management?",
+      population: "Moderate-to-severe active Crohn's disease.",
+      n: "244", intervention: "Tight control: escalation guided by fecal calprotectin, CRP and symptoms", comparator: "Clinical management guided by symptoms",
+      findings: [
+        { text: "Mucosal healing (CDEIS <4, no deep ulcers) at week 48: 46% with tight control vs 30% with clinical management (risk difference 16.1%, 95% CI 3.9–28.3; p=0.010).", endpoint: "primary" }
+      ],
+      significance: "The first RCT showing that treating to objective inflammatory markers, rather than symptoms alone, improves endoscopic outcomes in Crohn's disease.",
+      impact: "Underpins the treat-to-target approach formalized in STRIDE-II.",
+      limitations: "Open-label strategy trial; 48-week follow-up. A correction was published (Lancet 2018;390(10114):2768).",
+      keywords: "CALM tight control treat to target calprotectin CRP biomarkers mucosal healing Crohn's disease",
+      related: [{ id: "stride2-2021", rel: "Consensus treatment targets" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "lirc-2017", topic: "ibd", theme: "surg", year: 2017,
+      title: "Laparoscopic ileocaecal resection versus infliximab for terminal ileitis in Crohn's disease: a randomised controlled, open-label, multicentre trial",
+      acronym: "LIR!C", short: "LIR!C", authors: "Ponsioen CY, de Groof EJ, Eshuis EJ, et al.",
+      journal: "Lancet Gastroenterol Hepatol", citation: "Lancet Gastroenterol Hepatol 2017;2(11):785–792",
+      pmid: "28838644", doi: "10.1016/S2468-1253(17)30248-0",
+      design: "rct", landmark: true, practiceChanging: false, pcBasis: "",
+      question: "In limited ileocecal Crohn's disease, is laparoscopic resection a reasonable alternative to infliximab?",
+      population: "Ileocecal Crohn's disease not responding to conventional therapy; terminal ileum affected <40 cm, non-stricturing.",
+      n: "143 (73 resection, 70 infliximab)", intervention: "Laparoscopic ileocecal resection", comparator: "Infliximab",
+      findings: [
+        { text: "IBDQ quality-of-life score at 12 months: 178.1 with resection vs 172.0 with infliximab (difference 6.1, 95% CI −4.2 to 16.4; p=0.25).", endpoint: "primary" },
+        { text: "Sick leave: 3.4 vs 1.4 days.", endpoint: "secondary" },
+        { text: "Over a median of 4 years, 37% of the infliximab group had a resection, and 26% of the resection group received anti-TNF therapy.", endpoint: "other" }
+      ],
+      significance: "Showed that early surgery is a reasonable alternative to biologics in limited ileocecal disease.",
+      impact: "Brought surgery into first-line discussions for selected patients with limited ileal disease.",
+      limitations: "Open-label; selected population (limited, non-stricturing ileal disease). A correction was published (Lancet Gastroenterol Hepatol 2017;2(11):e7).",
+      keywords: "LIR!C ileocecal resection surgery infliximab terminal ileitis Crohn's disease quality of life",
+      related: [{ id: "accent1-2002", rel: "Infliximab maintenance" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "varsity-2019", topic: "ibd", theme: "pos", year: 2019,
+      title: "Vedolizumab versus adalimumab for moderate-to-severe ulcerative colitis",
+      acronym: "VARSITY", short: "VARSITY", authors: "Sands BE, Peyrin-Biroulet L, Loftus EV Jr, et al.",
+      journal: "N Engl J Med", citation: "N Engl J Med 2019;381(13):1215–1226",
+      pmid: "31553834", doi: "10.1056/NEJMoa1905725",
+      design: "rct", landmark: true, practiceChanging: true,
+      pcBasis: "AGA 2024 classes vedolizumab as higher efficacy and adalimumab as lower efficacy for patients naive to advanced therapy.",
+      question: "In moderate-to-severe UC, is vedolizumab superior to adalimumab?",
+      population: "Moderate-to-severe ulcerative colitis.",
+      n: "769", intervention: "Vedolizumab", comparator: "Adalimumab",
+      findings: [
+        { text: "Clinical remission at week 52: 31.3% with vedolizumab vs 22.5% with adalimumab (difference 8.8 percentage points, 95% CI 2.5–15.0; P=0.006).", endpoint: "primary" },
+        { text: "Endoscopic improvement: 39.7% vs 27.7%.", endpoint: "secondary" },
+        { text: "Corticosteroid-free remission: 12.6% vs 21.8% (vedolizumab not superior).", endpoint: "secondary" }
+      ],
+      significance: "First head-to-head trial of two biologics in IBD.",
+      impact: "Informs drug positioning in UC; reflected in the AGA efficacy tiers.",
+      limitations: "Corticosteroid-free remission did not favor vedolizumab. One adalimumab comparator in UC only.",
+      keywords: "VARSITY head-to-head vedolizumab adalimumab ulcerative colitis positioning",
+      related: [{ id: "gemini1-2013", rel: "Vedolizumab vs placebo" }, { id: "seavue-2022", rel: "Head-to-head in Crohn's disease" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "stride2-2021", topic: "ibd", theme: "t2t", year: 2021,
+      title: "STRIDE-II: An Update on the Selecting Therapeutic Targets in Inflammatory Bowel Disease (STRIDE) Initiative of the International Organization for the Study of IBD (IOIBD): Determining Therapeutic Goals for Treat-to-Target strategies in IBD",
+      acronym: "STRIDE-II", short: "STRIDE-II", authors: "Turner D, Ricciuto A, Lewis A, et al.",
+      journal: "Gastroenterology", citation: "Gastroenterology 2021;160(5):1570–1583",
+      pmid: "33359090", doi: "10.1053/j.gastro.2020.12.031",
+      design: "consensus", landmark: true, practiceChanging: false, pcBasis: "",
+      question: "What treatment targets should guide treat-to-target strategies in IBD?",
+      population: "Systematic review (435 of 11,278 manuscripts included) and surveys of IOIBD members; covers adults and children.",
+      n: "89 IOIBD members", intervention: "Two surveys and two voting rounds (consensus at ≥75% scoring 7–10)", comparator: "None",
+      findings: [
+        { text: "13 of 15 recommendations were endorsed.", endpoint: "primary" },
+        { text: "Long-term targets: clinical remission and endoscopic healing (confirmed from STRIDE-I), plus absence of disability, restoration of quality of life and, in children, normal growth.", endpoint: "other" },
+        { text: "Short-term targets: symptomatic relief and normalization of CRP and calprotectin.", endpoint: "other" },
+        { text: "Transmural healing (Crohn's disease) and histologic healing (UC) are not formal targets, but should be assessed as measures of the depth of remission.", endpoint: "other" }
+      ],
+      significance: "The reference framework for treat-to-target in IBD.",
+      impact: "Widely used to set and time treatment goals in practice and trials.",
+      limitations: "Consensus, not trial evidence. Some targets rest on limited outcome data.",
+      keywords: "STRIDE-II treat to target IOIBD endoscopic healing calprotectin CRP transmural histologic",
+      related: [{ id: "calm-2017", rel: "Trial evidence for tight control" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "seavue-2022", topic: "ibd", theme: "pos", year: 2022,
+      title: "Ustekinumab versus adalimumab for induction and maintenance therapy in biologic-naive patients with moderately to severely active Crohn's disease: a multicentre, randomised, double-blind, parallel-group, phase 3b trial",
+      acronym: "SEAVUE", short: "SEAVUE", authors: "Sands BE, Irving PM, Hoops T, et al.",
+      journal: "Lancet", citation: "Lancet 2022;399(10342):2200–2211",
+      pmid: "35691323", doi: "10.1016/S0140-6736(22)00688-2",
+      design: "rct", landmark: true, practiceChanging: false, pcBasis: "",
+      question: "In biologic-naive Crohn's disease, is ustekinumab superior to adalimumab?",
+      population: "Biologic-naive, moderate-to-severe Crohn's disease.",
+      n: "386", intervention: "Ustekinumab", comparator: "Adalimumab",
+      findings: [
+        { text: "Clinical remission at week 52: 65% (124/191) with ustekinumab vs 61% (119/195) with adalimumab (difference 4%, 95% CI −6 to 14; p=0.42).", endpoint: "primary" },
+        { text: "Discontinued treatment before week 52: 15% vs 24%. Serious infections 2% vs 3%.", endpoint: "other" }
+      ],
+      significance: "Both drugs performed similarly as first advanced therapy, so choice can rest on other factors.",
+      impact: "AGA 2025 places both adalimumab and ustekinumab in the higher-efficacy tier for advanced-therapy-naive Crohn's disease.",
+      limitations: "Biologic-naive patients only. Both drugs were given as monotherapy without dose modification. Industry-funded.",
+      keywords: "SEAVUE head-to-head ustekinumab adalimumab Crohn's disease biologic-naive",
+      related: [{ id: "uniti-2016", rel: "Ustekinumab vs placebo" }, { id: "varsity-2019", rel: "Head-to-head in UC" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
+    },
+    {
+      id: "profile-2024", topic: "ibd", theme: "t2t", year: 2024,
+      title: "A biomarker-stratified comparison of top-down versus accelerated step-up treatment strategies for patients with newly diagnosed Crohn's disease (PROFILE): a multicentre, open-label randomised controlled trial",
+      acronym: "PROFILE", short: "PROFILE", authors: "Noor NM, Lee JC, Bond S, et al.",
+      journal: "Lancet Gastroenterol Hepatol", citation: "Lancet Gastroenterol Hepatol 2024;9(5):415–427",
+      pmid: "38402895", doi: "10.1016/S2468-1253(24)00034-7",
+      design: "rct", landmark: true, practiceChanging: true,
+      pcBasis: "AGA 2025 suggests initial advanced therapy over step therapy with corticosteroids and/or immunomodulators.",
+      question: "In newly diagnosed Crohn's disease, is top-down infliximab plus immunomodulator better than accelerated step-up, and can a T-cell biomarker select who benefits?",
+      population: "Adults with newly diagnosed active Crohn's disease (HBI ≥7, raised CRP and/or calprotectin, endoscopic inflammation); median 12 days from diagnosis.",
+      n: "386", intervention: "Top-down: infliximab plus immunomodulator from the start", comparator: "Accelerated step-up (conventional)",
+      findings: [
+        { text: "No biomarker–treatment interaction (absolute difference 1 percentage point, 95% CI −15 to 15; p=0.944).", endpoint: "primary" },
+        { text: "Sustained steroid-free and surgery-free remission to week 48: 79% (149/189) top-down vs 15% (29/190) step-up (difference 64 percentage points, 95% CI 57–72; p<0.0001).", endpoint: "primary" },
+        { text: "Fewer adverse events (168 vs 315) and serious adverse events (15 vs 42); abdominal surgery 1 vs 10; serious infections 3 vs 8.", endpoint: "secondary" }
+      ],
+      significance: "Strong evidence that early combination therapy works better than step-up. The biomarker showed no clinical utility.",
+      impact: "The authors conclude top-down treatment should be considered standard of care for newly diagnosed active Crohn's disease.",
+      limitations: "Open-label. Remission defined by symptoms and biomarkers, not endoscopy. A correction was published (PMID 40651481).",
+      keywords: "PROFILE top-down step-up early combination therapy infliximab immunomodulator newly diagnosed Crohn's disease biomarker",
+      related: [{ id: "sonic-2010", rel: "Combination therapy" }, { id: "calm-2017", rel: "Early objective treatment strategy" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "Correction noted: PMID 40651481." }
+    },
+    {
+      id: "sequence-2024", topic: "ibd", theme: "pos", year: 2024,
+      title: "Risankizumab versus ustekinumab for moderate-to-severe Crohn's disease",
+      acronym: "SEQUENCE", short: "SEQUENCE", authors: "Peyrin-Biroulet L, Chapman JC, Colombel JF, et al.",
+      journal: "N Engl J Med", citation: "N Engl J Med 2024;391(3):213–223",
+      pmid: "39018531", doi: "10.1056/NEJMoa2314585",
+      design: "rct", landmark: true, practiceChanging: true,
+      pcBasis: "AGA 2025 classes risankizumab as higher efficacy and ustekinumab as intermediate efficacy after prior advanced therapy.",
+      question: "After anti-TNF failure in Crohn's disease, how does risankizumab (anti-IL-23 p19) compare with ustekinumab?",
+      population: "Moderate-to-severe Crohn's disease with inadequate response or intolerance to anti-TNF therapy.",
+      n: "520 (255 risankizumab, 265 ustekinumab)", intervention: "Risankizumab", comparator: "Ustekinumab",
+      findings: [
+        { text: "Clinical remission at week 24 (first 50% of patients): 58.6% vs 39.5% (difference 18.4 percentage points, 95% CI 6.6–30.3), meeting noninferiority.", endpoint: "primary" },
+        { text: "Endoscopic remission at week 48: 31.8% vs 16.2% (difference 15.6 percentage points, 95% CI 8.4–22.9; P<0.001), showing superiority.", endpoint: "primary" },
+        { text: "Adverse event incidence appeared similar.", endpoint: "other" }
+      ],
+      significance: "First head-to-head trial between two IL-23 pathway drugs. Selective IL-23 blockade outperformed IL-12/23 blockade on endoscopic remission.",
+      impact: "Informs sequencing after anti-TNF failure.",
+      limitations: "Open-label (blinded endpoint assessment). Anti-TNF-experienced patients only.",
+      keywords: "SEQUENCE risankizumab ustekinumab IL-23 head-to-head anti-TNF failure Crohn's disease",
+      related: [{ id: "uniti-2016", rel: "Ustekinumab vs placebo" }, { id: "seavue-2022", rel: "Ustekinumab vs adalimumab" }],
+      verification: { status: "verified", date: "2026-12-17", source: "PubMed record and abstract", note: "" }
     }
   ],
 
@@ -717,6 +1149,156 @@ window.RESEARCH = {
       citation: "Laine L, Jensen DM. Am J Gastroenterol 2012;107(3):345–60",
       pmid: "22310222", doi: "10.1038/ajg.2011.480", lastVerified: "2026-12-17",
       verification: { status: "verified", note: "Checked against the PubMed record and abstract." }
+    },
+    {
+      id: "aga-uc-2024", topic: "ibd",
+      title: "AGA Living Clinical Practice Guideline on Pharmacological Management of Moderate-to-Severe Ulcerative Colitis",
+      org: "American Gastroenterological Association (AGA)", region: "United States", year: 2024, lastUpdate: "December 2024 (living guideline)",
+      status: "current", supersededBy: "",
+      scope: "Pharmacological management of moderate-to-severe ulcerative colitis in adult outpatients. 14 recommendations.",
+      grading: "GRADE. \"Recommends\" = strong; \"suggests\" = conditional. Evidence certainty for individual items is not stated in the abstract.",
+      recommendations: [
+        { text: "Infliximab, golimumab, vedolizumab, tofacitinib, upadacitinib, ustekinumab, ozanimod, etrasimod, risankizumab and guselkumab over no treatment.", strength: "Strong (recommend)", quality: "Not stated in abstract" },
+        { text: "Adalimumab, filgotinib and mirikizumab over no treatment.", strength: "Conditional (suggest)", quality: "Not stated in abstract" },
+        { text: "Naive to advanced therapy: a higher-efficacy drug (e.g. infliximab, vedolizumab, ozanimod, etrasimod, upadacitinib, risankizumab, guselkumab) or intermediate-efficacy drug (e.g. golimumab, ustekinumab, tofacitinib, filgotinib, mirikizumab) rather than a lower-efficacy drug (e.g. adalimumab).", strength: "Conditional (suggest)", quality: "Not stated in abstract" },
+        { text: "Prior advanced therapy (particularly anti-TNF): a higher-efficacy drug (e.g. tofacitinib, upadacitinib, ustekinumab) or intermediate-efficacy drug (e.g. filgotinib, mirikizumab, risankizumab, guselkumab) rather than a lower-efficacy drug (e.g. adalimumab, vedolizumab, ozanimod, etrasimod).", strength: "Conditional (suggest)", quality: "Not stated in abstract" },
+        { text: "Against thiopurine monotherapy for induction; thiopurine monotherapy over no treatment for maintenance of (typically corticosteroid-induced) remission.", strength: "Conditional (suggest)", quality: "Not stated in abstract" },
+        { text: "Against methotrexate monotherapy for induction or maintenance.", strength: "Conditional (suggest against)", quality: "Not stated in abstract" },
+        { text: "Infliximab, adalimumab or golimumab combined with an immunomodulator over the corresponding monotherapy. No recommendation for or against non-TNF biologics combined with an immunomodulator.", strength: "Conditional (suggest); no recommendation", quality: "Not stated in abstract" },
+        { text: "In corticosteroid-free remission ≥6 months on anti-TNF plus immunomodulator: against withdrawing the anti-TNF. No recommendation on withdrawing the immunomodulator.", strength: "Conditional (suggest against); no recommendation", quality: "Not stated in abstract" },
+        { text: "After 5-ASA failure and escalation to an immunomodulator or advanced therapy: stop 5-ASA.", strength: "Conditional (suggest)", quality: "Not stated in abstract" },
+        { text: "Early use of advanced therapy and/or immunomodulator rather than gradual step-up after 5-ASA failure.", strength: "Conditional (suggest)", quality: "Not stated in abstract" }
+      ],
+      recNote: "Paraphrased from the abstract; related items share a row. Drug lists are the examples the abstract gives.",
+      citation: "Singh S, Loftus EV, Limketkai BN, et al. Gastroenterology 2024;167(7):1307–1343",
+      pmid: "39572132", doi: "10.1053/j.gastro.2024.10.001", lastVerified: "2026-12-17",
+      verification: { status: "verified", note: "Checked against the PubMed record and abstract." }
+    },
+    {
+      id: "aga-cd-2025", topic: "ibd",
+      title: "AGA Living Clinical Practice Guideline on the Pharmacologic Management of Moderate-to-Severe Crohn's Disease",
+      org: "American Gastroenterological Association (AGA)", region: "United States", year: 2025, lastUpdate: "December 2025 (living guideline; correction 2026)",
+      status: "current", supersededBy: "",
+      scope: "Pharmacologic management of moderate-to-severely active Crohn's disease in adults. 16 recommendations: 1 strong, 9 conditional, 6 knowledge gaps.",
+      grading: "GRADE. \"Recommends\" = strong; \"suggests\" = conditional. Evidence certainty for individual items is not stated in the abstract.",
+      recommendations: [
+        { text: "Infliximab, adalimumab, ustekinumab, risankizumab, mirikizumab, guselkumab or upadacitinib over no treatment.", strength: "Recommend", quality: "Not stated in abstract" },
+        { text: "Certolizumab pegol or vedolizumab over no treatment.", strength: "Conditional (suggest)", quality: "Not stated in abstract" },
+        { text: "Naive to advanced therapy: a higher-efficacy drug (infliximab, adalimumab, vedolizumab, ustekinumab, risankizumab, mirikizumab, guselkumab) rather than a lower-efficacy drug (certolizumab pegol, upadacitinib).", strength: "Conditional (suggest)", quality: "Not stated in abstract" },
+        { text: "Prior advanced therapy: a higher-efficacy drug (adalimumab, risankizumab, guselkumab, upadacitinib) or intermediate-efficacy drug (ustekinumab, mirikizumab) rather than a lower-efficacy drug (vedolizumab, certolizumab pegol).", strength: "Conditional (suggest)", quality: "Not stated in abstract" },
+        { text: "Against thiopurine monotherapy for induction; thiopurine monotherapy over no treatment for maintenance of (typically corticosteroid-induced) remission.", strength: "Conditional (suggest)", quality: "Not stated in abstract" },
+        { text: "Subcutaneous methotrexate for induction and maintenance; against oral methotrexate.", strength: "Conditional (suggest)", quality: "Not stated in abstract" },
+        { text: "Infliximab plus a thiopurine over infliximab monotherapy, particularly in thiopurine-naive patients.", strength: "Conditional (suggest)", quality: "Not stated in abstract" },
+        { text: "Initial advanced therapy over step therapy with corticosteroids and/or immunomodulators.", strength: "Conditional (suggest)", quality: "Not stated in abstract" }
+      ],
+      recNote: "Paraphrased from the abstract. The abstract says 1 recommendation is strong but groups the drugs recommended over no treatment together, so this site does not assign the strong grade to a specific row; see the full text.",
+      citation: "Scott FI, Ananthakrishnan AN, Click B, et al. Gastroenterology 2025;169(7):1397–1448",
+      pmid: "41274746", doi: "10.1053/j.gastro.2025.09.038", lastVerified: "2026-12-17",
+      verification: { status: "verified", note: "Checked against the PubMed record and abstract. A correction was published (PMID 41405510, DOI 10.1053/j.gastro.2025.12.013)." }
+    },
+    {
+      id: "acg-uc-2025", topic: "ibd",
+      title: "ACG Clinical Guideline Update: Ulcerative Colitis in Adults",
+      org: "American College of Gastroenterology (ACG)", region: "United States", year: 2025, lastUpdate: "2025 (correction published)",
+      status: "current", supersededBy: "",
+      scope: "Ulcerative colitis in adults (an update of the 2019 ACG guideline).",
+      grading: "GRADE (strong or conditional), plus key concept statements.",
+      recommendations: [],
+      recNote: "The PubMed abstract does not list individual recommendations.",
+      citation: "Rubin DT, et al. Am J Gastroenterol 2025;120(6):1187–1224",
+      pmid: "40701556", doi: "10.14309/ajg.0000000000003463", lastVerified: "2026-12-17",
+      verification: { status: "partial", note: "Bibliographic details and grading system verified. Recommendations not listed in the abstract. Correction: PMID 41384833, DOI 10.14309/ajg.0000000000003828." }
+    },
+    {
+      id: "acg-cd-2025", topic: "ibd",
+      title: "ACG Clinical Guideline: Management of Crohn's Disease in Adults",
+      org: "American College of Gastroenterology (ACG)", region: "United States", year: 2025, lastUpdate: "2025",
+      status: "current", supersededBy: "",
+      scope: "Management of Crohn's disease in adults.",
+      grading: "GRADE.",
+      recommendations: [],
+      recNote: "The PubMed abstract does not list individual recommendations.",
+      citation: "Lichtenstein GR, et al. Am J Gastroenterol 2025;120(6):1225–1264",
+      pmid: "40701562", doi: "10.14309/ajg.0000000000003465", lastVerified: "2026-12-17",
+      verification: { status: "partial", note: "Bibliographic details and grading system verified. Recommendations not listed in the abstract." }
+    },
+    {
+      id: "ecco-uc-2026", topic: "ibd",
+      title: "ECCO Guidelines on Therapeutics in Ulcerative Colitis: Medical Treatment",
+      org: "European Crohn's and Colitis Organisation (ECCO)", region: "Europe", year: 2026, lastUpdate: "July 2026",
+      status: "current", supersededBy: "",
+      scope: "Medical treatment of ulcerative colitis, including advanced therapies (biologics and small molecules).",
+      grading: "Not stated in the PubMed record (no abstract).",
+      recommendations: [],
+      recNote: "PubMed has no abstract for this guideline.",
+      citation: "Gisbert JP, Chaparro M, Verstockt B, et al. J Crohns Colitis 2026;20(7)",
+      pmid: "42413123", doi: "10.1093/ecco-jcc/jjag066", lastVerified: "2026-12-17",
+      verification: { status: "partial", note: "Bibliographic details verified. No abstract in PubMed." }
+    },
+    {
+      id: "ecco-cd-2024", topic: "ibd",
+      title: "ECCO Guidelines on Therapeutics in Crohn's Disease: Medical Treatment",
+      org: "European Crohn's and Colitis Organisation (ECCO)", region: "Europe", year: 2024, lastUpdate: "October 2024",
+      status: "current", supersededBy: "",
+      scope: "Medical treatment of Crohn's disease.",
+      grading: "Not stated in the PubMed record (no abstract).",
+      recommendations: [],
+      recNote: "PubMed has no abstract for this guideline.",
+      citation: "Gordon H, Minozzi S, Kopylov U, et al. J Crohns Colitis 2024;18(10):1531–1555",
+      pmid: "38877997", doi: "10.1093/ecco-jcc/jjae091", lastVerified: "2026-12-17",
+      verification: { status: "partial", note: "Bibliographic details verified. No abstract in PubMed." }
+    },
+    {
+      id: "ecco-uc-2022", topic: "ibd",
+      title: "ECCO Guidelines on Therapeutics in Ulcerative Colitis: Medical Treatment",
+      org: "European Crohn's and Colitis Organisation (ECCO)", region: "Europe", year: 2022, lastUpdate: "January 2022",
+      status: "superseded", supersededBy: "ecco-uc-2026",
+      scope: "Medical treatment of ulcerative colitis.",
+      grading: "Not stated in the PubMed record (no abstract).",
+      recommendations: [],
+      recNote: "Historical. Replaced by the 2026 ECCO UC medical treatment guideline.",
+      citation: "Raine T, Bonovas S, Burisch J, et al. J Crohns Colitis 2022;16(1):2–17",
+      pmid: "34635919", doi: "10.1093/ecco-jcc/jjab178", lastVerified: "2026-12-17",
+      verification: { status: "partial", note: "Bibliographic details verified. No abstract in PubMed." }
+    },
+    {
+      id: "aga-cd-2021", topic: "ibd",
+      title: "AGA Clinical Practice Guidelines on the Medical Management of Moderate to Severe Luminal and Perianal Fistulizing Crohn's Disease",
+      org: "American Gastroenterological Association (AGA)", region: "United States", year: 2021, lastUpdate: "June 2021",
+      status: "partial", supersededBy: "aga-cd-2025",
+      scope: "Medical management of moderate-to-severe luminal and perianal fistulizing Crohn's disease.",
+      grading: "Not stated in the PubMed record (no abstract).",
+      recommendations: [],
+      recNote: "The 2025 AGA living guideline covers pharmacologic management of luminal disease. Whether it replaces the 2021 perianal fistula guidance was not verified here.",
+      citation: "Feuerstein JD, Ho EY, Shmidt E, et al. Gastroenterology 2021;160(7):2496–2508",
+      pmid: "34051983", doi: "10.1053/j.gastro.2021.04.022", lastVerified: "2026-12-17",
+      verification: { status: "partial", note: "Bibliographic details verified. No abstract in PubMed." }
+    },
+    {
+      id: "acg-uc-2019", topic: "ibd",
+      title: "ACG Clinical Guideline: Ulcerative Colitis in Adults",
+      org: "American College of Gastroenterology (ACG)", region: "United States", year: 2019, lastUpdate: "2019",
+      status: "superseded", supersededBy: "acg-uc-2025",
+      scope: "Ulcerative colitis in adults.",
+      grading: "Not verified here.",
+      recommendations: [],
+      recNote: "Historical. Replaced by the 2025 ACG UC update.",
+      citation: "Rubin DT, et al. Am J Gastroenterol 2019;114(3):384–413",
+      pmid: "30840605", doi: "10.14309/ajg.0000000000000152", lastVerified: "2026-12-17",
+      verification: { status: "partial", note: "Bibliographic details verified; content not reviewed for this site." }
+    },
+    {
+      id: "acg-cd-2018", topic: "ibd",
+      title: "ACG Clinical Guideline: Management of Crohn's Disease in Adults",
+      org: "American College of Gastroenterology (ACG)", region: "United States", year: 2018, lastUpdate: "2018 (correction published)",
+      status: "superseded", supersededBy: "acg-cd-2025",
+      scope: "Management of Crohn's disease in adults.",
+      grading: "GRADE.",
+      recommendations: [],
+      recNote: "Historical. Replaced by the 2025 ACG Crohn's disease guideline.",
+      citation: "Lichtenstein GR, Loftus EV, Isaacs KL, et al. Am J Gastroenterol 2018;113(4):481–517",
+      pmid: "29610508", doi: "10.1038/ajg.2018.27", lastVerified: "2026-12-17",
+      verification: { status: "partial", note: "Bibliographic details and grading verified. Recommendations not listed in the abstract. Correction: PMID 29895986." }
     }
   ],
 
@@ -735,6 +1317,28 @@ window.RESEARCH = {
         positions: [["acg-2021", "High dose, continuous or intermittent, 3 days; then oral twice daily for 2 weeks"], ["esge-2021", "High dose for 72 h; intermittent IV or oral twice daily are alternatives (strong, high)"], ["intl-2019", "IV bolus plus continuous infusion for 3 days (strong); then oral twice daily through 14 days"]] },
       { question: "Pre-endoscopy PPI",
         positions: [["esge-2026", "May be considered, but must not delay endoscopy (suggest)"], ["acg-2012", "May be considered (historical; superseded)"]] }
+    ],
+    ibd: [
+      { question: "Adalimumab as first advanced therapy",
+        positions: [["aga-uc-2024", "UC: lower-efficacy option for advanced-therapy-naive patients"], ["aga-cd-2025", "Crohn's: higher-efficacy option for advanced-therapy-naive patients"]] },
+      { question: "Upadacitinib (JAK inhibitor)",
+        positions: [["aga-uc-2024", "UC: higher efficacy, both naive and after prior advanced therapy"], ["aga-cd-2025", "Crohn's: lower efficacy if naive; higher efficacy after prior advanced therapy"]] },
+      { question: "Ustekinumab",
+        positions: [["aga-uc-2024", "UC: intermediate efficacy if naive; higher efficacy after prior advanced therapy"], ["aga-cd-2025", "Crohn's: higher efficacy if naive; intermediate efficacy after prior advanced therapy"]] },
+      { question: "Vedolizumab",
+        positions: [["aga-uc-2024", "UC: recommended over no treatment; higher efficacy if naive, lower after prior advanced therapy"], ["aga-cd-2025", "Crohn's: suggested over no treatment; higher efficacy if naive, lower after prior advanced therapy"]] },
+      { question: "Methotrexate",
+        positions: [["aga-uc-2024", "UC: suggests against methotrexate monotherapy for induction or maintenance"], ["aga-cd-2025", "Crohn's: suggests subcutaneous methotrexate for induction and maintenance; against oral"]] },
+      { question: "Combination with an immunomodulator",
+        positions: [["aga-uc-2024", "UC: infliximab, adalimumab or golimumab plus immunomodulator over monotherapy; no recommendation for non-TNF biologics"], ["aga-cd-2025", "Crohn's: infliximab plus thiopurine over infliximab alone, particularly if thiopurine-naive"]] },
+      { question: "Early advanced therapy vs step-up",
+        positions: [["aga-uc-2024", "UC: early advanced therapy and/or immunomodulator rather than gradual step-up after 5-ASA failure"], ["aga-cd-2025", "Crohn's: initial advanced therapy over step therapy with corticosteroids and/or immunomodulators"]] }
     ]
+  },
+
+  /* Optional per-topic heading/note for the comparison table (defaults: "Where societies differ"). */
+  diffMeta: {
+    ibd: { title: "How AGA positions drugs in UC vs Crohn's disease",
+           note: "The two AGA living guidelines are the only IBD guidelines whose PubMed abstracts list recommendations, so this table compares UC and Crohn's guidance within AGA. ECCO and ACG positions are not reproduced, so cross-society differences are not shown." }
   }
 };
