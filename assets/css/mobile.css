@@ -52,6 +52,17 @@
 
   /* A table too wide for the screen scrolls inside its own box */
   .tablewrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  /* Tables with 5+ columns keep readable column widths and scroll sideways instead of squeezing */
+  .tablewrap table:has(tr > :nth-child(5)) { min-width: 640px; }
+  .tablewrap table:has(tr > :nth-child(7)) { min-width: 780px; }
+  /* Short cells (values, comparisons like "> 125") never break across lines */
+  .tablewrap td.mb-nw, .tablewrap th.mb-nw { white-space: nowrap; }
+  /* A comparison sign stays on the same line as its number ("< 20%", "≥ 3×") */
+  .mb-keep { white-space: nowrap; }
+  /* Shown by mobile.js above a table that is wider than the screen */
+  .mb-swipe { display: flex; align-items: center; gap: 6px; margin: 8px 0 -4px; font-size: 12px; font-weight: 700; color: var(--sub, #5b6b63); }
+  .mb-swipe svg { width: 14px; height: 14px; }
+  .mb-swipe.done { opacity: .55; }
 }
 
 @media (max-width: 980px) and (prefers-reduced-motion: reduce) {

@@ -62,6 +62,64 @@
   }
   if (mq.addEventListener) mq.addEventListener('change', onChange); else if (mq.addListener) mq.addListener(onChange);
 
+  /* Tables wider than the screen: show a 'swipe' hint above them (phone layout only) */
+  var IC_SWIPE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  function checkWrap(w) {
+    var hint = w.previousElementSibling && w.previousElementSibling.classList.contains('mb-swipe') ? w.previousElementSibling : null;
+    var wide = mq.matches && w.clientWidth > 0 && w.scrollWidth > w.clientWidth + 4;
+    if (wide && !hint) {
+      hint = document.createElement('div'); hint.className = 'mb-swipe';
+      hint.innerHTML = IC_SWIPE + '<span>Swipe for more columns</span>';
+      w.parentNode.insertBefore(hint, w);
+      w.addEventListener('scroll', function () {
+        var h = w.previousElementSibling;
+        if (h && h.classList.contains('mb-swipe')) h.classList.toggle('done', w.scrollLeft + w.clientWidth >= w.scrollWidth - 4);
+      }, { passive: true });
+    } else if (!wide && hint) hint.parentNode.removeChild(hint);
+  }
+  /* Mark short cells so mobile.css keeps them on one line */
+  document.querySelectorAll('.tablewrap td, .tablewrap th').forEach(function (c) {
+    var t = c.textContent.replace(/\s+/g, ' ').trim();
+    if (t.length && (t.length <= 12 || /^[<>≤≥~±]?\s?[\d.,–-]+\s?\S{0,6}$/.test(t))) c.classList.add('mb-nw');
+  });
+  /* Wrap each comparison sign + number in a span that mobile.css keeps unbroken.
+     Runs only in the phone layout, so the desktop page is untouched; text content is unchanged. */
+  var glued = false;
+  function glueSigns() {
+    if (glued || !mq.matches) return; glued = true;
+    var main = document.querySelector('main'); if (!main) return;
+    var re = /[<>≤≥]\s?[~±]?\d(?:[\d.,]*\d)?(?:[–-]\d(?:[\d.,]*\d)?)?(?:\s?(?:%|×))?/g;
+    var w = document.createTreeWalker(main, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        if (!/[<>≤≥]\s?[~±]?\d/.test(n.data)) return NodeFilter.FILTER_REJECT;
+        var p = n.parentElement;
+        if (!p || p.closest('svg, script, style, textarea, input, select, .mb-keep, .gs')) return NodeFilter.FILTER_REJECT;
+        /* in a flex or grid box each text piece would become its own item and change the layout */
+        if (/flex|grid/.test(getComputedStyle(p).display)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
+    nodes.forEach(function (n) {
+      var t = n.data, last = 0, m, frag = document.createDocumentFragment(); re.lastIndex = 0;
+      while ((m = re.exec(t))) {
+        if (m.index > last) frag.appendChild(document.createTextNode(t.slice(last, m.index)));
+        var sp = document.createElement('span'); sp.className = 'mb-keep'; sp.textContent = m[0]; frag.appendChild(sp);
+        last = m.index + m[0].length;
+      }
+      if (last < t.length) frag.appendChild(document.createTextNode(t.slice(last)));
+      n.parentNode.replaceChild(frag, n);
+    });
+  }
+  glueSigns();
+  if (mq.addEventListener) mq.addEventListener('change', glueSigns); else if (mq.addListener) mq.addListener(glueSigns);
+
+  var wraps = document.querySelectorAll('.tablewrap');
+  if (wraps.length && window.ResizeObserver) {
+    var ro = new ResizeObserver(function (es) { es.forEach(function (e) { checkWrap(e.target); }); });
+    wraps.forEach(function (w) { ro.observe(w); });
+  }
+
   /* Hide the page-tabs row while scrolling down; bring it back on any scroll up or near the top */
   var tabs = wrap.querySelector('.pagetabs');
   var lastY = window.scrollY, ticking = false;
