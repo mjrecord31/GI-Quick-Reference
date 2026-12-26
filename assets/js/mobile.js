@@ -53,19 +53,41 @@
   /* Leaving the phone layout (rotate, resize) restores the normal sidebar */
   function onChange() {
     if (!mq.matches) {
-      setOpen(false);
+      setOpen(false); setTabsHidden(false);
       if (close.parentNode) close.parentNode.removeChild(close);
     } else if (!close.parentNode) {
       aside.insertBefore(close, aside.firstChild);
     }
+    measure();
   }
   if (mq.addEventListener) mq.addEventListener('change', onChange); else if (mq.addListener) mq.addListener(onChange);
 
-  var ticking = false;
+  /* Hide the page-tabs row while scrolling down; bring it back on any scroll up or near the top */
+  var tabs = wrap.querySelector('.pagetabs');
+  var lastY = window.scrollY, ticking = false;
+  function measure() {
+    if (!tabs) return;
+    var gap = parseFloat(getComputedStyle(wrap).rowGap) || 0;
+    root.style.setProperty('--mb-tabs-h', (tabs.offsetHeight + gap) + 'px');
+  }
+  function setTabsHidden(h) { root.classList.toggle('mb-tabs-hidden', !!h); }
+  measure();
+  window.addEventListener('resize', measure);
+  function onScroll() {
+    var y = window.scrollY, dy = y - lastY;
+    top.classList.toggle('show', y > window.innerHeight * 1.5);
+    if (!mq.matches || root.classList.contains('mb-open')) { setTabsHidden(false); lastY = y; return; }
+    if (y < 80) setTabsHidden(false);
+    else if (dy > 6) setTabsHidden(true);
+    else if (dy < -6) setTabsHidden(false);
+    if (Math.abs(dy) > 6 || y < 80) lastY = y;
+  }
   window.addEventListener('scroll', function () {
     if (ticking) return; ticking = true;
-    requestAnimationFrame(function () { top.classList.toggle('show', window.scrollY > window.innerHeight * 1.5); ticking = false; });
+    requestAnimationFrame(function () { onScroll(); ticking = false; });
   }, { passive: true });
+  /* Keyboard focus on a tab or control brings the row back */
+  if (tabs) tabs.addEventListener('focusin', function () { setTabsHidden(false); });
   top.addEventListener('click', function () {
     var smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
