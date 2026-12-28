@@ -149,7 +149,7 @@ window.RESEARCH_TOPICS = {
   },
   "achal": {
    "name": "Achalasia & esophageal motility",
-   "summary": "EGD, HRM, barium; pneumatic dilation vs Heller vs POEM by subtype",
+   "summary": "Presentation and Eckardt score, Chicago v4.0 criteria, pneumatic dilation vs Heller vs POEM by subtype and trial data, follow-up, reflux and cancer risk, pseudoachalasia and other special situations",
    "heading": "Achalasia & Esophageal Motility",
    "group": "g1"
   },
