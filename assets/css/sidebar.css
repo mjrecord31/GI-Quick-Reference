@@ -1,0 +1,4 @@
+/* The topic being read is marked in the "On this page" list (see sidebar-focus.js) */
+#nav .navtopic.nav-current > .navrow { background: rgba(255,255,255,.12); border-radius: 8px; box-shadow: inset 3px 0 0 #fff; }
+#nav .navtopic.nav-current > .navrow .topic-main { color: #fff; font-weight: 800; }
+#nav .navtopic.nav-current > .subnav { border-left-color: rgba(255,255,255,.45); }

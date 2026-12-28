@@ -137,7 +137,7 @@ window.RESEARCH_TOPICS = {
   },
   "dys": {
    "name": "Dysphagia & eosinophilic esophagitis",
-   "summary": "Oropharyngeal vs esophageal, food impaction, EoE diagnosis and treatment; eosinophilic gastritis, enteritis and colitis",
+   "summary": "History clues, test choice (EGD, barium, HRM, FLIP), strictures and dilation, special situations, food impaction, EoE diagnosis, treatment and follow-up; eosinophilic gastritis, enteritis and colitis",
    "heading": "Dysphagia & Eosinophilic Esophagitis",
    "group": "g1"
   },

@@ -408,11 +408,21 @@ details.pcase .reveal{margin-top:8px}
 @media (prefers-reduced-motion: reduce){.pfig .flow{animation:none}}
 /* quiz */
 .pquiz{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:12px 14px;margin:14px 0}
-.pquiz-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.pquiz-h h3{margin:0}
+.pquiz-h{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;padding-top:10px;margin-top:10px;border-top:1px solid var(--line)}
+.pquiz-sum{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;border-radius:8px}
+.pquiz-sum::-webkit-details-marker{display:none}
+.pquiz-sum:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.pquiz-sum h3{margin:0;font-size:16px}
+.pq-ttl{display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-width:0}
+.pq-meta{font-size:13px;color:var(--sub)}
+.pq-chev{flex:0 0 auto;width:8px;height:8px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(-45deg);transition:transform .15s;margin:0 4px}
+.pquiz[open] .pq-chev{transform:rotate(45deg)}
+.pq-open{flex:0 0 auto;font-size:13px;font-weight:700;border:1px solid var(--btnline);background:var(--btn);color:var(--btnfg);border-radius:999px;padding:5px 12px}
+.pq-c,.pquiz[open] .pq-o{display:none}
+.pquiz[open] .pq-c{display:inline}
 .pquiz .score{font-weight:800;color:var(--blue)}
 .pq{border-top:1px solid var(--line);padding:12px 0 6px}
-.pq:first-of-type{border-top:0}
+.pquiz-h+.pq{border-top:0}
 .pq .stem{margin:0 0 8px;font-weight:600}
 .pq .opts{display:grid;gap:6px}
 .pq .opts button{font:inherit;text-align:left;border:1px solid var(--btnline);background:var(--btn);color:var(--ink);border-radius:8px;padding:8px 10px;cursor:pointer}
@@ -573,10 +583,11 @@ main tbody td.lab-h *{visibility:hidden}
 .topic[data-pin="open"]>.topic-head{display:none}
 </style><!-- SHELL:CSS:END -->
 <link rel="stylesheet" href="assets/css/research.css">
+<link rel="stylesheet" href="assets/css/sidebar.css">
 <link rel="stylesheet" href="assets/css/mobile.css">
 </head><body><script>try{var _t=localStorage.getItem("gi-theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script>
 <div class="shell"><aside>
-<div class="brand">GI Quick Reference<small>Composite clinical prototype</small></div><!-- SHELL:SIDETABS:START --><nav class="sidetabs" aria-label="Site pages"><a href="index.html">Clinical topics</a><a href="physiology.html">GI physiology</a><a href="anatomy.html">Surgical anatomy</a><a href="visual.html">Visual pathophysiology</a><a href="patient-diagrams.html">Patient Education Diagrams</a><a href="pharmacology.html">Pharmacology atlas</a><a href="research.html" aria-current="page">Research &amp; Evidence</a><a href="https://claude.ai/artifact/7FQ9hkm2vigmvJEdRLE1rM" target="_blank" rel="noopener">Teaching videos ↗</a></nav><!-- SHELL:SIDETABS:END -->
+<div class="brand">GI Quick Reference<small>Composite clinical prototype</small></div><!-- SHELL:SIDETABS:START --><!-- SHELL:SIDETABS:END -->
 <div class="navlabel">On this page</div>
 <nav id="nav" aria-label="Sections on this page"><div class="navtopic"><div class="subnav" id="rx-subnav">
 <a href="#research">Research home</a>
@@ -861,5 +872,6 @@ function reveal(id) { if (window.Research) window.Research.reveal(id); }
 <script src="assets/js/research.js"></script>
 <script src="assets/js/anim-toggle.js"></script>
 <script src="assets/js/fs-text.js"></script>
+<script src="assets/js/sidebar-focus.js" defer></script>
 <script src="assets/js/mobile.js" defer></script>
 </body></html>

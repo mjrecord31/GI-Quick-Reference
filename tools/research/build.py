@@ -154,13 +154,14 @@ def main():
     sync_search_index(topics)
     src = rd("physiology.html")
     css = src[src.index("<style>"): src.index("</style>") + len("</style>")]
-    side = re.search(r'<nav class="sidetabs".*?</nav>', src, re.S).group(0)
+    m = re.search(r'<nav class="sidetabs".*?</nav>', src, re.S)
+    side = m.group(0) if m else ''  # page links now live only in the top tabs
     gs = src[src.index("<!-- GS:START -->"): src.index("<!-- GS:END -->") + len("<!-- GS:END -->")]
     js = src[src.index("// GS JS START"): src.index("// GS JS END") + len("// GS JS END")] + "\n" + \
          src[src.index("// UX JS START"): src.index("// UX JS END") + len("// UX JS END")]
     s = rd(NEW)
     s = region(s, "CSS", css)
-    s = region(s, "SIDETABS", add_link(side, current=True))
+    s = region(s, "SIDETABS", add_link(side, current=True) if side else "")
     s = region(s, "GS", add_link(gs, current=True))
     s = region(s, "JS", "\n" + js + "\n", js=True)
     wr(NEW, s)
