@@ -207,12 +207,16 @@ def table(head, rows, cls=''):
 
 
 def quiz(title, qs):
-    o = f'<div class="pquiz"><div class="pquiz-h"><h3>{title}</h3><span>Score: <span class="score"></span> <button type="button" class="pq-reset">Reset</button></span></div>'
+    # collapsed by default: the reader opens a quiz only if they want it
+    o = ('<details class="pquiz"><summary class="pquiz-sum"><span class="pq-chev" aria-hidden="true"></span>'
+         f'<span class="pq-ttl"><h3>{title}</h3><span class="pq-meta">Optional · {len(qs)} questions</span></span>'
+         '<span class="pq-open" aria-hidden="true"><span class="pq-o">Show quiz</span><span class="pq-c">Hide quiz</span></span></summary>'
+         '<div class="pquiz-h"><span>Score: <span class="score"></span> <button type="button" class="pq-reset">Reset</button></span></div>')
     for stem, opts, ans, exp in qs:
         o += (f'<div class="pq" data-ans="{ans}"><p class="stem">{stem}</p><div class="opts">'
               + ''.join(f'<button type="button" data-k="{k}">{k.upper()}. {t}</button>' for k, t in zip('abcd', opts))
               + f'</div><div class="exp" hidden><b class="v"></b>{exp}</div></div>')
-    return o + '</div>'
+    return o + '</details>'
 
 
 def boxes(pearl, pit, hy):
