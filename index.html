@@ -9352,11 +9352,11 @@ document.querySelectorAll('.navtopic').forEach(n=>{
   b.setAttribute('aria-label','Show '+n.querySelector('.topic-main').textContent+' sections');
   b.addEventListener('click',()=>setNav(n,n.querySelector('.subnav').hidden));
 });
-// collapsible topic groups (Upper GI, Small bowel & colon …); state is remembered per browser
+// collapsible topic groups (Upper GI, Small bowel & colon …); every new visit starts collapsed, and groups opened during the visit stay open while moving between pages
 const navGroups=(function(){
   const nav=document.getElementById('nav');if(!nav)return [];
-  let saved={};try{saved=JSON.parse(localStorage.getItem('gi-navgroups')||'{}')||{}}catch(_){}
-  const save=()=>{try{const o={};groups.forEach(g=>{if(!g.open)o[g.key]=0});localStorage.setItem('gi-navgroups',JSON.stringify(o))}catch(_){}};
+  let saved={};try{localStorage.removeItem('gi-navgroups');saved=JSON.parse(sessionStorage.getItem('gi-navgroups-open')||'{}')||{}}catch(_){}
+  const save=()=>{try{const o={};groups.forEach(g=>{if(g.open)o[g.key]=1});sessionStorage.setItem('gi-navgroups-open',JSON.stringify(o))}catch(_){}};
   const groups=[];
   [...nav.querySelectorAll(':scope > .navgroup')].forEach((h,i)=>{
     const label=h.textContent.trim(),key=label.toLowerCase().replace(/[^a-z0-9]+/g,'-');
@@ -9373,7 +9373,7 @@ const navGroups=(function(){
     g.set=(open,persist)=>{g.open=open;body.hidden=!open;btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',(open?'Collapse ':'Expand ')+label+' ('+cnt+' topics)');if(persist!==false){save();syncAll();}};
     sect.__open=o=>g.set(o);
     btn.addEventListener('click',()=>g.set(!g.open));
-    g.set(saved[key]!==0,false);
+    g.set(saved[key]===1,false);
     groups.push(g);
   });
   // "Collapse all / Expand all" next to the "On this page" label
